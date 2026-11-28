@@ -35,3 +35,11 @@
 !/skills/gsd-quick/
 /skills/gsd-quick/*
 !/skills/gsd-quick/SKILL.md
+# Shared multi-session tooling (generalized from GTM / SFL-Apex, 2026-11-28)
+!/was-lanes.ps1
+!/hooks/usage-watch.js
+!/agents/supervisor.md
+!/agents/owner.md
+!/agents/tester.md
+!/agents/monitor.md
+!/skills/write-analysis/

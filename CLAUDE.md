@@ -7,3 +7,15 @@
 - "OLR" = one line, always. "explain" / "detail" = long allowed.
 - Never drop a risk, a failure or a decision I must make to stay short; give it one line.
 - Files written for other readers (prompts, briefs, docs, review pages) follow their reader, not these rules.
+
+## Session names
+
+- Every named session or lane is `<code>-<FemaleName>`: `<code>` = role or short task id, then a female first name unique in that project (e.g. `supervisor-Sofia`, `owner-Anny`, `monitor-Nina`, `tester-Tania`, `cc-Clara`).
+- The project's `.claude/lanes.json` (`{ "<code>": "<FemaleName>" }`) is the list. A new lane gets the next unused name from it, or a new female name added to it.
+- Start lanes with `pwsh -File ~/.claude/was-lanes.ps1` (sets `--name` and `--remote-control` to the lane name, clean env). Briefs for new lanes: `.planning/prompts/<code>-<Name>-brief.md`.
+- Never launch lane sessions from inside a Claude session without that script: they inherit `CLAUDE_*` env and lose transcripts and messaging.
+
+## Multi-session runs
+
+- Shared agents in `~/.claude/agents/`: `supervisor` (watch one worker, triggers, audit), `owner` (user's window on the run, forwards decisions to the supervisor), `tester` (independent per-item test with evidence), `monitor` (usage-limit save/resume watchdog, `~/.claude/hooks/usage-watch.js`).
+- Project specifics (protected paths, user-owned ports, guard and test scripts) go in the project's `CLAUDE.md` and the supervisor prompt, never in these agent files.
