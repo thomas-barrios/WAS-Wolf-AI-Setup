@@ -14,7 +14,7 @@ Personal Claude Code layer, synced between **dcs4** and **note5**. The repo *is*
 
 ## Mechanism
 - `was-sync.ps1`: commit local -> `pull --rebase` -> push. Conflict = abort + log, nothing overwritten.
-- Task `WAS-Claude-Sync` (Task Scheduler): every 2 h + at logon. Install: `.\was-install-task.ps1`
+- Task `WAS-Claude-Sync` (Task Scheduler): every hour + at logon (note5 :05, dcs4 :35). Install: `.\was-install-task.ps1 -OffsetMinutes <5|35>`
 - Log: `~/.claude/was-sync.log` (not versioned)
 
 ## New machine
@@ -23,5 +23,5 @@ cd $env:USERPROFILE\.claude
 git init -b main; git remote add origin https://github.com/thomas-barrios/WAS-Wolf-AI-Setup.git
 git config credential.helper "!gh auth git-credential"
 git fetch origin; git checkout -f -B main origin/main; git branch -u origin/main
-.\was-install-task.ps1
+.\was-install-task.ps1 -OffsetMinutes <5|35>
 ```
