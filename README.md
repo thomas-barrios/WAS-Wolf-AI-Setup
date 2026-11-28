@@ -7,6 +7,7 @@ Personal Claude Code layer, synced between **dcs4** and **note5**. The repo *is*
 - Own hooks: `session-tokens`, `rate-limit-guard`, `usage-check`, `usage-ledger`, `statusline-ratelimit`, `glyph-catalog.txt`, `prefix-cloud-message-timestamp`
 
 - `settings.json`
+- `vscode/`: VS Code user `settings.json`, `keybindings.json`, `snippets/` (was-sync exports local edits, imports after pull; old local kept as `*.was-bak`; first sync on a machine = repo wins)
 - Customized GSD files: `agents/gsd-{planner,executor,verifier,code-fixer}.md` (`model: sonnet`; executor `effort: medium`) and `skills/gsd-quick/SKILL.md` (inline mode)
 - **After a GSD update:** run `/gsd-update --reapply` before the next sync. Both PCs must stay on the same GSD version (now 1.20.1).
 - Shared multi-session tooling: agents `supervisor`, `owner`, `tester`, `monitor`; skill `write-analysis`; `hooks/usage-watch.js`; `was-lanes.ps1` (lanes named `<code>-<FemaleName>` from the project's `.claude/lanes.json`, see CLAUDE.md § Session names)

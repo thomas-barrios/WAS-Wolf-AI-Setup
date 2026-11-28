@@ -1,0 +1,34 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "npm run dev": true,
+        ".\\build-app.ps1": true,
+        "Test-Path": true
+    },
+    "chat.disableAIFeatures": true,
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.hideOnboarding": true,
+    "git.autofetch": true,
+    "git.enableSmartCommit": true,
+    "git.openRepositoryInParentFolders": "always",
+    "git.confirmSync": false,
+    "workbench.activityBar.location": "top",
+    "workbench.statusBar.visible": false,
+    "workbench.startupEditor": "none",
+    "workbench.editorAssociations": {
+        "*.md": "markdownEditor.customEditor"
+    },
+    "mdChatOpen.mode": "wysiwyg",
+    "editor.renderWhitespace": "all",
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "powershell.promptToUpdatePowerShell": false,
+    "window.confirmBeforeClose": "always",
+    "remote.SSH.path": "C:\\Program Files\\OpenSSH\\ssh.exe",
+    "remote.SSH.showLoginTerminal": true,
+    "remote.SSH.connectTimeout": 60,
+    "remote.SSH.enableDynamicForwarding": false,
+    "remote.SSH.useExecServer": false,
+    "remote.SSH.remotePlatform": {
+        "dcs4": "windows"
+    }
+}

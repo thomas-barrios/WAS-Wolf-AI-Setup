@@ -43,3 +43,6 @@
 !/agents/tester.md
 !/agents/monitor.md
 !/skills/write-analysis/
+
+# VS Code user settings (synced by was-sync.ps1 to %APPDATA%\Code\User; state file stays local)
+!/vscode/
