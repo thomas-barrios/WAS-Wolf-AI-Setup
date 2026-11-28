@@ -14,7 +14,7 @@ $vsUser  = Join-Path $env:APPDATA 'Code\User'
 $vsRepo  = Join-Path $root 'vscode'
 $vsState = Join-Path $root 'vscode.state.json'
 $vsFiles = @('settings.json', 'keybindings.json')
-function Get-VsState { try { $h = @{}; (Get-Content $vsState -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $h[$_.Name] = $_.Value }; $h } catch { @{} } }
+function Get-VsState { try { $h = @{}; (Get-Content $vsState -Raw -ErrorAction Stop | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $h[$_.Name] = $_.Value }; $h } catch { @{} } }
 function Get-Hash($p) { if (Test-Path $p) { (Get-FileHash $p -Algorithm SHA256).Hash } else { $null } }
 function Get-VsList { $l = @($vsFiles); foreach ($d in $vsUser, $vsRepo) { if (Test-Path "$d\snippets") { $l += Get-ChildItem "$d\snippets" -File | ForEach-Object { "snippets\$($_.Name)" } } }; $l | Sort-Object -Unique }
 if (Test-Path $vsUser) {
