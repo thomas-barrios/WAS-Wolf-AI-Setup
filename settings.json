@@ -39,7 +39,7 @@
       "D:\\Users\\Wolf\\Saved Games\\DCS\\Scripts\\Hooks"
     ]
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "skillOverrides": {
     "gsd-add-tests": "off",
     "gsd-ai-integration-phase": "off",
