@@ -1,0 +1,23 @@
+# WAS-Wolf-AI-Setup — whitelist. Everything in ~/.claude is ignored unless listed here.
+# Never add: .credentials.json, .claude.json, sessions/, projects/, cache/, state/, usage/, plugins/, skills/synced/, *.state.json
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/was-sync.ps1
+!/was-install-task.ps1
+!/CLAUDE.md
+
+# Own hooks only (GSD hooks are managed by the GSD installer on each machine)
+!/hooks/
+/hooks/*
+!/hooks/session-tokens.js
+!/hooks/rate-limit-guard.js
+!/hooks/usage-check.js
+!/hooks/usage-ledger.js
+!/hooks/statusline-ratelimit.js
+!/hooks/glyph-catalog.txt
+!/hooks/prefix-cloud-message-timestamp.js
+
+# Pending until GSD is the same version on both PCs:
+#   settings.json, customized agents/gsd-{planner,verifier,executor,code-fixer}.md

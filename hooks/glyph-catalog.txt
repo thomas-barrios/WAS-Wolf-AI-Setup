@@ -1,0 +1,1817 @@
+GLYPH CATALOG - widths as rendered by VS Code on this PC (Consolas, fallback Segoe UI Symbol)
+Generated 2026-11-28. Width in em: same width = safe to mix in one bar.
+Reference widths: Consolas cell 0.55 | ▰▱ 1.00 | 🞎..🞓 0.89 | ▢▣◆⏺ 0.86
+ink = filled area (darkness). E = also in Segoe UI Emoji: may render in colour; append U+FE0E to force text.
+Glyphs measured from font data; real rendering can still differ (hinting) - confirm with a screenshot.
+
+QUICK INDEX - all glyphs by width
+------------------------------------------------------------------------------------------
+0.00  ⌢⌣⏜⏝⏞⏟⏠⏡
+0.11  ▏
+0.22  ⍮
+0.23  ▎⍘
+0.24  ⍿
+0.25  ❘
+0.26  🞌🞝
+0.27  ⍳⎰⎱
+0.28  ⎺⎻⎼⎽
+0.30  🞗〈〉⎛⎜⎝⎞⎟⎠⎡⎢⎣⎤⎥⎦⎧⎨⎩⎪⎫⎬⎭❛❜❟❨❩❲❳
+0.31  🞞⍸❙❪❫❬❭
+0.34  ⌇
+0.35  ▍⌑
+0.36  🞄🞍❴❵
+0.37  🞘⍪
+0.38  ↾↿⇂⇃
+0.39  ⌿⍀♩
+0.41  ♮
+0.43  ⍛⍤
+0.44  ❚❰❱
+0.45  ♭
+0.46  ⚡
+0.47  ↟↡↥↧⇞⇟⇡⇣⍷⏐
+0.48  🞟☤⚕⚬
+0.49  ❢❣
+0.50  ☇☝☟✌❕❗
+0.51  ⍣⏑⏒⏓☌☥❮❯
+0.52  ❝❞❠
+0.53  🞀🞂⚘
+0.54  ⬝⬞⬩⬪⬫⭑⭒⎖⎮⏨♄
+0.55  ─━│┃┄┅┆┇┈┉┊┋┌┍┎┏┐┑┒┓└┕┖┗┘┙┚┛├┝┞┟┠┡┢┣┤┥┦┧┨┩┪┫┬┭┮┯┰┱┲┳┴┵┶┷┸┹┺┻┼┽┾┿╀╁╂╃╄╅╆╇╈╉╊╋╌╍╎╏═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬╭╮╯╰╱╲╳╴╵╶╷╸╹╺╻╼╽╾╿▀▄█▌▐░▒▓■□▪▫▬▲▴▸►▼▾◂◄◊○◌●◘◙◦⭍⭎⭏←↑→↓↔↕↨↰↱↲↳↵⌂⌐⌠⌡☺☻☼☿♀♁♂♠♣♥♦♪♫♯⚨⚱⚲⚳⚴⚵⚷⚸✶❶❷❸❹❺❻❼❽❾❿
+0.56  ♇❡
+0.57  ⌈⌉⌊⌋⌌⌍⌎⌏⌜⌝⌞⌟☽☾
+0.58  ▋🞙⌷⎎⎸⎹⚚
+0.59  ⍴
+0.60  ⇑⇓⇕⌛⏳☧
+0.61  ⍺⏯☦☨♰♱✝➧
+0.64  ⇧⇩⇪⇫⇬⇭⇮⇯⇳
+0.65  ⍶☍♿
+0.66  ⚭
+0.67  ⎯
+0.68  ↯⌃⌄⌅⌆⌙⌯⍩⍽⎍⎾⎿⏏♡♢♤♧⚓⚹⚺⚻⚼✞
+0.69  ⍊⍎⍑⍕⍖⍡⎌⎷⏀⏁⏂⏃⏄⏅⏆⏇⏈⏉⏊⏋⏌⏚⚥⚦✡❥
+0.70  ▊☃
+0.71  ☓♅♓✟
+0.72  ⏎⏫⏬⚐⚑✍
+0.73  ↖↗↘↙☡
+0.74  ⍨⍬⍭⏧⚗
+0.75  🞠⇖⇗⇘⇙⏩⏪☖☗☫☬⚀⚁⚂⚃⚄⚅✓❦⠁⠂⠃⠄⠅⠆⠇⠈⠉⠊⠋⠌⠍⠎⠏⠐⠑⠒⠓⠔⠕⠖⠗⠘⠙⠚⠛⠜⠝⠞⠟⠠⠡⠢⠣⠤⠥⠦⠧⠨⠩⠪⠫⠬⠭⠮⠯⠰⠱⠲⠳⠴⠵⠶⠷⠸⠹⠺⠻⠼⠽⠾⠿⡀⡁⡂⡃⡄⡅⡆⡇⡈⡉⡊⡋⡌⡍⡎⡏⡐⡑⡒⡓⡔⡕⡖⡗⡘⡙⡚⡛⡜⡝⡞⡟⡠⡡⡢⡣⡤⡥⡦⡧⡨⡩⡪⡫⡬⡭⡮⡯⡰⡱⡲⡳⡴⡵⡶⡷⡸⡹⡺⡻⡼⡽⡾⡿⢀⢁⢂⢃⢄⢅⢆⢇⢈⢉⢊⢋⢌⢍⢎⢏⢐⢑⢒⢓⢔⢕⢖⢗⢘⢙⢚⢛⢜⢝⢞⢟⢠⢡⢢⢣⢤⢥⢦⢧⢨⢩⢪⢫⢬⢭⢮⢯⢰⢱⢲⢳⢴⢵⢶⢷⢸⢹⢺⢻⢼⢽⢾⢿⣀⣁⣂⣃⣄⣅⣆⣇⣈⣉⣊⣋⣌⣍⣎⣏⣐⣑⣒⣓⣔⣕⣖⣗⣘⣙⣚⣛⣜⣝⣞⣟⣠⣡⣢⣣⣤⣥⣦⣧⣨⣩⣪⣫⣬⣭⣮⣯⣰⣱⣲⣳⣴⣵⣶⣷⣸⣹⣺⣻⣼⣽⣾⣿
+0.76  ⌕⍦☊☋☭⚔➘➚➭➮
+0.77  ⌖⌮⍝☂☔♃⚧
+0.78  ⌵⍱⍲⎀⎁⎂⎃☈⚒
+0.79  ⬟⬠⬡⬢⭓⭔⎗⎘⎲⎳
+0.80  ⇵⌰☘♌⚢✔
+0.81  ⬣⊞⊟⊠⊡⌗⌘⌴⌶⌸⌹⌺⌻⌼⍁⍂⍃⍄⍅⍆⍇⍈⍌⍍⍐⍓⍔⍗⍞⍠⍯⍰⍵⎔⎕⏣❍
+0.82  ▉⬬⬭⇿⍋⍒⍙⍢⍫⏍⏭⏮☢♆♼♽♾⚛⚝✇✕✖✗✘✦✧✩✪✫✬✭✮✯➀➁➂➃➄➅➆➇➈➉➊➋➌➍➎➏➐➑➒➓➲
+0.83  ⇦⇨⇰⌭★☆☕
+0.84  ⊕⊖⊗⊘⊙⊚⊛⊜⊝⌀⌁⌒⌓⌔⌚⌽⌾⍉⍜⍟⍥⍾⎈⎉⎊⎋☀☉♐⚆⚇⚈⚉⚙⚩⚪⚫✰
+0.85  ↴↶↷↺↻⍚⍹⎆⎏⎐⎑⎒⎓⎴⎵⎶⏗⏘⏙⏦☚☛☜☞☩
+0.86  ▢▣▤▥▦▧▨▩△▵▶▷▹▻▽▿◀◁◃◅◆◇◈◉◍◎◐◑◒◓◔◕◖◗◚◛◜◝◞◟◠◡◢◣◤◥◧◨◩◪◫◬◭◮◰◱◲◳◴◵◶◷◸◹◺◻◼◽◾◿⬒⬓⬔⬕⬖⬗⬘⬙⬚⬛⬜⬤⬥⬦⬧⬨⬰⬴⬵⬶⬹⬺⬻⬼⬾⬿⭀⭁⭂⭃⭄⭇⭈⭉⭊⭋⭌⭐⭕↚↛↞↠↢↣↤↦↩↪↫↬↭↮↸↼↽⇀⇁⇍⇎⇏⇐⇒⇔⇚⇛⇜⇝⇠⇢⇱⇲⇴⇷⇸⇹⇺⇻⇼⇽⇾⍻⏹⏺☐☑☒☪☮☯☸♊♨⚠⚾⛳⛵⛶⛽➛
+0.87  ⌱⌲⌳⏔⏕⏖☁⚣⚤✆✙✚✛✜
+0.88  ⭅⭆↜↝⇅⇈⇊⍏⍼⎅♳♴♵♶♷♸♹♺♻⚜✠❏❐❑❒
+0.89  🞁🞃🞅🞆🞇🞈🞉🞊🞋🞎🞏🞐🞑🞒🞓🞔🞕🞖🞡🞢🞣🞤🞥🞦🞧🞨🞩🞪🞫🞬🞭🞮🞯🞰🞱🞲🞳🞴🞵🞶🞷🞸🞹🞺🞻🞼🞽🞾🞿🟀🟁🟂🟃🟄🟅🟆🟇🟉🟊🟋🟌🟍🟎🟏🟐🟑🟒🟓🟔🟕🟖🟗🟘⌬♲✢✣✤✥✱✲✳✴✵✷✸✹✺✻✼✽✾✿❀❁❂❃❄❅❆❇❈❉❊❋❖
+0.90  ⬱↹⇄⇆⇇⇉⇋⇌⇤⇥⇶⏱☙☣☰☱☲☳☴☵☶☷♎⚊⚋⚌⚍⚎⚏⚽❧
+0.91  ☄♬
+0.93  ⚮
+0.94  ▁▂▃▅▆▇▔▕▖▗▘▙▚▛▜▝▞▟⚖
+0.95  ⍧⎙⎚
+0.96  ⏛♏➢➣
+0.97  ♈♉♋♍⚶❤
+0.98  ⬸
+0.99  🞚🞛🞜✉
+1.00  ▭▮▯▰▱🟈⬮⬯⭖⭗⭘⭙⌤⌥⎇⏢⏤⏥⏰⏲⏴⏵⏶⏷⏸⏻⏼⏽⏾⏿☎☏☠☹♔♕♖♗♘♙♚♛♜♝♞♟⚞⚟⚰⚿⛀⛁⛂⛃⛄⛅⛆⛇⛈⛉⛊⛋⛌⛍⛎⛏⛐⛑⛒⛓⛔⛕⛖⛗⛘⛙⛚⛛⛜⛝⛞⛟⛠⛡⛢⛣⛤⛥⛦⛧⛨⛩⛪⛫⛬⛭⛮⛯⛰⛱⛲⛴⛷⛸⛹⛺⛻⛼⛾⛿✀✁✂✃✅✈✊✋✎✏✐✑✒✨❌❎❓❔➔➕➖➗➙➜➝➞➟➠➡➤➥➦➨➩➪➫➬➯➰➱➳➴➵➶➷➸➹➺➻➼➽➾➿
+1.01  ⬷⬽
+1.06  ✄
+1.09  ⚯
+1.10  ♑♒
+1.12  ◯⬲⌧⌨⎄
+1.28  ⌦⌫
+1.40  ⬳
+
+==========================================================================================
+Box Drawing  U+2500-U+257F  (128 glyphs)
+==========================================================================================
+-- width 0.55 --  ─━│┃┄┅┆┇┈┉┊┋┌┍┎┏┐┑┒┓└┕┖┗┘┙┚┛├┝┞┟┠┡┢┣┤┥┦┧┨┩┪┫┬┭┮┯┰┱┲┳┴┵┶┷┸┹┺┻┼┽┾┿╀╁╂╃╄╅╆╇╈╉╊╋╌╍╎╏═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬╭╮╯╰╱╲╳╴╵╶╷╸╹╺╻╼╽╾╿
+  ─  U+2500  0.55  ink 0.04     Consolas         BOX DRAWINGS LIGHT HORIZONTAL
+  ━  U+2501  0.55  ink 0.08     Consolas         BOX DRAWINGS HEAVY HORIZONTAL
+  │  U+2502  0.55  ink 0.09     Consolas         BOX DRAWINGS LIGHT VERTICAL
+  ┃  U+2503  0.55  ink 0.17     Consolas         BOX DRAWINGS HEAVY VERTICAL
+  ┄  U+2504  0.55  ink 0.03     Consolas         BOX DRAWINGS LIGHT TRIPLE DASH HORIZONTAL
+  ┅  U+2505  0.55  ink 0.06     Consolas         BOX DRAWINGS HEAVY TRIPLE DASH HORIZONTAL
+  ┆  U+2506  0.55  ink 0.07     Consolas         BOX DRAWINGS LIGHT TRIPLE DASH VERTICAL
+  ┇  U+2507  0.55  ink 0.15     Consolas         BOX DRAWINGS HEAVY TRIPLE DASH VERTICAL
+  ┈  U+2508  0.55  ink 0.02     Consolas         BOX DRAWINGS LIGHT QUADRUPLE DASH HORIZONTAL
+  ┉  U+2509  0.55  ink 0.05     Consolas         BOX DRAWINGS HEAVY QUADRUPLE DASH HORIZONTAL
+  ┊  U+250A  0.55  ink 0.07     Consolas         BOX DRAWINGS LIGHT QUADRUPLE DASH VERTICAL
+  ┋  U+250B  0.55  ink 0.14     Consolas         BOX DRAWINGS HEAVY QUADRUPLE DASH VERTICAL
+  ┌  U+250C  0.55  ink 0.06     Consolas         BOX DRAWINGS LIGHT DOWN AND RIGHT
+  ┍  U+250D  0.55  ink 0.08     Consolas         BOX DRAWINGS DOWN LIGHT AND RIGHT HEAVY
+  ┎  U+250E  0.55  ink 0.11     Consolas         BOX DRAWINGS DOWN HEAVY AND RIGHT LIGHT
+  ┏  U+250F  0.55  ink 0.13     Consolas         BOX DRAWINGS HEAVY DOWN AND RIGHT
+  ┐  U+2510  0.55  ink 0.06     Consolas         BOX DRAWINGS LIGHT DOWN AND LEFT
+  ┑  U+2511  0.55  ink 0.08     Consolas         BOX DRAWINGS DOWN LIGHT AND LEFT HEAVY
+  ┒  U+2512  0.55  ink 0.11     Consolas         BOX DRAWINGS DOWN HEAVY AND LEFT LIGHT
+  ┓  U+2513  0.55  ink 0.13     Consolas         BOX DRAWINGS HEAVY DOWN AND LEFT
+  └  U+2514  0.55  ink 0.06     Consolas         BOX DRAWINGS LIGHT UP AND RIGHT
+  ┕  U+2515  0.55  ink 0.08     Consolas         BOX DRAWINGS UP LIGHT AND RIGHT HEAVY
+  ┖  U+2516  0.55  ink 0.11     Consolas         BOX DRAWINGS UP HEAVY AND RIGHT LIGHT
+  ┗  U+2517  0.55  ink 0.13     Consolas         BOX DRAWINGS HEAVY UP AND RIGHT
+  ┘  U+2518  0.55  ink 0.06     Consolas         BOX DRAWINGS LIGHT UP AND LEFT
+  ┙  U+2519  0.55  ink 0.08     Consolas         BOX DRAWINGS UP LIGHT AND LEFT HEAVY
+  ┚  U+251A  0.55  ink 0.11     Consolas         BOX DRAWINGS UP HEAVY AND LEFT LIGHT
+  ┛  U+251B  0.55  ink 0.13     Consolas         BOX DRAWINGS HEAVY UP AND LEFT
+  ├  U+251C  0.55  ink 0.10     Consolas         BOX DRAWINGS LIGHT VERTICAL AND RIGHT
+  ┝  U+251D  0.55  ink 0.12     Consolas         BOX DRAWINGS VERTICAL LIGHT AND RIGHT HEAVY
+  ┞  U+251E  0.55  ink 0.15     Consolas         BOX DRAWINGS UP HEAVY AND RIGHT DOWN LIGHT
+  ┟  U+251F  0.55  ink 0.15     Consolas         BOX DRAWINGS DOWN HEAVY AND RIGHT UP LIGHT
+  ┠  U+2520  0.55  ink 0.19     Consolas         BOX DRAWINGS VERTICAL HEAVY AND RIGHT LIGHT
+  ┡  U+2521  0.55  ink 0.16     Consolas         BOX DRAWINGS DOWN LIGHT AND RIGHT UP HEAVY
+  ┢  U+2522  0.55  ink 0.16     Consolas         BOX DRAWINGS UP LIGHT AND RIGHT DOWN HEAVY
+  ┣  U+2523  0.55  ink 0.20     Consolas         BOX DRAWINGS HEAVY VERTICAL AND RIGHT
+  ┤  U+2524  0.55  ink 0.10     Consolas         BOX DRAWINGS LIGHT VERTICAL AND LEFT
+  ┥  U+2525  0.55  ink 0.12     Consolas         BOX DRAWINGS VERTICAL LIGHT AND LEFT HEAVY
+  ┦  U+2526  0.55  ink 0.15     Consolas         BOX DRAWINGS UP HEAVY AND LEFT DOWN LIGHT
+  ┧  U+2527  0.55  ink 0.15     Consolas         BOX DRAWINGS DOWN HEAVY AND LEFT UP LIGHT
+  ┨  U+2528  0.55  ink 0.19     Consolas         BOX DRAWINGS VERTICAL HEAVY AND LEFT LIGHT
+  ┩  U+2529  0.55  ink 0.16     Consolas         BOX DRAWINGS DOWN LIGHT AND LEFT UP HEAVY
+  ┪  U+252A  0.55  ink 0.16     Consolas         BOX DRAWINGS UP LIGHT AND LEFT DOWN HEAVY
+  ┫  U+252B  0.55  ink 0.20     Consolas         BOX DRAWINGS HEAVY VERTICAL AND LEFT
+  ┬  U+252C  0.55  ink 0.08     Consolas         BOX DRAWINGS LIGHT DOWN AND HORIZONTAL
+  ┭  U+252D  0.55  ink 0.10     Consolas         BOX DRAWINGS LEFT HEAVY AND RIGHT DOWN LIGHT
+  ┮  U+252E  0.55  ink 0.10     Consolas         BOX DRAWINGS RIGHT HEAVY AND LEFT DOWN LIGHT
+  ┯  U+252F  0.55  ink 0.12     Consolas         BOX DRAWINGS DOWN LIGHT AND HORIZONTAL HEAVY
+  ┰  U+2530  0.55  ink 0.12     Consolas         BOX DRAWINGS DOWN HEAVY AND HORIZONTAL LIGHT
+  ┱  U+2531  0.55  ink 0.14     Consolas         BOX DRAWINGS RIGHT LIGHT AND LEFT DOWN HEAVY
+  ┲  U+2532  0.55  ink 0.14     Consolas         BOX DRAWINGS LEFT LIGHT AND RIGHT DOWN HEAVY
+  ┳  U+2533  0.55  ink 0.16     Consolas         BOX DRAWINGS HEAVY DOWN AND HORIZONTAL
+  ┴  U+2534  0.55  ink 0.08     Consolas         BOX DRAWINGS LIGHT UP AND HORIZONTAL
+  ┵  U+2535  0.55  ink 0.10     Consolas         BOX DRAWINGS LEFT HEAVY AND RIGHT UP LIGHT
+  ┶  U+2536  0.55  ink 0.10     Consolas         BOX DRAWINGS RIGHT HEAVY AND LEFT UP LIGHT
+  ┷  U+2537  0.55  ink 0.12     Consolas         BOX DRAWINGS UP LIGHT AND HORIZONTAL HEAVY
+  ┸  U+2538  0.55  ink 0.12     Consolas         BOX DRAWINGS UP HEAVY AND HORIZONTAL LIGHT
+  ┹  U+2539  0.55  ink 0.14     Consolas         BOX DRAWINGS RIGHT LIGHT AND LEFT UP HEAVY
+  ┺  U+253A  0.55  ink 0.14     Consolas         BOX DRAWINGS LEFT LIGHT AND RIGHT UP HEAVY
+  ┻  U+253B  0.55  ink 0.16     Consolas         BOX DRAWINGS HEAVY UP AND HORIZONTAL
+  ┼  U+253C  0.55  ink 0.12     Consolas         BOX DRAWINGS LIGHT VERTICAL AND HORIZONTAL
+  ┽  U+253D  0.55  ink 0.14     Consolas         BOX DRAWINGS LEFT HEAVY AND RIGHT VERTICAL LIGHT
+  ┾  U+253E  0.55  ink 0.14     Consolas         BOX DRAWINGS RIGHT HEAVY AND LEFT VERTICAL LIGHT
+  ┿  U+253F  0.55  ink 0.16     Consolas         BOX DRAWINGS VERTICAL LIGHT AND HORIZONTAL HEAVY
+  ╀  U+2540  0.55  ink 0.16     Consolas         BOX DRAWINGS UP HEAVY AND DOWN HORIZONTAL LIGHT
+  ╁  U+2541  0.55  ink 0.16     Consolas         BOX DRAWINGS DOWN HEAVY AND UP HORIZONTAL LIGHT
+  ╂  U+2542  0.55  ink 0.20     Consolas         BOX DRAWINGS VERTICAL HEAVY AND HORIZONTAL LIGHT
+  ╃  U+2543  0.55  ink 0.18     Consolas         BOX DRAWINGS LEFT UP HEAVY AND RIGHT DOWN LIGHT
+  ╄  U+2544  0.55  ink 0.18     Consolas         BOX DRAWINGS RIGHT UP HEAVY AND LEFT DOWN LIGHT
+  ╅  U+2545  0.55  ink 0.18     Consolas         BOX DRAWINGS LEFT DOWN HEAVY AND RIGHT UP LIGHT
+  ╆  U+2546  0.55  ink 0.18     Consolas         BOX DRAWINGS RIGHT DOWN HEAVY AND LEFT UP LIGHT
+  ╇  U+2547  0.55  ink 0.19     Consolas         BOX DRAWINGS DOWN LIGHT AND UP HORIZONTAL HEAVY
+  ╈  U+2548  0.55  ink 0.19     Consolas         BOX DRAWINGS UP LIGHT AND DOWN HORIZONTAL HEAVY
+  ╉  U+2549  0.55  ink 0.22     Consolas         BOX DRAWINGS RIGHT LIGHT AND LEFT VERTICAL HEAVY
+  ╊  U+254A  0.55  ink 0.22     Consolas         BOX DRAWINGS LEFT LIGHT AND RIGHT VERTICAL HEAVY
+  ╋  U+254B  0.55  ink 0.23     Consolas         BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL
+  ╌  U+254C  0.55  ink 0.03     Consolas         BOX DRAWINGS LIGHT DOUBLE DASH HORIZONTAL
+  ╍  U+254D  0.55  ink 0.07     Consolas         BOX DRAWINGS HEAVY DOUBLE DASH HORIZONTAL
+  ╎  U+254E  0.55  ink 0.08     Consolas         BOX DRAWINGS LIGHT DOUBLE DASH VERTICAL
+  ╏  U+254F  0.55  ink 0.16     Consolas         BOX DRAWINGS HEAVY DOUBLE DASH VERTICAL
+  ═  U+2550  0.55  ink 0.08     Consolas         BOX DRAWINGS DOUBLE HORIZONTAL
+  ║  U+2551  0.55  ink 0.17     Consolas         BOX DRAWINGS DOUBLE VERTICAL
+  ╒  U+2552  0.55  ink 0.08     Consolas         BOX DRAWINGS DOWN SINGLE AND RIGHT DOUBLE
+  ╓  U+2553  0.55  ink 0.10     Consolas         BOX DRAWINGS DOWN DOUBLE AND RIGHT SINGLE
+  ╔  U+2554  0.55  ink 0.13     Consolas         BOX DRAWINGS DOUBLE DOWN AND RIGHT
+  ╕  U+2555  0.55  ink 0.08     Consolas         BOX DRAWINGS DOWN SINGLE AND LEFT DOUBLE
+  ╖  U+2556  0.55  ink 0.10     Consolas         BOX DRAWINGS DOWN DOUBLE AND LEFT SINGLE
+  ╗  U+2557  0.55  ink 0.13     Consolas         BOX DRAWINGS DOUBLE DOWN AND LEFT
+  ╘  U+2558  0.55  ink 0.08     Consolas         BOX DRAWINGS UP SINGLE AND RIGHT DOUBLE
+  ╙  U+2559  0.55  ink 0.10     Consolas         BOX DRAWINGS UP DOUBLE AND RIGHT SINGLE
+  ╚  U+255A  0.55  ink 0.13     Consolas         BOX DRAWINGS DOUBLE UP AND RIGHT
+  ╛  U+255B  0.55  ink 0.08     Consolas         BOX DRAWINGS UP SINGLE AND LEFT DOUBLE
+  ╜  U+255C  0.55  ink 0.10     Consolas         BOX DRAWINGS UP DOUBLE AND LEFT SINGLE
+  ╝  U+255D  0.55  ink 0.13     Consolas         BOX DRAWINGS DOUBLE UP AND LEFT
+  ╞  U+255E  0.55  ink 0.12     Consolas         BOX DRAWINGS VERTICAL SINGLE AND RIGHT DOUBLE
+  ╟  U+255F  0.55  ink 0.18     Consolas         BOX DRAWINGS VERTICAL DOUBLE AND RIGHT SINGLE
+  ╠  U+2560  0.55  ink 0.19     Consolas         BOX DRAWINGS DOUBLE VERTICAL AND RIGHT
+  ╡  U+2561  0.55  ink 0.12     Consolas         BOX DRAWINGS VERTICAL SINGLE AND LEFT DOUBLE
+  ╢  U+2562  0.55  ink 0.18     Consolas         BOX DRAWINGS VERTICAL DOUBLE AND LEFT SINGLE
+  ╣  U+2563  0.55  ink 0.19     Consolas         BOX DRAWINGS DOUBLE VERTICAL AND LEFT
+  ╤  U+2564  0.55  ink 0.12     Consolas         BOX DRAWINGS DOWN SINGLE AND HORIZONTAL DOUBLE
+  ╥  U+2565  0.55  ink 0.12     Consolas         BOX DRAWINGS DOWN DOUBLE AND HORIZONTAL SINGLE
+  ╦  U+2566  0.55  ink 0.14     Consolas         BOX DRAWINGS DOUBLE DOWN AND HORIZONTAL
+  ╧  U+2567  0.55  ink 0.12     Consolas         BOX DRAWINGS UP SINGLE AND HORIZONTAL DOUBLE
+  ╨  U+2568  0.55  ink 0.12     Consolas         BOX DRAWINGS UP DOUBLE AND HORIZONTAL SINGLE
+  ╩  U+2569  0.55  ink 0.14     Consolas         BOX DRAWINGS DOUBLE UP AND HORIZONTAL
+  ╪  U+256A  0.55  ink 0.15     Consolas         BOX DRAWINGS VERTICAL SINGLE AND HORIZONTAL DOUBLE
+  ╫  U+256B  0.55  ink 0.20     Consolas         BOX DRAWINGS VERTICAL DOUBLE AND HORIZONTAL SINGLE
+  ╬  U+256C  0.55  ink 0.21     Consolas         BOX DRAWINGS DOUBLE VERTICAL AND HORIZONTAL
+  ╭  U+256D  0.55  ink 0.05     Consolas         BOX DRAWINGS LIGHT ARC DOWN AND RIGHT
+  ╮  U+256E  0.55  ink 0.05     Consolas         BOX DRAWINGS LIGHT ARC DOWN AND LEFT
+  ╯  U+256F  0.55  ink 0.05     Consolas         BOX DRAWINGS LIGHT ARC UP AND LEFT
+  ╰  U+2570  0.55  ink 0.05     Consolas         BOX DRAWINGS LIGHT ARC UP AND RIGHT
+  ╱  U+2571  0.55  ink 0.09     Consolas         BOX DRAWINGS LIGHT DIAGONAL UPPER RIGHT TO LOWER LEFT
+  ╲  U+2572  0.55  ink 0.09     Consolas         BOX DRAWINGS LIGHT DIAGONAL UPPER LEFT TO LOWER RIGHT
+  ╳  U+2573  0.55  ink 0.18     Consolas         BOX DRAWINGS LIGHT DIAGONAL CROSS
+  ╴  U+2574  0.55  ink 0.02     Consolas         BOX DRAWINGS LIGHT LEFT
+  ╵  U+2575  0.55  ink 0.04     Consolas         BOX DRAWINGS LIGHT UP
+  ╶  U+2576  0.55  ink 0.02     Consolas         BOX DRAWINGS LIGHT RIGHT
+  ╷  U+2577  0.55  ink 0.04     Consolas         BOX DRAWINGS LIGHT DOWN
+  ╸  U+2578  0.55  ink 0.04     Consolas         BOX DRAWINGS HEAVY LEFT
+  ╹  U+2579  0.55  ink 0.09     Consolas         BOX DRAWINGS HEAVY UP
+  ╺  U+257A  0.55  ink 0.04     Consolas         BOX DRAWINGS HEAVY RIGHT
+  ╻  U+257B  0.55  ink 0.09     Consolas         BOX DRAWINGS HEAVY DOWN
+  ╼  U+257C  0.55  ink 0.06     Consolas         BOX DRAWINGS LIGHT LEFT AND HEAVY RIGHT
+  ╽  U+257D  0.55  ink 0.13     Consolas         BOX DRAWINGS LIGHT UP AND HEAVY DOWN
+  ╾  U+257E  0.55  ink 0.06     Consolas         BOX DRAWINGS HEAVY LEFT AND LIGHT RIGHT
+  ╿  U+257F  0.55  ink 0.13     Consolas         BOX DRAWINGS HEAVY UP AND LIGHT DOWN
+
+==========================================================================================
+Block Elements  U+2580-U+259F  (32 glyphs)
+==========================================================================================
+-- width 0.11 --  ▏
+  ▏  U+258F  0.11  ink 0.11     Segoe UI Symbol  LEFT ONE EIGHTH BLOCK
+-- width 0.23 --  ▎
+  ▎  U+258E  0.23  ink 0.22     Segoe UI Symbol  LEFT ONE QUARTER BLOCK
+-- width 0.35 --  ▍
+  ▍  U+258D  0.35  ink 0.34     Segoe UI Symbol  LEFT THREE EIGHTHS BLOCK
+-- width 0.55 --  ▀▄█▌▐░▒▓
+  ▀  U+2580  0.55  ink 0.32     Consolas         UPPER HALF BLOCK
+  ▄  U+2584  0.55  ink 0.32     Consolas         LOWER HALF BLOCK
+  █  U+2588  0.55  ink 0.64     Consolas         FULL BLOCK
+  ▌  U+258C  0.55  ink 0.32     Consolas         LEFT HALF BLOCK
+  ▐  U+2590  0.55  ink 0.32     Consolas         RIGHT HALF BLOCK
+  ░  U+2591  0.55  ink 0.08     Consolas         LIGHT SHADE
+  ▒  U+2592  0.55  ink 0.16     Consolas         MEDIUM SHADE
+  ▓  U+2593  0.55  ink 0.48     Consolas         DARK SHADE
+-- width 0.58 --  ▋
+  ▋  U+258B  0.58  ink 0.56     Segoe UI Symbol  LEFT FIVE EIGHTHS BLOCK
+-- width 0.70 --  ▊
+  ▊  U+258A  0.70  ink 0.67     Segoe UI Symbol  LEFT THREE QUARTERS BLOCK
+-- width 0.82 --  ▉
+  ▉  U+2589  0.82  ink 0.79     Segoe UI Symbol  LEFT SEVEN EIGHTHS BLOCK
+-- width 0.94 --  ▁▂▃▅▆▇▔▕▖▗▘▙▚▛▜▝▞▟
+  ▁  U+2581  0.94  ink 0.12     Segoe UI Symbol  LOWER ONE EIGHTH BLOCK
+  ▂  U+2582  0.94  ink 0.22     Segoe UI Symbol  LOWER ONE QUARTER BLOCK
+  ▃  U+2583  0.94  ink 0.34     Segoe UI Symbol  LOWER THREE EIGHTHS BLOCK
+  ▅  U+2585  0.94  ink 0.56     Segoe UI Symbol  LOWER FIVE EIGHTHS BLOCK
+  ▆  U+2586  0.94  ink 0.67     Segoe UI Symbol  LOWER THREE QUARTERS BLOCK
+  ▇  U+2587  0.94  ink 0.79     Segoe UI Symbol  LOWER SEVEN EIGHTHS BLOCK
+  ▔  U+2594  0.94  ink 0.12     Segoe UI Symbol  UPPER ONE EIGHTH BLOCK
+  ▕  U+2595  0.94  ink 0.11     Segoe UI Symbol  RIGHT ONE EIGHTH BLOCK
+  ▖  U+2596  0.94  ink 0.22     Segoe UI Symbol  QUADRANT LOWER LEFT
+  ▗  U+2597  0.94  ink 0.22     Segoe UI Symbol  QUADRANT LOWER RIGHT
+  ▘  U+2598  0.94  ink 0.22     Segoe UI Symbol  QUADRANT UPPER LEFT
+  ▙  U+2599  0.94  ink 0.67     Segoe UI Symbol  QUADRANT UPPER LEFT AND LOWER LEFT AND LOWER RIGHT
+  ▚  U+259A  0.94  ink 0.45     Segoe UI Symbol  QUADRANT UPPER LEFT AND LOWER RIGHT
+  ▛  U+259B  0.94  ink 0.67     Segoe UI Symbol  QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER LEFT
+  ▜  U+259C  0.94  ink 0.67     Segoe UI Symbol  QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER RIGHT
+  ▝  U+259D  0.94  ink 0.22     Segoe UI Symbol  QUADRANT UPPER RIGHT
+  ▞  U+259E  0.94  ink 0.45     Segoe UI Symbol  QUADRANT UPPER RIGHT AND LOWER LEFT
+  ▟  U+259F  0.94  ink 0.67     Segoe UI Symbol  QUADRANT UPPER RIGHT AND LOWER LEFT AND LOWER RIGHT
+
+==========================================================================================
+Geometric Shapes  U+25A0-U+25FF  (96 glyphs)
+==========================================================================================
+-- width 0.55 --  ■□▪▫▬▲▴▸►▼▾◂◄◊○◌●◘◙◦
+  ■  U+25A0  0.55  ink 0.30  E  Consolas         BLACK SQUARE
+  □  U+25A1  0.55  ink 0.06  E  Consolas         WHITE SQUARE
+  ▪  U+25AA  0.55  ink 0.08  E  Consolas         BLACK SMALL SQUARE
+  ▫  U+25AB  0.55  ink 0.04  E  Consolas         WHITE SMALL SQUARE
+  ▬  U+25AC  0.55  ink 0.11  E  Consolas         BLACK RECTANGLE
+  ▲  U+25B2  0.55  ink 0.15  E  Consolas         BLACK UP-POINTING TRIANGLE
+  ▴  U+25B4  0.55  ink 0.05  E  Consolas         BLACK UP-POINTING SMALL TRIANGLE
+  ▸  U+25B8  0.55  ink 0.05  E  Consolas         BLACK RIGHT-POINTING SMALL TRIANGLE
+  ►  U+25BA  0.55  ink 0.09  E  Consolas         BLACK RIGHT-POINTING POINTER
+  ▼  U+25BC  0.55  ink 0.15  E  Consolas         BLACK DOWN-POINTING TRIANGLE
+  ▾  U+25BE  0.55  ink 0.05  E  Consolas         BLACK DOWN-POINTING SMALL TRIANGLE
+  ◂  U+25C2  0.55  ink 0.05  E  Consolas         BLACK LEFT-POINTING SMALL TRIANGLE
+  ◄  U+25C4  0.55  ink 0.09  E  Consolas         BLACK LEFT-POINTING POINTER
+  ◊  U+25CA  0.55  ink 0.11  E  Consolas         LOZENGE
+  ○  U+25CB  0.55  ink 0.09  E  Consolas         WHITE CIRCLE
+  ◌  U+25CC  0.55  ink 0.05  E  Consolas         DOTTED CIRCLE
+  ●  U+25CF  0.55  ink 0.15  E  Consolas         BLACK CIRCLE
+  ◘  U+25D8  0.55  ink 0.48  E  Consolas         INVERSE BULLET
+  ◙  U+25D9  0.55  ink 0.23  E  Consolas         INVERSE WHITE CIRCLE
+  ◦  U+25E6  0.55  ink 0.02  E  Consolas         WHITE BULLET
+-- width 0.86 --  ▢▣▤▥▦▧▨▩△▵▶▷▹▻▽▿◀◁◃◅◆◇◈◉◍◎◐◑◒◓◔◕◖◗◚◛◜◝◞◟◠◡◢◣◤◥◧◨◩◪◫◬◭◮◰◱◲◳◴◵◶◷◸◹◺◻◼◽◾◿
+  ▢  U+25A2  0.86  ink 0.14  E  Segoe UI Symbol  WHITE SQUARE WITH ROUNDED CORNERS
+  ▣  U+25A3  0.86  ink 0.26  E  Segoe UI Symbol  WHITE SQUARE CONTAINING BLACK SMALL SQUARE
+  ▤  U+25A4  0.86  ink 0.26  E  Segoe UI Symbol  SQUARE WITH HORIZONTAL FILL
+  ▥  U+25A5  0.86  ink 0.26  E  Segoe UI Symbol  SQUARE WITH VERTICAL FILL
+  ▦  U+25A6  0.86  ink 0.33  E  Segoe UI Symbol  SQUARE WITH ORTHOGONAL CROSSHATCH FILL
+  ▧  U+25A7  0.86  ink 0.29  E  Segoe UI Symbol  SQUARE WITH UPPER LEFT TO LOWER RIGHT FILL
+  ▨  U+25A8  0.86  ink 0.29  E  Segoe UI Symbol  SQUARE WITH UPPER RIGHT TO LOWER LEFT FILL
+  ▩  U+25A9  0.86  ink 0.37  E  Segoe UI Symbol  SQUARE WITH DIAGONAL CROSSHATCH FILL
+  △  U+25B3  0.86  ink 0.12  E  Segoe UI Symbol  WHITE UP-POINTING TRIANGLE
+  ▵  U+25B5  0.86  ink 0.05  E  Segoe UI Symbol  WHITE UP-POINTING SMALL TRIANGLE
+  ▶  U+25B6  0.86  ink 0.27  E  Segoe UI Symbol  BLACK RIGHT-POINTING TRIANGLE
+  ▷  U+25B7  0.86  ink 0.12  E  Segoe UI Symbol  WHITE RIGHT-POINTING TRIANGLE
+  ▹  U+25B9  0.86  ink 0.05  E  Segoe UI Symbol  WHITE RIGHT-POINTING SMALL TRIANGLE
+  ▻  U+25BB  0.86  ink 0.08  E  Segoe UI Symbol  WHITE RIGHT-POINTING POINTER
+  ▽  U+25BD  0.86  ink 0.12  E  Segoe UI Symbol  WHITE DOWN-POINTING TRIANGLE
+  ▿  U+25BF  0.86  ink 0.05  E  Segoe UI Symbol  WHITE DOWN-POINTING SMALL TRIANGLE
+  ◀  U+25C0  0.86  ink 0.27  E  Segoe UI Symbol  BLACK LEFT-POINTING TRIANGLE
+  ◁  U+25C1  0.86  ink 0.12  E  Segoe UI Symbol  WHITE LEFT-POINTING TRIANGLE
+  ◃  U+25C3  0.86  ink 0.05  E  Segoe UI Symbol  WHITE LEFT-POINTING SMALL TRIANGLE
+  ◅  U+25C5  0.86  ink 0.08  E  Segoe UI Symbol  WHITE LEFT-POINTING POINTER
+  ◆  U+25C6  0.86  ink 0.25  E  Segoe UI Symbol  BLACK DIAMOND
+  ◇  U+25C7  0.86  ink 0.11  E  Segoe UI Symbol  WHITE DIAMOND
+  ◈  U+25C8  0.86  ink 0.16  E  Segoe UI Symbol  WHITE DIAMOND CONTAINING BLACK SMALL DIAMOND
+  ◉  U+25C9  0.86  ink 0.28  E  Segoe UI Symbol  FISHEYE
+  ◍  U+25CD  0.86  ink 0.26  E  Segoe UI Symbol  CIRCLE WITH VERTICAL FILL
+  ◎  U+25CE  0.86  ink 0.20  E  Segoe UI Symbol  BULLSEYE
+  ◐  U+25D0  0.86  ink 0.27  E  Segoe UI Symbol  CIRCLE WITH LEFT HALF BLACK
+  ◑  U+25D1  0.86  ink 0.27  E  Segoe UI Symbol  CIRCLE WITH RIGHT HALF BLACK
+  ◒  U+25D2  0.86  ink 0.27  E  Segoe UI Symbol  CIRCLE WITH LOWER HALF BLACK
+  ◓  U+25D3  0.86  ink 0.27  E  Segoe UI Symbol  CIRCLE WITH UPPER HALF BLACK
+  ◔  U+25D4  0.86  ink 0.20  E  Segoe UI Symbol  CIRCLE WITH UPPER RIGHT QUADRANT BLACK
+  ◕  U+25D5  0.86  ink 0.34  E  Segoe UI Symbol  CIRCLE WITH ALL BUT UPPER LEFT QUADRANT BLACK
+  ◖  U+25D6  0.86  ink 0.21  E  Segoe UI Symbol  LEFT HALF BLACK CIRCLE
+  ◗  U+25D7  0.86  ink 0.21  E  Segoe UI Symbol  RIGHT HALF BLACK CIRCLE
+  ◚  U+25DA  0.86  ink 0.20  E  Segoe UI Symbol  UPPER HALF INVERSE WHITE CIRCLE
+  ◛  U+25DB  0.86  ink 0.20  E  Segoe UI Symbol  LOWER HALF INVERSE WHITE CIRCLE
+  ◜  U+25DC  0.86  ink 0.03  E  Segoe UI Symbol  UPPER LEFT QUADRANT CIRCULAR ARC
+  ◝  U+25DD  0.86  ink 0.03  E  Segoe UI Symbol  UPPER RIGHT QUADRANT CIRCULAR ARC
+  ◞  U+25DE  0.86  ink 0.03  E  Segoe UI Symbol  LOWER RIGHT QUADRANT CIRCULAR ARC
+  ◟  U+25DF  0.86  ink 0.03  E  Segoe UI Symbol  LOWER LEFT QUADRANT CIRCULAR ARC
+  ◠  U+25E0  0.86  ink 0.06  E  Segoe UI Symbol  UPPER HALF CIRCLE
+  ◡  U+25E1  0.86  ink 0.06  E  Segoe UI Symbol  LOWER HALF CIRCLE
+  ◢  U+25E2  0.86  ink 0.25  E  Segoe UI Symbol  BLACK LOWER RIGHT TRIANGLE
+  ◣  U+25E3  0.86  ink 0.25  E  Segoe UI Symbol  BLACK LOWER LEFT TRIANGLE
+  ◤  U+25E4  0.86  ink 0.25  E  Segoe UI Symbol  BLACK UPPER LEFT TRIANGLE
+  ◥  U+25E5  0.86  ink 0.25  E  Segoe UI Symbol  BLACK UPPER RIGHT TRIANGLE
+  ◧  U+25E7  0.86  ink 0.32  E  Segoe UI Symbol  SQUARE WITH LEFT HALF BLACK
+  ◨  U+25E8  0.86  ink 0.32  E  Segoe UI Symbol  SQUARE WITH RIGHT HALF BLACK
+  ◩  U+25E9  0.86  ink 0.32  E  Segoe UI Symbol  SQUARE WITH UPPER LEFT DIAGONAL HALF BLACK
+  ◪  U+25EA  0.86  ink 0.32  E  Segoe UI Symbol  SQUARE WITH LOWER RIGHT DIAGONAL HALF BLACK
+  ◫  U+25EB  0.86  ink 0.19  E  Segoe UI Symbol  WHITE SQUARE WITH VERTICAL BISECTING LINE
+  ◬  U+25EC  0.86  ink 0.13  E  Segoe UI Symbol  WHITE UP-POINTING TRIANGLE WITH DOT
+  ◭  U+25ED  0.86  ink 0.20  E  Segoe UI Symbol  UP-POINTING TRIANGLE WITH LEFT HALF BLACK
+  ◮  U+25EE  0.86  ink 0.20  E  Segoe UI Symbol  UP-POINTING TRIANGLE WITH RIGHT HALF BLACK
+  ◰  U+25F0  0.86  ink 0.19  E  Segoe UI Symbol  WHITE SQUARE WITH UPPER LEFT QUADRANT
+  ◱  U+25F1  0.86  ink 0.19  E  Segoe UI Symbol  WHITE SQUARE WITH LOWER LEFT QUADRANT
+  ◲  U+25F2  0.86  ink 0.19  E  Segoe UI Symbol  WHITE SQUARE WITH LOWER RIGHT QUADRANT
+  ◳  U+25F3  0.86  ink 0.19  E  Segoe UI Symbol  WHITE SQUARE WITH UPPER RIGHT QUADRANT
+  ◴  U+25F4  0.86  ink 0.16  E  Segoe UI Symbol  WHITE CIRCLE WITH UPPER LEFT QUADRANT
+  ◵  U+25F5  0.86  ink 0.16  E  Segoe UI Symbol  WHITE CIRCLE WITH LOWER LEFT QUADRANT
+  ◶  U+25F6  0.86  ink 0.16  E  Segoe UI Symbol  WHITE CIRCLE WITH LOWER RIGHT QUADRANT
+  ◷  U+25F7  0.86  ink 0.16  E  Segoe UI Symbol  WHITE CIRCLE WITH UPPER RIGHT QUADRANT
+  ◸  U+25F8  0.86  ink 0.10  E  Segoe UI Symbol  UPPER LEFT TRIANGLE
+  ◹  U+25F9  0.86  ink 0.10  E  Segoe UI Symbol  UPPER RIGHT TRIANGLE
+  ◺  U+25FA  0.86  ink 0.10  E  Segoe UI Symbol  LOWER LEFT TRIANGLE
+  ◻  U+25FB  0.86  ink 0.13  E  Segoe UI Symbol  WHITE MEDIUM SQUARE
+  ◼  U+25FC  0.86  ink 0.34  E  Segoe UI Symbol  BLACK MEDIUM SQUARE
+  ◽  U+25FD  0.86  ink 0.06  E  Segoe UI Symbol  WHITE MEDIUM SMALL SQUARE
+  ◾  U+25FE  0.86  ink 0.10  E  Segoe UI Symbol  BLACK MEDIUM SMALL SQUARE
+  ◿  U+25FF  0.86  ink 0.10  E  Segoe UI Symbol  LOWER RIGHT TRIANGLE
+-- width 1.00 --  ▭▮▯▰▱
+  ▭  U+25AD  1.00  ink 0.16  E  Segoe UI Symbol  WHITE RECTANGLE
+  ▮  U+25AE  1.00  ink 0.49  E  Segoe UI Symbol  BLACK VERTICAL RECTANGLE
+  ▯  U+25AF  1.00  ink 0.16  E  Segoe UI Symbol  WHITE VERTICAL RECTANGLE
+  ▰  U+25B0  1.00  ink 0.49  E  Segoe UI Symbol  BLACK PARALLELOGRAM
+  ▱  U+25B1  1.00  ink 0.16  E  Segoe UI Symbol  WHITE PARALLELOGRAM
+-- width 1.12 --  ◯
+  ◯  U+25EF  1.12  ink 0.18  E  Segoe UI Symbol  LARGE CIRCLE
+
+==========================================================================================
+Geometric Shapes Extended  U+1F780-U+1F7D8  (89 glyphs)
+==========================================================================================
+-- width 0.26 --  🞌🞝
+  🞌  U+1F78C  0.26  ink 0.01     Segoe UI Symbol  BLACK TINY SQUARE
+  🞝  U+1F79D  0.26  ink 0.01     Segoe UI Symbol  BLACK TINY LOZENGE
+-- width 0.30 --  🞗
+  🞗  U+1F797  0.30  ink 0.01     Segoe UI Symbol  BLACK TINY DIAMOND
+-- width 0.31 --  🞞
+  🞞  U+1F79E  0.31  ink 0.01     Segoe UI Symbol  BLACK VERY SMALL LOZENGE
+-- width 0.36 --  🞄🞍
+  🞄  U+1F784  0.36  ink 0.03     Segoe UI Symbol  BLACK SLIGHTLY SMALL CIRCLE
+  🞍  U+1F78D  0.36  ink 0.04     Segoe UI Symbol  BLACK SLIGHTLY SMALL SQUARE
+-- width 0.37 --  🞘
+  🞘  U+1F798  0.37  ink 0.02     Segoe UI Symbol  BLACK VERY SMALL DIAMOND
+-- width 0.48 --  🞟
+  🞟  U+1F79F  0.48  ink 0.07     Segoe UI Symbol  BLACK MEDIUM SMALL LOZENGE
+-- width 0.53 --  🞀🞂
+  🞀  U+1F780  0.53  ink 0.13     Segoe UI Symbol  BLACK LEFT-POINTING ISOSCELES RIGHT TRIANGLE
+  🞂  U+1F782  0.53  ink 0.13     Segoe UI Symbol  BLACK RIGHT-POINTING ISOSCELES RIGHT TRIANGLE
+-- width 0.58 --  🞙
+  🞙  U+1F799  0.58  ink 0.09     Segoe UI Symbol  BLACK MEDIUM SMALL DIAMOND
+-- width 0.75 --  🞠
+  🞠  U+1F7A0  0.75  ink 0.15     Segoe UI Symbol  WHITE LOZENGE CONTAINING BLACK SMALL LOZENGE
+-- width 0.89 --  🞁🞃🞅🞆🞇🞈🞉🞊🞋🞎🞏🞐🞑🞒🞓🞔🞕🞖🞡🞢🞣🞤🞥🞦🞧🞨🞩🞪🞫🞬🞭🞮🞯🞰🞱🞲🞳🞴🞵🞶🞷🞸🞹🞺🞻🞼🞽🞾🞿🟀🟁🟂🟃🟄🟅🟆🟇🟉🟊🟋🟌🟍🟎🟏🟐🟑🟒🟓🟔🟕🟖🟗🟘
+  🞁  U+1F781  0.89  ink 0.13     Segoe UI Symbol  BLACK UP-POINTING ISOSCELES RIGHT TRIANGLE
+  🞃  U+1F783  0.89  ink 0.13     Segoe UI Symbol  BLACK DOWN-POINTING ISOSCELES RIGHT TRIANGLE
+  🞅  U+1F785  0.89  ink 0.19     Segoe UI Symbol  MEDIUM BOLD WHITE CIRCLE
+  🞆  U+1F786  0.89  ink 0.25     Segoe UI Symbol  BOLD WHITE CIRCLE
+  🞇  U+1F787  0.89  ink 0.32     Segoe UI Symbol  HEAVY WHITE CIRCLE
+  🞈  U+1F788  0.89  ink 0.35     Segoe UI Symbol  VERY HEAVY WHITE CIRCLE
+  🞉  U+1F789  0.89  ink 0.37     Segoe UI Symbol  EXTREMELY HEAVY WHITE CIRCLE
+  🞊  U+1F78A  0.89  ink 0.13     Segoe UI Symbol  WHITE CIRCLE CONTAINING BLACK SMALL CIRCLE
+  🞋  U+1F78B  0.89  ink 0.29     Segoe UI Symbol  ROUND TARGET
+  🞎  U+1F78E  0.89  ink 0.19     Segoe UI Symbol  LIGHT WHITE SQUARE
+  🞏  U+1F78F  0.89  ink 0.24     Segoe UI Symbol  MEDIUM WHITE SQUARE
+  🞐  U+1F790  0.89  ink 0.32     Segoe UI Symbol  BOLD WHITE SQUARE
+  🞑  U+1F791  0.89  ink 0.41     Segoe UI Symbol  HEAVY WHITE SQUARE
+  🞒  U+1F792  0.89  ink 0.44     Segoe UI Symbol  VERY HEAVY WHITE SQUARE
+  🞓  U+1F793  0.89  ink 0.46     Segoe UI Symbol  EXTREMELY HEAVY WHITE SQUARE
+  🞔  U+1F794  0.89  ink 0.22     Segoe UI Symbol  WHITE SQUARE CONTAINING BLACK VERY SMALL SQUARE
+  🞕  U+1F795  0.89  ink 0.30     Segoe UI Symbol  WHITE SQUARE CONTAINING BLACK MEDIUM SQUARE
+  🞖  U+1F796  0.89  ink 0.31     Segoe UI Symbol  SQUARE TARGET
+  🞡  U+1F7A1  0.89  ink 0.07     Segoe UI Symbol  THIN GREEK CROSS
+  🞢  U+1F7A2  0.89  ink 0.10     Segoe UI Symbol  LIGHT GREEK CROSS
+  🞣  U+1F7A3  0.89  ink 0.13     Segoe UI Symbol  MEDIUM GREEK CROSS
+  🞤  U+1F7A4  0.89  ink 0.16     Segoe UI Symbol  BOLD GREEK CROSS
+  🞥  U+1F7A5  0.89  ink 0.19     Segoe UI Symbol  VERY BOLD GREEK CROSS
+  🞦  U+1F7A6  0.89  ink 0.24     Segoe UI Symbol  VERY HEAVY GREEK CROSS
+  🞧  U+1F7A7  0.89  ink 0.29     Segoe UI Symbol  EXTREMELY HEAVY GREEK CROSS
+  🞨  U+1F7A8  0.89  ink 0.07     Segoe UI Symbol  THIN SALTIRE
+  🞩  U+1F7A9  0.89  ink 0.10     Segoe UI Symbol  LIGHT SALTIRE
+  🞪  U+1F7AA  0.89  ink 0.13     Segoe UI Symbol  MEDIUM SALTIRE
+  🞫  U+1F7AB  0.89  ink 0.16     Segoe UI Symbol  BOLD SALTIRE
+  🞬  U+1F7AC  0.89  ink 0.19     Segoe UI Symbol  HEAVY SALTIRE
+  🞭  U+1F7AD  0.89  ink 0.24     Segoe UI Symbol  VERY HEAVY SALTIRE
+  🞮  U+1F7AE  0.89  ink 0.29     Segoe UI Symbol  EXTREMELY HEAVY SALTIRE
+  🞯  U+1F7AF  0.89  ink 0.08     Segoe UI Symbol  LIGHT FIVE SPOKED ASTERISK
+  🞰  U+1F7B0  0.89  ink 0.12     Segoe UI Symbol  MEDIUM FIVE SPOKED ASTERISK
+  🞱  U+1F7B1  0.89  ink 0.16     Segoe UI Symbol  BOLD FIVE SPOKED ASTERISK
+  🞲  U+1F7B2  0.89  ink 0.19     Segoe UI Symbol  HEAVY FIVE SPOKED ASTERISK
+  🞳  U+1F7B3  0.89  ink 0.23     Segoe UI Symbol  VERY HEAVY FIVE SPOKED ASTERISK
+  🞴  U+1F7B4  0.89  ink 0.28     Segoe UI Symbol  EXTREMELY HEAVY FIVE SPOKED ASTERISK
+  🞵  U+1F7B5  0.89  ink 0.10     Segoe UI Symbol  LIGHT SIX SPOKED ASTERISK
+  🞶  U+1F7B6  0.89  ink 0.14     Segoe UI Symbol  MEDIUM SIX SPOKED ASTERISK
+  🞷  U+1F7B7  0.89  ink 0.18     Segoe UI Symbol  BOLD SIX SPOKED ASTERISK
+  🞸  U+1F7B8  0.89  ink 0.22     Segoe UI Symbol  HEAVY SIX SPOKED ASTERISK
+  🞹  U+1F7B9  0.89  ink 0.26     Segoe UI Symbol  VERY HEAVY SIX SPOKED ASTERISK
+  🞺  U+1F7BA  0.89  ink 0.32     Segoe UI Symbol  EXTREMELY HEAVY SIX SPOKED ASTERISK
+  🞻  U+1F7BB  0.89  ink 0.13     Segoe UI Symbol  LIGHT EIGHT SPOKED ASTERISK
+  🞼  U+1F7BC  0.89  ink 0.18     Segoe UI Symbol  MEDIUM EIGHT SPOKED ASTERISK
+  🞽  U+1F7BD  0.89  ink 0.23     Segoe UI Symbol  BOLD EIGHT SPOKED ASTERISK
+  🞾  U+1F7BE  0.89  ink 0.28     Segoe UI Symbol  HEAVY EIGHT SPOKED ASTERISK
+  🞿  U+1F7BF  0.89  ink 0.32     Segoe UI Symbol  VERY HEAVY EIGHT SPOKED ASTERISK
+  🟀  U+1F7C0  0.89  ink 0.06     Segoe UI Symbol  LIGHT THREE POINTED BLACK STAR
+  🟁  U+1F7C1  0.89  ink 0.08     Segoe UI Symbol  MEDIUM THREE POINTED BLACK STAR
+  🟂  U+1F7C2  0.89  ink 0.12     Segoe UI Symbol  THREE POINTED BLACK STAR
+  🟃  U+1F7C3  0.89  ink 0.06     Segoe UI Symbol  MEDIUM THREE POINTED PINWHEEL STAR
+  🟄  U+1F7C4  0.89  ink 0.09     Segoe UI Symbol  LIGHT FOUR POINTED BLACK STAR
+  🟅  U+1F7C5  0.89  ink 0.13     Segoe UI Symbol  MEDIUM FOUR POINTED BLACK STAR
+  🟆  U+1F7C6  0.89  ink 0.18     Segoe UI Symbol  FOUR POINTED BLACK STAR
+  🟇  U+1F7C7  0.89  ink 0.09     Segoe UI Symbol  MEDIUM FOUR POINTED PINWHEEL STAR
+  🟉  U+1F7C9  0.89  ink 0.10     Segoe UI Symbol  LIGHT FIVE POINTED BLACK STAR
+  🟊  U+1F7CA  0.89  ink 0.19     Segoe UI Symbol  HEAVY FIVE POINTED BLACK STAR
+  🟋  U+1F7CB  0.89  ink 0.18     Segoe UI Symbol  MEDIUM SIX POINTED BLACK STAR
+  🟌  U+1F7CC  0.89  ink 0.23     Segoe UI Symbol  HEAVY SIX POINTED BLACK STAR
+  🟍  U+1F7CD  0.89  ink 0.11     Segoe UI Symbol  SIX POINTED PINWHEEL STAR
+  🟎  U+1F7CE  0.89  ink 0.14     Segoe UI Symbol  MEDIUM EIGHT POINTED BLACK STAR
+  🟏  U+1F7CF  0.89  ink 0.19     Segoe UI Symbol  HEAVY EIGHT POINTED BLACK STAR
+  🟐  U+1F7D0  0.89  ink 0.31     Segoe UI Symbol  VERY HEAVY EIGHT POINTED BLACK STAR
+  🟑  U+1F7D1  0.89  ink 0.14     Segoe UI Symbol  HEAVY EIGHT POINTED PINWHEEL STAR
+  🟒  U+1F7D2  0.89  ink 0.14     Segoe UI Symbol  LIGHT TWELVE POINTED BLACK STAR
+  🟓  U+1F7D3  0.89  ink 0.29     Segoe UI Symbol  HEAVY TWELVE POINTED BLACK STAR
+  🟔  U+1F7D4  0.89  ink 0.18     Segoe UI Symbol  HEAVY TWELVE POINTED PINWHEEL STAR
+  🟕  U+1F7D5  0.89  ink 0.07     Segoe UI Symbol  CIRCLED TRIANGLE
+  🟖  U+1F7D6  0.89  ink 0.34     Segoe UI Symbol  NEGATIVE CIRCLED TRIANGLE
+  🟗  U+1F7D7  0.89  ink 0.06     Segoe UI Symbol  CIRCLED SQUARE
+  🟘  U+1F7D8  0.89  ink 0.33     Segoe UI Symbol  NEGATIVE CIRCLED SQUARE
+-- width 0.99 --  🞚🞛🞜
+  🞚  U+1F79A  0.99  ink 0.17     Segoe UI Symbol  WHITE DIAMOND CONTAINING BLACK VERY SMALL DIAMOND
+  🞛  U+1F79B  0.99  ink 0.22     Segoe UI Symbol  WHITE DIAMOND CONTAINING BLACK MEDIUM DIAMOND
+  🞜  U+1F79C  0.99  ink 0.21     Segoe UI Symbol  DIAMOND TARGET
+-- width 1.00 --  🟈
+  🟈  U+1F7C8  1.00  ink 0.10     Segoe UI Symbol  REVERSE LIGHT FOUR POINTED PINWHEEL STAR
+
+==========================================================================================
+Misc Symbols and Arrows (shapes)  U+2B12-U+2B59  (72 glyphs)
+==========================================================================================
+-- width 0.54 --  ⬝⬞⬩⬪⬫⭑⭒
+  ⬝  U+2B1D  0.54  ink 0.03     Segoe UI Symbol  BLACK VERY SMALL SQUARE
+  ⬞  U+2B1E  0.54  ink 0.04     Segoe UI Symbol  WHITE VERY SMALL SQUARE
+  ⬩  U+2B29  0.54  ink 0.05     Segoe UI Symbol  BLACK SMALL DIAMOND
+  ⬪  U+2B2A  0.54  ink 0.07     Segoe UI Symbol  BLACK SMALL LOZENGE
+  ⬫  U+2B2B  0.54  ink 0.05     Segoe UI Symbol  WHITE SMALL LOZENGE
+  ⭑  U+2B51  0.54  ink 0.03  E  Segoe UI Symbol  BLACK SMALL STAR
+  ⭒  U+2B52  0.54  ink 0.02  E  Segoe UI Symbol  WHITE SMALL STAR
+-- width 0.55 --  ⭍⭎⭏
+  ⭍  U+2B4D  0.55  ink 0.13     Segoe UI Symbol  DOWNWARDS TRIANGLE-HEADED ZIGZAG ARROW
+  ⭎  U+2B4E  0.55  ink 0.05     Segoe UI Symbol  SHORT SLANTED NORTH ARROW
+  ⭏  U+2B4F  0.55  ink 0.05     Segoe UI Symbol  SHORT BACKSLANTED SOUTH ARROW
+-- width 0.79 --  ⬟⬠⬡⬢⭓⭔
+  ⬟  U+2B1F  0.79  ink 0.34     Segoe UI Symbol  BLACK PENTAGON
+  ⬠  U+2B20  0.79  ink 0.12     Segoe UI Symbol  WHITE PENTAGON
+  ⬡  U+2B21  0.79  ink 0.12     Segoe UI Symbol  WHITE HEXAGON
+  ⬢  U+2B22  0.79  ink 0.34     Segoe UI Symbol  BLACK HEXAGON
+  ⭓  U+2B53  0.79  ink 0.34     Segoe UI Symbol  BLACK RIGHT-POINTING PENTAGON
+  ⭔  U+2B54  0.79  ink 0.12     Segoe UI Symbol  WHITE RIGHT-POINTING PENTAGON
+-- width 0.81 --  ⬣
+  ⬣  U+2B23  0.81  ink 0.34     Segoe UI Symbol  HORIZONTAL BLACK HEXAGON
+-- width 0.82 --  ⬬⬭
+  ⬬  U+2B2C  0.82  ink 0.26     Segoe UI Symbol  BLACK HORIZONTAL ELLIPSE
+  ⬭  U+2B2D  0.82  ink 0.10     Segoe UI Symbol  WHITE HORIZONTAL ELLIPSE
+-- width 0.86 --  ⬒⬓⬔⬕⬖⬗⬘⬙⬚⬛⬜⬤⬥⬦⬧⬨⬰⬴⬵⬶⬹⬺⬻⬼⬾⬿⭀⭁⭂⭃⭄⭇⭈⭉⭊⭋⭌⭐⭕
+  ⬒  U+2B12  0.86  ink 0.32  E  Segoe UI Symbol  SQUARE WITH TOP HALF BLACK
+  ⬓  U+2B13  0.86  ink 0.31  E  Segoe UI Symbol  SQUARE WITH BOTTOM HALF BLACK
+  ⬔  U+2B14  0.86  ink 0.32  E  Segoe UI Symbol  SQUARE WITH UPPER RIGHT DIAGONAL HALF BLACK
+  ⬕  U+2B15  0.86  ink 0.32  E  Segoe UI Symbol  SQUARE WITH LOWER LEFT DIAGONAL HALF BLACK
+  ⬖  U+2B16  0.86  ink 0.18  E  Segoe UI Symbol  DIAMOND WITH LEFT HALF BLACK
+  ⬗  U+2B17  0.86  ink 0.18  E  Segoe UI Symbol  DIAMOND WITH RIGHT HALF BLACK
+  ⬘  U+2B18  0.86  ink 0.18  E  Segoe UI Symbol  DIAMOND WITH TOP HALF BLACK
+  ⬙  U+2B19  0.86  ink 0.18  E  Segoe UI Symbol  DIAMOND WITH BOTTOM HALF BLACK
+  ⬚  U+2B1A  0.86  ink 0.07  E  Segoe UI Symbol  DOTTED SQUARE
+  ⬛  U+2B1B  0.86  ink 0.49  E  Segoe UI Symbol  BLACK LARGE SQUARE
+  ⬜  U+2B1C  0.86  ink 0.15  E  Segoe UI Symbol  WHITE LARGE SQUARE
+  ⬤  U+2B24  0.86  ink 0.51     Segoe UI Symbol  BLACK LARGE CIRCLE
+  ⬥  U+2B25  0.86  ink 0.13     Segoe UI Symbol  BLACK MEDIUM DIAMOND
+  ⬦  U+2B26  0.86  ink 0.08     Segoe UI Symbol  WHITE MEDIUM DIAMOND
+  ⬧  U+2B27  0.86  ink 0.17     Segoe UI Symbol  BLACK MEDIUM LOZENGE
+  ⬨  U+2B28  0.86  ink 0.09     Segoe UI Symbol  WHITE MEDIUM LOZENGE
+  ⬰  U+2B30  0.86  ink 0.10     Segoe UI Symbol  LEFT ARROW WITH SMALL CIRCLE
+  ⬴  U+2B34  0.86  ink 0.08     Segoe UI Symbol  LEFTWARDS TWO-HEADED ARROW WITH VERTICAL STROKE
+  ⬵  U+2B35  0.86  ink 0.10     Segoe UI Symbol  LEFTWARDS TWO-HEADED ARROW WITH DOUBLE VERTICAL STROKE
+  ⬶  U+2B36  0.86  ink 0.09     Segoe UI Symbol  LEFTWARDS TWO-HEADED ARROW FROM BAR
+  ⬹  U+2B39  0.86  ink 0.08     Segoe UI Symbol  LEFTWARDS ARROW WITH TAIL WITH VERTICAL STROKE
+  ⬺  U+2B3A  0.86  ink 0.09     Segoe UI Symbol  LEFTWARDS ARROW WITH TAIL WITH DOUBLE VERTICAL STROKE
+  ⬻  U+2B3B  0.86  ink 0.08     Segoe UI Symbol  LEFTWARDS TWO-HEADED ARROW WITH TAIL
+  ⬼  U+2B3C  0.86  ink 0.09     Segoe UI Symbol  LEFTWARDS TWO-HEADED ARROW WITH TAIL WITH VERTICAL STROKE
+  ⬾  U+2B3E  0.86  ink 0.08     Segoe UI Symbol  LEFTWARDS ARROW THROUGH X
+  ⬿  U+2B3F  0.86  ink 0.06     Segoe UI Symbol  WAVE ARROW POINTING DIRECTLY LEFT
+  ⭀  U+2B40  0.86  ink 0.08     Segoe UI Symbol  EQUALS SIGN ABOVE LEFTWARDS ARROW
+  ⭁  U+2B41  0.86  ink 0.08     Segoe UI Symbol  REVERSE TILDE OPERATOR ABOVE LEFTWARDS ARROW
+  ⭂  U+2B42  0.86  ink 0.10     Segoe UI Symbol  LEFTWARDS ARROW ABOVE REVERSE ALMOST EQUAL TO
+  ⭃  U+2B43  0.86  ink 0.10     Segoe UI Symbol  RIGHTWARDS ARROW THROUGH GREATER-THAN
+  ⭄  U+2B44  0.86  ink 0.12     Segoe UI Symbol  RIGHTWARDS ARROW THROUGH SUPERSET
+  ⭇  U+2B47  0.86  ink 0.08     Segoe UI Symbol  REVERSE TILDE OPERATOR ABOVE RIGHTWARDS ARROW
+  ⭈  U+2B48  0.86  ink 0.10     Segoe UI Symbol  RIGHTWARDS ARROW ABOVE REVERSE ALMOST EQUAL TO
+  ⭉  U+2B49  0.86  ink 0.08     Segoe UI Symbol  TILDE OPERATOR ABOVE LEFTWARDS ARROW
+  ⭊  U+2B4A  0.86  ink 0.10     Segoe UI Symbol  LEFTWARDS ARROW ABOVE ALMOST EQUAL TO
+  ⭋  U+2B4B  0.86  ink 0.08     Segoe UI Symbol  LEFTWARDS ARROW ABOVE REVERSE TILDE OPERATOR
+  ⭌  U+2B4C  0.86  ink 0.08     Segoe UI Symbol  RIGHTWARDS ARROW ABOVE REVERSE TILDE OPERATOR
+  ⭐  U+2B50  0.86  ink 0.07  E  Segoe UI Symbol  WHITE MEDIUM STAR
+  ⭕  U+2B55  0.86  ink 0.13  E  Segoe UI Symbol  HEAVY LARGE CIRCLE
+-- width 0.88 --  ⭅⭆
+  ⭅  U+2B45  0.88  ink 0.14     Segoe UI Symbol  LEFTWARDS QUADRUPLE ARROW
+  ⭆  U+2B46  0.88  ink 0.14     Segoe UI Symbol  RIGHTWARDS QUADRUPLE ARROW
+-- width 0.90 --  ⬱
+  ⬱  U+2B31  0.90  ink 0.16     Segoe UI Symbol  THREE LEFTWARDS ARROWS
+-- width 0.98 --  ⬸
+  ⬸  U+2B38  0.98  ink 0.04     Segoe UI Symbol  LEFTWARDS ARROW WITH DOTTED STEM
+-- width 1.00 --  ⬮⬯⭖⭗⭘⭙
+  ⬮  U+2B2E  1.00  ink 0.53     Segoe UI Symbol  BLACK VERTICAL ELLIPSE
+  ⬯  U+2B2F  1.00  ink 0.17     Segoe UI Symbol  WHITE VERTICAL ELLIPSE
+  ⭖  U+2B56  1.00  ink 0.25     Segoe UI Symbol  HEAVY OVAL WITH OVAL INSIDE
+  ⭗  U+2B57  1.00  ink 0.20     Segoe UI Symbol  HEAVY CIRCLE WITH CIRCLE INSIDE
+  ⭘  U+2B58  1.00  ink 0.13     Segoe UI Symbol  HEAVY CIRCLE
+  ⭙  U+2B59  1.00  ink 0.28     Segoe UI Symbol  HEAVY CIRCLED SALTIRE
+-- width 1.01 --  ⬷⬽
+  ⬷  U+2B37  1.01  ink 0.08     Segoe UI Symbol  LEFTWARDS TWO-HEADED TRIPLE DASH ARROW
+  ⬽  U+2B3D  1.01  ink 0.12     Segoe UI Symbol  LEFTWARDS TWO-HEADED ARROW WITH TAIL WITH DOUBLE VERTICAL STROKE
+-- width 1.12 --  ⬲
+  ⬲  U+2B32  1.12  ink 0.21     Segoe UI Symbol  LEFT ARROW WITH CIRCLED PLUS
+-- width 1.40 --  ⬳
+  ⬳  U+2B33  1.40  ink 0.12     Segoe UI Symbol  LONG LEFTWARDS SQUIGGLE ARROW
+
+==========================================================================================
+Arrows  U+2190-U+21FF  (112 glyphs)
+==========================================================================================
+-- width 0.38 --  ↾↿⇂⇃
+  ↾  U+21BE  0.38  ink 0.05  E  Segoe UI Symbol  UPWARDS HARPOON WITH BARB RIGHTWARDS
+  ↿  U+21BF  0.38  ink 0.05  E  Segoe UI Symbol  UPWARDS HARPOON WITH BARB LEFTWARDS
+  ⇂  U+21C2  0.38  ink 0.05  E  Segoe UI Symbol  DOWNWARDS HARPOON WITH BARB RIGHTWARDS
+  ⇃  U+21C3  0.38  ink 0.05  E  Segoe UI Symbol  DOWNWARDS HARPOON WITH BARB LEFTWARDS
+-- width 0.47 --  ↟↡↥↧⇞⇟⇡⇣
+  ↟  U+219F  0.47  ink 0.07  E  Segoe UI Symbol  UPWARDS TWO HEADED ARROW
+  ↡  U+21A1  0.47  ink 0.07  E  Segoe UI Symbol  DOWNWARDS TWO HEADED ARROW
+  ↥  U+21A5  0.47  ink 0.07  E  Segoe UI Symbol  UPWARDS ARROW FROM BAR
+  ↧  U+21A7  0.47  ink 0.07  E  Segoe UI Symbol  DOWNWARDS ARROW FROM BAR
+  ⇞  U+21DE  0.47  ink 0.09  E  Segoe UI Symbol  UPWARDS ARROW WITH DOUBLE STROKE
+  ⇟  U+21DF  0.47  ink 0.09  E  Segoe UI Symbol  DOWNWARDS ARROW WITH DOUBLE STROKE
+  ⇡  U+21E1  0.47  ink 0.04  E  Segoe UI Symbol  UPWARDS DASHED ARROW
+  ⇣  U+21E3  0.47  ink 0.04  E  Segoe UI Symbol  DOWNWARDS DASHED ARROW
+-- width 0.55 --  ←↑→↓↔↕↨↰↱↲↳↵
+  ←  U+2190  0.55  ink 0.06  E  Consolas         LEFTWARDS ARROW
+  ↑  U+2191  0.55  ink 0.08  E  Consolas         UPWARDS ARROW
+  →  U+2192  0.55  ink 0.06  E  Consolas         RIGHTWARDS ARROW
+  ↓  U+2193  0.55  ink 0.08  E  Consolas         DOWNWARDS ARROW
+  ↔  U+2194  0.55  ink 0.09  E  Consolas         LEFT RIGHT ARROW
+  ↕  U+2195  0.55  ink 0.10  E  Consolas         UP DOWN ARROW
+  ↨  U+21A8  0.55  ink 0.12  E  Consolas         UP DOWN ARROW WITH BASE
+  ↰  U+21B0  0.55  ink 0.07  E  Segoe UI Symbol  UPWARDS ARROW WITH TIP LEFTWARDS
+  ↱  U+21B1  0.55  ink 0.07  E  Segoe UI Symbol  UPWARDS ARROW WITH TIP RIGHTWARDS
+  ↲  U+21B2  0.55  ink 0.07  E  Segoe UI Symbol  DOWNWARDS ARROW WITH TIP LEFTWARDS
+  ↳  U+21B3  0.55  ink 0.07  E  Segoe UI Symbol  DOWNWARDS ARROW WITH TIP RIGHTWARDS
+  ↵  U+21B5  0.55  ink 0.05  E  Segoe UI Symbol  DOWNWARDS ARROW WITH CORNER LEFTWARDS
+-- width 0.60 --  ⇑⇓⇕
+  ⇑  U+21D1  0.60  ink 0.09  E  Segoe UI Symbol  UPWARDS DOUBLE ARROW
+  ⇓  U+21D3  0.60  ink 0.09  E  Segoe UI Symbol  DOWNWARDS DOUBLE ARROW
+  ⇕  U+21D5  0.60  ink 0.10  E  Segoe UI Symbol  UP DOWN DOUBLE ARROW
+-- width 0.64 --  ⇧⇩⇪⇫⇬⇭⇮⇯⇳
+  ⇧  U+21E7  0.64  ink 0.04  E  Segoe UI Symbol  UPWARDS WHITE ARROW
+  ⇩  U+21E9  0.64  ink 0.04  E  Segoe UI Symbol  DOWNWARDS WHITE ARROW
+  ⇪  U+21EA  0.64  ink 0.05  E  Segoe UI Symbol  UPWARDS WHITE ARROW FROM BAR
+  ⇫  U+21EB  0.64  ink 0.05  E  Segoe UI Symbol  UPWARDS WHITE ARROW ON PEDESTAL
+  ⇬  U+21EC  0.64  ink 0.06  E  Segoe UI Symbol  UPWARDS WHITE ARROW ON PEDESTAL WITH HORIZONTAL BAR
+  ⇭  U+21ED  0.64  ink 0.06  E  Segoe UI Symbol  UPWARDS WHITE ARROW ON PEDESTAL WITH VERTICAL BAR
+  ⇮  U+21EE  0.64  ink 0.05  E  Segoe UI Symbol  UPWARDS WHITE DOUBLE ARROW
+  ⇯  U+21EF  0.64  ink 0.06  E  Segoe UI Symbol  UPWARDS WHITE DOUBLE ARROW ON PEDESTAL
+  ⇳  U+21F3  0.64  ink 0.05  E  Segoe UI Symbol  UP DOWN WHITE ARROW
+-- width 0.68 --  ↯
+  ↯  U+21AF  0.68  ink 0.09  E  Segoe UI Symbol  DOWNWARDS ZIGZAG ARROW
+-- width 0.73 --  ↖↗↘↙
+  ↖  U+2196  0.73  ink 0.06  E  Segoe UI Symbol  NORTH WEST ARROW
+  ↗  U+2197  0.73  ink 0.06  E  Segoe UI Symbol  NORTH EAST ARROW
+  ↘  U+2198  0.73  ink 0.06  E  Segoe UI Symbol  SOUTH EAST ARROW
+  ↙  U+2199  0.73  ink 0.06  E  Segoe UI Symbol  SOUTH WEST ARROW
+-- width 0.75 --  ⇖⇗⇘⇙
+  ⇖  U+21D6  0.75  ink 0.09  E  Segoe UI Symbol  NORTH WEST DOUBLE ARROW
+  ⇗  U+21D7  0.75  ink 0.09  E  Segoe UI Symbol  NORTH EAST DOUBLE ARROW
+  ⇘  U+21D8  0.75  ink 0.09  E  Segoe UI Symbol  SOUTH EAST DOUBLE ARROW
+  ⇙  U+21D9  0.75  ink 0.09  E  Segoe UI Symbol  SOUTH WEST DOUBLE ARROW
+-- width 0.80 --  ⇵
+  ⇵  U+21F5  0.80  ink 0.11  E  Segoe UI Symbol  DOWNWARDS ARROW LEFTWARDS OF UPWARDS ARROW
+-- width 0.82 --  ⇿
+  ⇿  U+21FF  0.82  ink 0.06  E  Segoe UI Symbol  LEFT RIGHT OPEN-HEADED ARROW
+-- width 0.83 --  ⇦⇨⇰
+  ⇦  U+21E6  0.83  ink 0.04  E  Segoe UI Symbol  LEFTWARDS WHITE ARROW
+  ⇨  U+21E8  0.83  ink 0.04  E  Segoe UI Symbol  RIGHTWARDS WHITE ARROW
+  ⇰  U+21F0  0.83  ink 0.05  E  Segoe UI Symbol  RIGHTWARDS WHITE ARROW FROM WALL
+-- width 0.85 --  ↴↶↷↺↻
+  ↴  U+21B4  0.85  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS ARROW WITH CORNER DOWNWARDS
+  ↶  U+21B6  0.85  ink 0.08  E  Segoe UI Symbol  ANTICLOCKWISE TOP SEMICIRCLE ARROW
+  ↷  U+21B7  0.85  ink 0.08  E  Segoe UI Symbol  CLOCKWISE TOP SEMICIRCLE ARROW
+  ↺  U+21BA  0.85  ink 0.10  E  Segoe UI Symbol  ANTICLOCKWISE OPEN CIRCLE ARROW
+  ↻  U+21BB  0.85  ink 0.10  E  Segoe UI Symbol  CLOCKWISE OPEN CIRCLE ARROW
+-- width 0.86 --  ↚↛↞↠↢↣↤↦↩↪↫↬↭↮↸↼↽⇀⇁⇍⇎⇏⇐⇒⇔⇚⇛⇜⇝⇠⇢⇱⇲⇴⇷⇸⇹⇺⇻⇼⇽⇾
+  ↚  U+219A  0.86  ink 0.07  E  Segoe UI Symbol  LEFTWARDS ARROW WITH STROKE
+  ↛  U+219B  0.86  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS ARROW WITH STROKE
+  ↞  U+219E  0.86  ink 0.07  E  Segoe UI Symbol  LEFTWARDS TWO HEADED ARROW
+  ↠  U+21A0  0.86  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS TWO HEADED ARROW
+  ↢  U+21A2  0.86  ink 0.07  E  Segoe UI Symbol  LEFTWARDS ARROW WITH TAIL
+  ↣  U+21A3  0.86  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS ARROW WITH TAIL
+  ↤  U+21A4  0.86  ink 0.07  E  Segoe UI Symbol  LEFTWARDS ARROW FROM BAR
+  ↦  U+21A6  0.86  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS ARROW FROM BAR
+  ↩  U+21A9  0.86  ink 0.17  E  Segoe UI Symbol  LEFTWARDS ARROW WITH HOOK
+  ↪  U+21AA  0.86  ink 0.17  E  Segoe UI Symbol  RIGHTWARDS ARROW WITH HOOK
+  ↫  U+21AB  0.86  ink 0.09  E  Segoe UI Symbol  LEFTWARDS ARROW WITH LOOP
+  ↬  U+21AC  0.86  ink 0.09  E  Segoe UI Symbol  RIGHTWARDS ARROW WITH LOOP
+  ↭  U+21AD  0.86  ink 0.08  E  Segoe UI Symbol  LEFT RIGHT WAVE ARROW
+  ↮  U+21AE  0.86  ink 0.09  E  Segoe UI Symbol  LEFT RIGHT ARROW WITH STROKE
+  ↸  U+21B8  0.86  ink 0.10  E  Segoe UI Symbol  NORTH WEST ARROW TO LONG BAR
+  ↼  U+21BC  0.86  ink 0.05  E  Segoe UI Symbol  LEFTWARDS HARPOON WITH BARB UPWARDS
+  ↽  U+21BD  0.86  ink 0.05  E  Segoe UI Symbol  LEFTWARDS HARPOON WITH BARB DOWNWARDS
+  ⇀  U+21C0  0.86  ink 0.05  E  Segoe UI Symbol  RIGHTWARDS HARPOON WITH BARB UPWARDS
+  ⇁  U+21C1  0.86  ink 0.05  E  Segoe UI Symbol  RIGHTWARDS HARPOON WITH BARB DOWNWARDS
+  ⇍  U+21CD  0.86  ink 0.11  E  Segoe UI Symbol  LEFTWARDS DOUBLE ARROW WITH STROKE
+  ⇎  U+21CE  0.86  ink 0.12  E  Segoe UI Symbol  LEFT RIGHT DOUBLE ARROW WITH STROKE
+  ⇏  U+21CF  0.86  ink 0.11  E  Segoe UI Symbol  RIGHTWARDS DOUBLE ARROW WITH STROKE
+  ⇐  U+21D0  0.86  ink 0.09  E  Segoe UI Symbol  LEFTWARDS DOUBLE ARROW
+  ⇒  U+21D2  0.86  ink 0.09  E  Segoe UI Symbol  RIGHTWARDS DOUBLE ARROW
+  ⇔  U+21D4  0.86  ink 0.10  E  Segoe UI Symbol  LEFT RIGHT DOUBLE ARROW
+  ⇚  U+21DA  0.86  ink 0.13  E  Segoe UI Symbol  LEFTWARDS TRIPLE ARROW
+  ⇛  U+21DB  0.86  ink 0.13  E  Segoe UI Symbol  RIGHTWARDS TRIPLE ARROW
+  ⇜  U+21DC  0.86  ink 0.07  E  Segoe UI Symbol  LEFTWARDS SQUIGGLE ARROW
+  ⇝  U+21DD  0.86  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS SQUIGGLE ARROW
+  ⇠  U+21E0  0.86  ink 0.04  E  Segoe UI Symbol  LEFTWARDS DASHED ARROW
+  ⇢  U+21E2  0.86  ink 0.04  E  Segoe UI Symbol  RIGHTWARDS DASHED ARROW
+  ⇱  U+21F1  0.86  ink 0.14  E  Segoe UI Symbol  NORTH WEST ARROW TO CORNER
+  ⇲  U+21F2  0.86  ink 0.13  E  Segoe UI Symbol  SOUTH EAST ARROW TO CORNER
+  ⇴  U+21F4  0.86  ink 0.10  E  Segoe UI Symbol  RIGHT ARROW WITH SMALL CIRCLE
+  ⇷  U+21F7  0.86  ink 0.07  E  Segoe UI Symbol  LEFTWARDS ARROW WITH VERTICAL STROKE
+  ⇸  U+21F8  0.86  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS ARROW WITH VERTICAL STROKE
+  ⇹  U+21F9  0.86  ink 0.09  E  Segoe UI Symbol  LEFT RIGHT ARROW WITH VERTICAL STROKE
+  ⇺  U+21FA  0.86  ink 0.09  E  Segoe UI Symbol  LEFTWARDS ARROW WITH DOUBLE VERTICAL STROKE
+  ⇻  U+21FB  0.86  ink 0.09  E  Segoe UI Symbol  RIGHTWARDS ARROW WITH DOUBLE VERTICAL STROKE
+  ⇼  U+21FC  0.86  ink 0.10  E  Segoe UI Symbol  LEFT RIGHT ARROW WITH DOUBLE VERTICAL STROKE
+  ⇽  U+21FD  0.86  ink 0.05  E  Segoe UI Symbol  LEFTWARDS OPEN-HEADED ARROW
+  ⇾  U+21FE  0.86  ink 0.05  E  Segoe UI Symbol  RIGHTWARDS OPEN-HEADED ARROW
+-- width 0.88 --  ↜↝⇅⇈⇊
+  ↜  U+219C  0.88  ink 0.06  E  Segoe UI Symbol  LEFTWARDS WAVE ARROW
+  ↝  U+219D  0.88  ink 0.06  E  Segoe UI Symbol  RIGHTWARDS WAVE ARROW
+  ⇅  U+21C5  0.88  ink 0.11  E  Segoe UI Symbol  UPWARDS ARROW LEFTWARDS OF DOWNWARDS ARROW
+  ⇈  U+21C8  0.88  ink 0.11  E  Segoe UI Symbol  UPWARDS PAIRED ARROWS
+  ⇊  U+21CA  0.88  ink 0.11  E  Segoe UI Symbol  DOWNWARDS PAIRED ARROWS
+-- width 0.90 --  ↹⇄⇆⇇⇉⇋⇌⇤⇥⇶
+  ↹  U+21B9  0.90  ink 0.15  E  Segoe UI Symbol  LEFTWARDS ARROW TO BAR OVER RIGHTWARDS ARROW TO BAR
+  ⇄  U+21C4  0.90  ink 0.11  E  Segoe UI Symbol  RIGHTWARDS ARROW OVER LEFTWARDS ARROW
+  ⇆  U+21C6  0.90  ink 0.11  E  Segoe UI Symbol  LEFTWARDS ARROW OVER RIGHTWARDS ARROW
+  ⇇  U+21C7  0.90  ink 0.11  E  Segoe UI Symbol  LEFTWARDS PAIRED ARROWS
+  ⇉  U+21C9  0.90  ink 0.11  E  Segoe UI Symbol  RIGHTWARDS PAIRED ARROWS
+  ⇋  U+21CB  0.90  ink 0.10  E  Segoe UI Symbol  LEFTWARDS HARPOON OVER RIGHTWARDS HARPOON
+  ⇌  U+21CC  0.90  ink 0.10  E  Segoe UI Symbol  RIGHTWARDS HARPOON OVER LEFTWARDS HARPOON
+  ⇤  U+21E4  0.90  ink 0.07  E  Segoe UI Symbol  LEFTWARDS ARROW TO BAR
+  ⇥  U+21E5  0.90  ink 0.07  E  Segoe UI Symbol  RIGHTWARDS ARROW TO BAR
+  ⇶  U+21F6  0.90  ink 0.16  E  Segoe UI Symbol  THREE RIGHTWARDS ARROWS
+
+==========================================================================================
+Math Operators (boxed/circled)  U+2295-U+22A1  (13 glyphs)
+==========================================================================================
+-- width 0.81 --  ⊞⊟⊠⊡
+  ⊞  U+229E  0.81  ink 0.19     Segoe UI Symbol  SQUARED PLUS
+  ⊟  U+229F  0.81  ink 0.17     Segoe UI Symbol  SQUARED MINUS
+  ⊠  U+22A0  0.81  ink 0.21     Segoe UI Symbol  SQUARED TIMES
+  ⊡  U+22A1  0.81  ink 0.15     Segoe UI Symbol  SQUARED DOT OPERATOR
+-- width 0.84 --  ⊕⊖⊗⊘⊙⊚⊛⊜⊝
+  ⊕  U+2295  0.84  ink 0.17     Segoe UI Symbol  CIRCLED PLUS
+  ⊖  U+2296  0.84  ink 0.15     Segoe UI Symbol  CIRCLED MINUS
+  ⊗  U+2297  0.84  ink 0.18     Segoe UI Symbol  CIRCLED TIMES
+  ⊘  U+2298  0.84  ink 0.15     Segoe UI Symbol  CIRCLED DIVISION SLASH
+  ⊙  U+2299  0.84  ink 0.13     Segoe UI Symbol  CIRCLED DOT OPERATOR
+  ⊚  U+229A  0.84  ink 0.14     Segoe UI Symbol  CIRCLED RING OPERATOR
+  ⊛  U+229B  0.84  ink 0.16     Segoe UI Symbol  CIRCLED ASTERISK OPERATOR
+  ⊜  U+229C  0.84  ink 0.16     Segoe UI Symbol  CIRCLED EQUALS
+  ⊝  U+229D  0.84  ink 0.14     Segoe UI Symbol  CIRCLED DASH
+
+==========================================================================================
+Misc Technical  U+2300-U+23FF  (256 glyphs)
+==========================================================================================
+-- width 0.00 --  ⌢⌣⏜⏝⏞⏟⏠⏡
+  ⌢  U+2322  0.00  ink 0.05     Segoe UI Symbol  FROWN
+  ⌣  U+2323  0.00  ink 0.05     Segoe UI Symbol  SMILE
+  ⏜  U+23DC  0.00  ink 0.06     Segoe UI Symbol  TOP PARENTHESIS
+  ⏝  U+23DD  0.00  ink 0.06     Segoe UI Symbol  BOTTOM PARENTHESIS
+  ⏞  U+23DE  0.00  ink 0.07     Segoe UI Symbol  TOP CURLY BRACKET
+  ⏟  U+23DF  0.00  ink 0.07     Segoe UI Symbol  BOTTOM CURLY BRACKET
+  ⏠  U+23E0  0.00  ink 0.07     Segoe UI Symbol  TOP TORTOISE SHELL BRACKET
+  ⏡  U+23E1  0.00  ink 0.07     Segoe UI Symbol  BOTTOM TORTOISE SHELL BRACKET
+-- width 0.22 --  ⍮
+  ⍮  U+236E  0.22  ink 0.04     Segoe UI Symbol  APL FUNCTIONAL SYMBOL SEMICOLON UNDERBAR
+-- width 0.23 --  ⍘
+  ⍘  U+2358  0.23  ink 0.03     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUOTE UNDERBAR
+-- width 0.24 --  ⍿
+  ⍿  U+237F  0.24  ink 0.04     Segoe UI Symbol  VERTICAL LINE WITH MIDDLE DOT
+-- width 0.27 --  ⍳⎰⎱
+  ⍳  U+2373  0.27  ink 0.04     Segoe UI Symbol  APL FUNCTIONAL SYMBOL IOTA
+  ⎰  U+23B0  0.27  ink 0.06     Segoe UI Symbol  UPPER LEFT OR LOWER RIGHT CURLY BRACKET SECTION
+  ⎱  U+23B1  0.27  ink 0.06     Segoe UI Symbol  UPPER RIGHT OR LOWER LEFT CURLY BRACKET SECTION
+-- width 0.28 --  ⎺⎻⎼⎽
+  ⎺  U+23BA  0.28  ink 0.02     Segoe UI Symbol  HORIZONTAL SCAN LINE-1
+  ⎻  U+23BB  0.28  ink 0.02     Segoe UI Symbol  HORIZONTAL SCAN LINE-3
+  ⎼  U+23BC  0.28  ink 0.02     Segoe UI Symbol  HORIZONTAL SCAN LINE-7
+  ⎽  U+23BD  0.28  ink 0.02     Segoe UI Symbol  HORIZONTAL SCAN LINE-9
+-- width 0.30 --  〈〉⎛⎜⎝⎞⎟⎠⎡⎢⎣⎤⎥⎦⎧⎨⎩⎪⎫⎬⎭
+  〈  U+2329  0.30  ink 0.06     Segoe UI Symbol  LEFT-POINTING ANGLE BRACKET
+  〉  U+232A  0.30  ink 0.06     Segoe UI Symbol  RIGHT-POINTING ANGLE BRACKET
+  ⎛  U+239B  0.30  ink 0.07     Segoe UI Symbol  LEFT PARENTHESIS UPPER HOOK
+  ⎜  U+239C  0.30  ink 0.08     Segoe UI Symbol  LEFT PARENTHESIS EXTENSION
+  ⎝  U+239D  0.30  ink 0.07     Segoe UI Symbol  LEFT PARENTHESIS LOWER HOOK
+  ⎞  U+239E  0.30  ink 0.07     Segoe UI Symbol  RIGHT PARENTHESIS UPPER HOOK
+  ⎟  U+239F  0.30  ink 0.08     Segoe UI Symbol  RIGHT PARENTHESIS EXTENSION
+  ⎠  U+23A0  0.30  ink 0.07     Segoe UI Symbol  RIGHT PARENTHESIS LOWER HOOK
+  ⎡  U+23A1  0.30  ink 0.07     Segoe UI Symbol  LEFT SQUARE BRACKET UPPER CORNER
+  ⎢  U+23A2  0.30  ink 0.08     Segoe UI Symbol  LEFT SQUARE BRACKET EXTENSION
+  ⎣  U+23A3  0.30  ink 0.08     Segoe UI Symbol  LEFT SQUARE BRACKET LOWER CORNER
+  ⎤  U+23A4  0.30  ink 0.07     Segoe UI Symbol  RIGHT SQUARE BRACKET UPPER CORNER
+  ⎥  U+23A5  0.30  ink 0.08     Segoe UI Symbol  RIGHT SQUARE BRACKET EXTENSION
+  ⎦  U+23A6  0.30  ink 0.08     Segoe UI Symbol  RIGHT SQUARE BRACKET LOWER CORNER
+  ⎧  U+23A7  0.30  ink 0.07     Segoe UI Symbol  LEFT CURLY BRACKET UPPER HOOK
+  ⎨  U+23A8  0.30  ink 0.08     Segoe UI Symbol  LEFT CURLY BRACKET MIDDLE PIECE
+  ⎩  U+23A9  0.30  ink 0.07     Segoe UI Symbol  LEFT CURLY BRACKET LOWER HOOK
+  ⎪  U+23AA  0.30  ink 0.08     Segoe UI Symbol  CURLY BRACKET EXTENSION
+  ⎫  U+23AB  0.30  ink 0.07     Segoe UI Symbol  RIGHT CURLY BRACKET UPPER HOOK
+  ⎬  U+23AC  0.30  ink 0.08     Segoe UI Symbol  RIGHT CURLY BRACKET MIDDLE PIECE
+  ⎭  U+23AD  0.30  ink 0.07     Segoe UI Symbol  RIGHT CURLY BRACKET LOWER HOOK
+-- width 0.31 --  ⍸
+  ⍸  U+2378  0.31  ink 0.06     Segoe UI Symbol  APL FUNCTIONAL SYMBOL IOTA UNDERBAR
+-- width 0.34 --  ⌇
+  ⌇  U+2307  0.34  ink 0.07     Segoe UI Symbol  WAVY LINE
+-- width 0.35 --  ⌑
+  ⌑  U+2311  0.35  ink 0.03     Segoe UI Symbol  SQUARE LOZENGE
+-- width 0.37 --  ⍪
+  ⍪  U+236A  0.37  ink 0.03     Segoe UI Symbol  APL FUNCTIONAL SYMBOL COMMA BAR
+-- width 0.39 --  ⌿⍀
+  ⌿  U+233F  0.39  ink 0.08     Segoe UI Symbol  APL FUNCTIONAL SYMBOL SLASH BAR
+  ⍀  U+2340  0.39  ink 0.08     Segoe UI Symbol  APL FUNCTIONAL SYMBOL BACKSLASH BAR
+-- width 0.43 --  ⍛⍤
+  ⍛  U+235B  0.43  ink 0.07     Segoe UI Symbol  APL FUNCTIONAL SYMBOL JOT UNDERBAR
+  ⍤  U+2364  0.43  ink 0.07     Segoe UI Symbol  APL FUNCTIONAL SYMBOL JOT DIAERESIS
+-- width 0.47 --  ⍷⏐
+  ⍷  U+2377  0.47  ink 0.11     Segoe UI Symbol  APL FUNCTIONAL SYMBOL EPSILON UNDERBAR
+  ⏐  U+23D0  0.47  ink 0.06     Segoe UI Symbol  VERTICAL LINE EXTENSION
+-- width 0.51 --  ⍣⏑⏒⏓
+  ⍣  U+2363  0.51  ink 0.05     Segoe UI Symbol  APL FUNCTIONAL SYMBOL STAR DIAERESIS
+  ⏑  U+23D1  0.51  ink 0.02     Segoe UI Symbol  METRICAL BREVE
+  ⏒  U+23D2  0.51  ink 0.04     Segoe UI Symbol  METRICAL LONG OVER SHORT
+  ⏓  U+23D3  0.51  ink 0.04     Segoe UI Symbol  METRICAL SHORT OVER LONG
+-- width 0.54 --  ⎖⎮⏨
+  ⎖  U+2396  0.54  ink 0.13     Segoe UI Symbol  DECIMAL SEPARATOR KEY SYMBOL
+  ⎮  U+23AE  0.54  ink 0.09     Segoe UI Symbol  INTEGRAL EXTENSION
+  ⏨  U+23E8  0.54  ink 0.09     Segoe UI Symbol  DECIMAL EXPONENT SYMBOL
+-- width 0.55 --  ⌂⌐⌠⌡
+  ⌂  U+2302  0.55  ink 0.11     Consolas         HOUSE
+  ⌐  U+2310  0.55  ink 0.04     Consolas         REVERSED NOT SIGN
+  ⌠  U+2320  0.55  ink 0.11     Consolas         TOP HALF INTEGRAL
+  ⌡  U+2321  0.55  ink 0.11     Consolas         BOTTOM HALF INTEGRAL
+-- width 0.57 --  ⌈⌉⌊⌋⌌⌍⌎⌏⌜⌝⌞⌟
+  ⌈  U+2308  0.57  ink 0.06     Segoe UI Symbol  LEFT CEILING
+  ⌉  U+2309  0.57  ink 0.06     Segoe UI Symbol  RIGHT CEILING
+  ⌊  U+230A  0.57  ink 0.06     Segoe UI Symbol  LEFT FLOOR
+  ⌋  U+230B  0.57  ink 0.06     Segoe UI Symbol  RIGHT FLOOR
+  ⌌  U+230C  0.57  ink 0.03     Segoe UI Symbol  BOTTOM RIGHT CROP
+  ⌍  U+230D  0.57  ink 0.03     Segoe UI Symbol  BOTTOM LEFT CROP
+  ⌎  U+230E  0.57  ink 0.03     Segoe UI Symbol  TOP RIGHT CROP
+  ⌏  U+230F  0.57  ink 0.03     Segoe UI Symbol  TOP LEFT CROP
+  ⌜  U+231C  0.57  ink 0.04     Segoe UI Symbol  TOP LEFT CORNER
+  ⌝  U+231D  0.57  ink 0.04     Segoe UI Symbol  TOP RIGHT CORNER
+  ⌞  U+231E  0.57  ink 0.04     Segoe UI Symbol  BOTTOM LEFT CORNER
+  ⌟  U+231F  0.57  ink 0.04     Segoe UI Symbol  BOTTOM RIGHT CORNER
+-- width 0.58 --  ⌷⎎⎸⎹
+  ⌷  U+2337  0.58  ink 0.12     Segoe UI Symbol  APL FUNCTIONAL SYMBOL SQUISH QUAD
+  ⎎  U+238E  0.58  ink 0.12     Segoe UI Symbol  HYSTERESIS SYMBOL
+  ⎸  U+23B8  0.58  ink 0.06     Segoe UI Symbol  LEFT VERTICAL BOX LINE
+  ⎹  U+23B9  0.58  ink 0.06     Segoe UI Symbol  RIGHT VERTICAL BOX LINE
+-- width 0.59 --  ⍴
+  ⍴  U+2374  0.59  ink 0.12     Segoe UI Symbol  APL FUNCTIONAL SYMBOL RHO
+-- width 0.60 --  ⌛⏳
+  ⌛  U+231B  0.60  ink 0.25  E  Segoe UI Symbol  HOURGLASS
+  ⏳  U+23F3  0.60  ink 0.25  E  Segoe UI Symbol  HOURGLASS WITH FLOWING SAND
+-- width 0.61 --  ⍺⏯
+  ⍺  U+237A  0.61  ink 0.12     Segoe UI Symbol  APL FUNCTIONAL SYMBOL ALPHA
+  ⏯  U+23EF  0.61  ink 0.18  E  Segoe UI Symbol  BLACK RIGHT-POINTING TRIANGLE WITH DOUBLE VERTICAL BAR
+-- width 0.65 --  ⍶
+  ⍶  U+2376  0.65  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL ALPHA UNDERBAR
+-- width 0.67 --  ⎯
+  ⎯  U+23AF  0.67  ink 0.04     Segoe UI Symbol  HORIZONTAL LINE EXTENSION
+-- width 0.68 --  ⌃⌄⌅⌆⌙⌯⍩⍽⎍⎾⎿⏏
+  ⌃  U+2303  0.68  ink 0.05     Segoe UI Symbol  UP ARROWHEAD
+  ⌄  U+2304  0.68  ink 0.05     Segoe UI Symbol  DOWN ARROWHEAD
+  ⌅  U+2305  0.68  ink 0.08     Segoe UI Symbol  PROJECTIVE
+  ⌆  U+2306  0.68  ink 0.11     Segoe UI Symbol  PERSPECTIVE
+  ⌙  U+2319  0.68  ink 0.04     Segoe UI Symbol  TURNED NOT SIGN
+  ⌯  U+232F  0.68  ink 0.06     Segoe UI Symbol  SYMMETRY
+  ⍩  U+2369  0.68  ink 0.07     Segoe UI Symbol  APL FUNCTIONAL SYMBOL GREATER-THAN DIAERESIS
+  ⍽  U+237D  0.68  ink 0.08     Segoe UI Symbol  SHOULDERED OPEN BOX
+  ⎍  U+238D  0.68  ink 0.12     Segoe UI Symbol  MONOSTABLE SYMBOL
+  ⎾  U+23BE  0.68  ink 0.06     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT VERTICAL AND TOP RIGHT
+  ⎿  U+23BF  0.68  ink 0.06     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT VERTICAL AND BOTTOM RIGHT
+  ⏏  U+23CF  0.68  ink 0.16  E  Segoe UI Symbol  EJECT SYMBOL
+-- width 0.69 --  ⍊⍎⍑⍕⍖⍡⎌⎷⏀⏁⏂⏃⏄⏅⏆⏇⏈⏉⏊⏋⏌⏚
+  ⍊  U+234A  0.69  ink 0.13     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DOWN TACK UNDERBAR
+  ⍎  U+234E  0.69  ink 0.13     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DOWN TACK JOT
+  ⍑  U+2351  0.69  ink 0.13     Segoe UI Symbol  APL FUNCTIONAL SYMBOL UP TACK OVERBAR
+  ⍕  U+2355  0.69  ink 0.13     Segoe UI Symbol  APL FUNCTIONAL SYMBOL UP TACK JOT
+  ⍖  U+2356  0.69  ink 0.10     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DOWNWARDS VANE
+  ⍡  U+2361  0.69  ink 0.10     Segoe UI Symbol  APL FUNCTIONAL SYMBOL UP TACK DIAERESIS
+  ⎌  U+238C  0.69  ink 0.11     Segoe UI Symbol  UNDO SYMBOL
+  ⎷  U+23B7  0.69  ink 0.08     Segoe UI Symbol  RADICAL SYMBOL BOTTOM
+  ⏀  U+23C0  0.69  ink 0.11     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT VERTICAL WITH CIRCLE
+  ⏁  U+23C1  0.69  ink 0.15     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT DOWN AND HORIZONTAL WITH CIRCLE
+  ⏂  U+23C2  0.69  ink 0.15     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT UP AND HORIZONTAL WITH CIRCLE
+  ⏃  U+23C3  0.69  ink 0.11     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT VERTICAL WITH TRIANGLE
+  ⏄  U+23C4  0.69  ink 0.15     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT DOWN AND HORIZONTAL WITH TRIANGLE
+  ⏅  U+23C5  0.69  ink 0.15     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT UP AND HORIZONTAL WITH TRIANGLE
+  ⏆  U+23C6  0.69  ink 0.09     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT VERTICAL AND WAVE
+  ⏇  U+23C7  0.69  ink 0.12     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT DOWN AND HORIZONTAL WITH WAVE
+  ⏈  U+23C8  0.69  ink 0.12     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT UP AND HORIZONTAL WITH WAVE
+  ⏉  U+23C9  0.69  ink 0.08     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT DOWN AND HORIZONTAL
+  ⏊  U+23CA  0.69  ink 0.08     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT UP AND HORIZONTAL
+  ⏋  U+23CB  0.69  ink 0.06     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT VERTICAL AND TOP LEFT
+  ⏌  U+23CC  0.69  ink 0.06     Segoe UI Symbol  DENTISTRY SYMBOL LIGHT VERTICAL AND BOTTOM LEFT
+  ⏚  U+23DA  0.69  ink 0.11     Segoe UI Symbol  EARTH GROUND
+-- width 0.72 --  ⏎⏫⏬
+  ⏎  U+23CE  0.72  ink 0.05     Segoe UI Symbol  RETURN SYMBOL
+  ⏫  U+23EB  0.72  ink 0.20  E  Segoe UI Symbol  BLACK UP-POINTING DOUBLE TRIANGLE
+  ⏬  U+23EC  0.72  ink 0.20  E  Segoe UI Symbol  BLACK DOWN-POINTING DOUBLE TRIANGLE
+-- width 0.74 --  ⍨⍬⍭⏧
+  ⍨  U+2368  0.74  ink 0.06     Segoe UI Symbol  APL FUNCTIONAL SYMBOL TILDE DIAERESIS
+  ⍬  U+236C  0.74  ink 0.17     Segoe UI Symbol  APL FUNCTIONAL SYMBOL ZILDE
+  ⍭  U+236D  0.74  ink 0.11     Segoe UI Symbol  APL FUNCTIONAL SYMBOL STILE TILDE
+  ⏧  U+23E7  0.74  ink 0.08     Segoe UI Symbol  ELECTRICAL INTERSECTION
+-- width 0.75 --  ⏩⏪
+  ⏩  U+23E9  0.75  ink 0.20  E  Segoe UI Symbol  BLACK RIGHT-POINTING DOUBLE TRIANGLE
+  ⏪  U+23EA  0.75  ink 0.20  E  Segoe UI Symbol  BLACK LEFT-POINTING DOUBLE TRIANGLE
+-- width 0.76 --  ⌕⍦
+  ⌕  U+2315  0.76  ink 0.11     Segoe UI Symbol  TELEPHONE RECORDER
+  ⍦  U+2366  0.76  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DOWN SHOE STILE
+-- width 0.77 --  ⌖⌮⍝
+  ⌖  U+2316  0.77  ink 0.10     Segoe UI Symbol  POSITION INDICATOR
+  ⌮  U+232E  0.77  ink 0.08     Segoe UI Symbol  ALL AROUND-PROFILE
+  ⍝  U+235D  0.77  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL UP SHOE JOT
+-- width 0.78 --  ⌵⍱⍲⎀⎁⎂⎃
+  ⌵  U+2335  0.78  ink 0.06     Segoe UI Symbol  COUNTERSINK
+  ⍱  U+2371  0.78  ink 0.11     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DOWN CARET TILDE
+  ⍲  U+2372  0.78  ink 0.11     Segoe UI Symbol  APL FUNCTIONAL SYMBOL UP CARET TILDE
+  ⎀  U+2380  0.78  ink 0.12     Segoe UI Symbol  INSERTION SYMBOL
+  ⎁  U+2381  0.78  ink 0.11     Segoe UI Symbol  CONTINUOUS UNDERLINE SYMBOL
+  ⎂  U+2382  0.78  ink 0.15     Segoe UI Symbol  DISCONTINUOUS UNDERLINE SYMBOL
+  ⎃  U+2383  0.78  ink 0.12     Segoe UI Symbol  EMPHASIS SYMBOL
+-- width 0.79 --  ⎗⎘⎲⎳
+  ⎗  U+2397  0.79  ink 0.16     Segoe UI Symbol  PREVIOUS PAGE
+  ⎘  U+2398  0.79  ink 0.15     Segoe UI Symbol  NEXT PAGE
+  ⎲  U+23B2  0.79  ink 0.11     Segoe UI Symbol  SUMMATION TOP
+  ⎳  U+23B3  0.79  ink 0.12     Segoe UI Symbol  SUMMATION BOTTOM
+-- width 0.80 --  ⌰
+  ⌰  U+2330  0.80  ink 0.12     Segoe UI Symbol  TOTAL RUNOUT
+-- width 0.81 --  ⌗⌘⌴⌶⌸⌹⌺⌻⌼⍁⍂⍃⍄⍅⍆⍇⍈⍌⍍⍐⍓⍔⍗⍞⍠⍯⍰⍵⎔⎕⏣
+  ⌗  U+2317  0.81  ink 0.13     Segoe UI Symbol  VIEWDATA SQUARE
+  ⌘  U+2318  0.81  ink 0.18     Segoe UI Symbol  PLACE OF INTEREST SIGN
+  ⌴  U+2334  0.81  ink 0.07     Segoe UI Symbol  COUNTERBORE
+  ⌶  U+2336  0.81  ink 0.11     Segoe UI Symbol  APL FUNCTIONAL SYMBOL I-BEAM
+  ⌸  U+2338  0.81  ink 0.20     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD EQUAL
+  ⌹  U+2339  0.81  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD DIVIDE
+  ⌺  U+233A  0.81  ink 0.21     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD DIAMOND
+  ⌻  U+233B  0.81  ink 0.21     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD JOT
+  ⌼  U+233C  0.81  ink 0.23     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD CIRCLE
+  ⍁  U+2341  0.81  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD SLASH
+  ⍂  U+2342  0.81  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD BACKSLASH
+  ⍃  U+2343  0.81  ink 0.20     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD LESS-THAN
+  ⍄  U+2344  0.81  ink 0.20     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD GREATER-THAN
+  ⍅  U+2345  0.81  ink 0.09     Segoe UI Symbol  APL FUNCTIONAL SYMBOL LEFTWARDS VANE
+  ⍆  U+2346  0.81  ink 0.09     Segoe UI Symbol  APL FUNCTIONAL SYMBOL RIGHTWARDS VANE
+  ⍇  U+2347  0.81  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD LEFTWARDS ARROW
+  ⍈  U+2348  0.81  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD RIGHTWARDS ARROW
+  ⍌  U+234C  0.81  ink 0.20     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD DOWN CARET
+  ⍍  U+234D  0.81  ink 0.22     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD DELTA
+  ⍐  U+2350  0.81  ink 0.20     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD UPWARDS ARROW
+  ⍓  U+2353  0.81  ink 0.20     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD UP CARET
+  ⍔  U+2354  0.81  ink 0.22     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD DEL
+  ⍗  U+2357  0.81  ink 0.20     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD DOWNWARDS ARROW
+  ⍞  U+235E  0.81  ink 0.17     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUOTE QUAD
+  ⍠  U+2360  0.81  ink 0.17     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD COLON
+  ⍯  U+236F  0.81  ink 0.22     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD NOT EQUAL
+  ⍰  U+2370  0.81  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD QUESTION
+  ⍵  U+2375  0.81  ink 0.13     Segoe UI Symbol  APL FUNCTIONAL SYMBOL OMEGA
+  ⎔  U+2394  0.81  ink 0.12     Segoe UI Symbol  SOFTWARE-FUNCTION SYMBOL
+  ⎕  U+2395  0.81  ink 0.15     Segoe UI Symbol  APL FUNCTIONAL SYMBOL QUAD
+  ⏣  U+23E3  0.81  ink 0.17     Segoe UI Symbol  BENZENE RING WITH CIRCLE
+-- width 0.82 --  ⍋⍒⍙⍢⍫⏍⏭⏮
+  ⍋  U+234B  0.82  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DELTA STILE
+  ⍒  U+2352  0.82  ink 0.19     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DEL STILE
+  ⍙  U+2359  0.82  ink 0.18     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DELTA UNDERBAR
+  ⍢  U+2362  0.82  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DEL DIAERESIS
+  ⍫  U+236B  0.82  ink 0.18     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DEL TILDE
+  ⏍  U+23CD  0.82  ink 0.15     Segoe UI Symbol  SQUARE FOOT
+  ⏭  U+23ED  0.82  ink 0.23  E  Segoe UI Symbol  BLACK RIGHT-POINTING DOUBLE TRIANGLE WITH VERTICAL BAR
+  ⏮  U+23EE  0.82  ink 0.23  E  Segoe UI Symbol  BLACK LEFT-POINTING DOUBLE TRIANGLE WITH VERTICAL BAR
+-- width 0.83 --  ⌭
+  ⌭  U+232D  0.83  ink 0.12     Segoe UI Symbol  CYLINDRICITY
+-- width 0.84 --  ⌀⌁⌒⌓⌔⌚⌽⌾⍉⍜⍟⍥⍾⎈⎉⎊⎋
+  ⌀  U+2300  0.84  ink 0.16     Segoe UI Symbol  DIAMETER SIGN
+  ⌁  U+2301  0.84  ink 0.06     Segoe UI Symbol  ELECTRIC ARROW
+  ⌒  U+2312  0.84  ink 0.06     Segoe UI Symbol  ARC
+  ⌓  U+2313  0.84  ink 0.09     Segoe UI Symbol  SEGMENT
+  ⌔  U+2314  0.84  ink 0.07     Segoe UI Symbol  SECTOR
+  ⌚  U+231A  0.84  ink 0.25  E  Segoe UI Symbol  WATCH
+  ⌽  U+233D  0.84  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL CIRCLE STILE
+  ⌾  U+233E  0.84  ink 0.18     Segoe UI Symbol  APL FUNCTIONAL SYMBOL CIRCLE JOT
+  ⍉  U+2349  0.84  ink 0.17     Segoe UI Symbol  APL FUNCTIONAL SYMBOL CIRCLE BACKSLASH
+  ⍜  U+235C  0.84  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL CIRCLE UNDERBAR
+  ⍟  U+235F  0.84  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL CIRCLE STAR
+  ⍥  U+2365  0.84  ink 0.13     Segoe UI Symbol  APL FUNCTIONAL SYMBOL CIRCLE DIAERESIS
+  ⍾  U+237E  0.84  ink 0.15     Segoe UI Symbol  BELL SYMBOL
+  ⎈  U+2388  0.84  ink 0.23     Segoe UI Symbol  HELM SYMBOL
+  ⎉  U+2389  0.84  ink 0.16     Segoe UI Symbol  CIRCLED HORIZONTAL BAR WITH NOTCH
+  ⎊  U+238A  0.84  ink 0.17     Segoe UI Symbol  CIRCLED TRIANGLE DOWN
+  ⎋  U+238B  0.84  ink 0.14     Segoe UI Symbol  BROKEN CIRCLE WITH NORTHWEST ARROW
+-- width 0.85 --  ⍚⍹⎆⎏⎐⎑⎒⎓⎴⎵⎶⏗⏘⏙⏦
+  ⍚  U+235A  0.85  ink 0.15     Segoe UI Symbol  APL FUNCTIONAL SYMBOL DIAMOND UNDERBAR
+  ⍹  U+2379  0.85  ink 0.18     Segoe UI Symbol  APL FUNCTIONAL SYMBOL OMEGA UNDERBAR
+  ⎆  U+2386  0.85  ink 0.13     Segoe UI Symbol  ENTER SYMBOL
+  ⎏  U+238F  0.85  ink 0.15     Segoe UI Symbol  OPEN-CIRCUIT-OUTPUT H-TYPE SYMBOL
+  ⎐  U+2390  0.85  ink 0.15     Segoe UI Symbol  OPEN-CIRCUIT-OUTPUT L-TYPE SYMBOL
+  ⎑  U+2391  0.85  ink 0.18     Segoe UI Symbol  PASSIVE-PULL-DOWN-OUTPUT SYMBOL
+  ⎒  U+2392  0.85  ink 0.18     Segoe UI Symbol  PASSIVE-PULL-UP-OUTPUT SYMBOL
+  ⎓  U+2393  0.85  ink 0.08     Segoe UI Symbol  DIRECT CURRENT SYMBOL FORM TWO
+  ⎴  U+23B4  0.85  ink 0.06     Segoe UI Symbol  TOP SQUARE BRACKET
+  ⎵  U+23B5  0.85  ink 0.06     Segoe UI Symbol  BOTTOM SQUARE BRACKET
+  ⎶  U+23B6  0.85  ink 0.11     Segoe UI Symbol  BOTTOM SQUARE BRACKET OVER TOP SQUARE BRACKET
+  ⏗  U+23D7  0.85  ink 0.06     Segoe UI Symbol  METRICAL TRISEME
+  ⏘  U+23D8  0.85  ink 0.07     Segoe UI Symbol  METRICAL TETRASEME
+  ⏙  U+23D9  0.85  ink 0.09     Segoe UI Symbol  METRICAL PENTASEME
+  ⏦  U+23E6  0.85  ink 0.08     Segoe UI Symbol  AC CURRENT
+-- width 0.86 --  ⍻⏹⏺
+  ⍻  U+237B  0.86  ink 0.09     Segoe UI Symbol  NOT CHECK MARK
+  ⏹  U+23F9  0.86  ink 0.49  E  Segoe UI Symbol  BLACK SQUARE FOR STOP
+  ⏺  U+23FA  0.86  ink 0.41  E  Segoe UI Symbol  BLACK CIRCLE FOR RECORD
+-- width 0.87 --  ⌱⌲⌳⏔⏕⏖
+  ⌱  U+2331  0.87  ink 0.10     Segoe UI Symbol  DIMENSION ORIGIN
+  ⌲  U+2332  0.87  ink 0.14     Segoe UI Symbol  CONICAL TAPER
+  ⌳  U+2333  0.87  ink 0.09     Segoe UI Symbol  SLOPE
+  ⏔  U+23D4  0.87  ink 0.09     Segoe UI Symbol  METRICAL LONG OVER TWO SHORTS
+  ⏕  U+23D5  0.87  ink 0.09     Segoe UI Symbol  METRICAL TWO SHORTS OVER LONG
+  ⏖  U+23D6  0.87  ink 0.05     Segoe UI Symbol  METRICAL TWO SHORTS JOINED
+-- width 0.88 --  ⍏⍼⎅
+  ⍏  U+234F  0.88  ink 0.10     Segoe UI Symbol  APL FUNCTIONAL SYMBOL UPWARDS VANE
+  ⍼  U+237C  0.88  ink 0.16     Segoe UI Symbol  RIGHT ANGLE WITH DOWNWARDS ZIGZAG ARROW
+  ⎅  U+2385  0.88  ink 0.20     Segoe UI Symbol  WHITE SQUARE WITH CENTRE VERTICAL LINE
+-- width 0.89 --  ⌬
+  ⌬  U+232C  0.89  ink 0.18     Segoe UI Symbol  BENZENE RING
+-- width 0.90 --  ⏱
+  ⏱  U+23F1  0.90  ink 0.11  E  Segoe UI Symbol  STOPWATCH
+-- width 0.95 --  ⍧⎙⎚
+  ⍧  U+2367  0.95  ink 0.16     Segoe UI Symbol  APL FUNCTIONAL SYMBOL LEFT SHOE STILE
+  ⎙  U+2399  0.95  ink 0.19     Segoe UI Symbol  PRINT SCREEN SYMBOL
+  ⎚  U+239A  0.95  ink 0.20     Segoe UI Symbol  CLEAR SCREEN SYMBOL
+-- width 0.96 --  ⏛
+  ⏛  U+23DB  0.96  ink 0.17     Segoe UI Symbol  FUSE
+-- width 1.00 --  ⌤⌥⎇⏢⏤⏥⏰⏲⏴⏵⏶⏷⏸⏻⏼⏽⏾⏿
+  ⌤  U+2324  1.00  ink 0.09     Segoe UI Symbol  UP ARROWHEAD BETWEEN TWO HORIZONTAL BARS
+  ⌥  U+2325  1.00  ink 0.08     Segoe UI Symbol  OPTION KEY
+  ⎇  U+2387  1.00  ink 0.10     Segoe UI Symbol  ALTERNATIVE KEY SYMBOL
+  ⏢  U+23E2  1.00  ink 0.15     Segoe UI Symbol  WHITE TRAPEZIUM
+  ⏤  U+23E4  1.00  ink 0.07     Segoe UI Symbol  STRAIGHTNESS
+  ⏥  U+23E5  1.00  ink 0.16     Segoe UI Symbol  FLATNESS
+  ⏰  U+23F0  1.00  ink 0.29  E  Segoe UI Symbol  ALARM CLOCK
+  ⏲  U+23F2  1.00  ink 0.11  E  Segoe UI Symbol  TIMER CLOCK
+  ⏴  U+23F4  1.00  ink 0.10     Segoe UI Symbol  BLACK MEDIUM LEFT-POINTING TRIANGLE
+  ⏵  U+23F5  1.00  ink 0.10     Segoe UI Symbol  BLACK MEDIUM RIGHT-POINTING TRIANGLE
+  ⏶  U+23F6  1.00  ink 0.10     Segoe UI Symbol  BLACK MEDIUM UP-POINTING TRIANGLE
+  ⏷  U+23F7  1.00  ink 0.10     Segoe UI Symbol  BLACK MEDIUM DOWN-POINTING TRIANGLE
+  ⏸  U+23F8  1.00  ink 0.16  E  Segoe UI Symbol  DOUBLE VERTICAL BAR
+  ⏻  U+23FB  1.00  ink 0.15     Segoe UI Symbol  POWER SYMBOL
+  ⏼  U+23FC  1.00  ink 0.19     Segoe UI Symbol  POWER ON-OFF SYMBOL
+  ⏽  U+23FD  1.00  ink 0.06     Segoe UI Symbol  POWER ON SYMBOL
+  ⏾  U+23FE  1.00  ink 0.18     Segoe UI Symbol  POWER SLEEP SYMBOL
+  ⏿  U+23FF  1.00  ink 0.20     Segoe UI Symbol  OBSERVER EYE SYMBOL
+-- width 1.12 --  ⌧⌨⎄
+  ⌧  U+2327  1.12  ink 0.29     Segoe UI Symbol  X IN A RECTANGLE BOX
+  ⌨  U+2328  1.12  ink 0.29  E  Segoe UI Symbol  KEYBOARD
+  ⎄  U+2384  1.12  ink 0.27     Segoe UI Symbol  COMPOSITION SYMBOL
+-- width 1.28 --  ⌦⌫
+  ⌦  U+2326  1.28  ink 0.29     Segoe UI Symbol  ERASE TO THE RIGHT
+  ⌫  U+232B  1.28  ink 0.29     Segoe UI Symbol  ERASE TO THE LEFT
+
+==========================================================================================
+Misc Symbols  U+2600-U+26FF  (256 glyphs)
+==========================================================================================
+-- width 0.39 --  ♩
+  ♩  U+2669  0.39  ink 0.07     Segoe UI Symbol  QUARTER NOTE
+-- width 0.41 --  ♮
+  ♮  U+266E  0.41  ink 0.08     Segoe UI Symbol  MUSIC NATURAL SIGN
+-- width 0.45 --  ♭
+  ♭  U+266D  0.45  ink 0.07     Segoe UI Symbol  MUSIC FLAT SIGN
+-- width 0.46 --  ⚡
+  ⚡  U+26A1  0.46  ink 0.06  E  Segoe UI Symbol  HIGH VOLTAGE SIGN
+-- width 0.48 --  ☤⚕⚬
+  ☤  U+2624  0.48  ink 0.14     Segoe UI Symbol  CADUCEUS
+  ⚕  U+2695  0.48  ink 0.09  E  Segoe UI Symbol  STAFF OF AESCULAPIUS
+  ⚬  U+26AC  0.48  ink 0.07     Segoe UI Symbol  MEDIUM SMALL WHITE CIRCLE
+-- width 0.50 --  ☇☝☟
+  ☇  U+2607  0.50  ink 0.07     Segoe UI Symbol  LIGHTNING
+  ☝  U+261D  0.50  ink 0.10  E  Segoe UI Symbol  WHITE UP POINTING INDEX
+  ☟  U+261F  0.50  ink 0.10     Segoe UI Symbol  WHITE DOWN POINTING INDEX
+-- width 0.51 --  ☌☥
+  ☌  U+260C  0.51  ink 0.08     Segoe UI Symbol  CONJUNCTION
+  ☥  U+2625  0.51  ink 0.10     Segoe UI Symbol  ANKH
+-- width 0.53 --  ⚘
+  ⚘  U+2698  0.53  ink 0.10     Segoe UI Symbol  FLOWER
+-- width 0.54 --  ♄
+  ♄  U+2644  0.54  ink 0.13  E  Segoe UI Symbol  SATURN
+-- width 0.55 --  ☺☻☼☿♀♁♂♠♣♥♦♪♫♯⚨⚱⚲⚳⚴⚵⚷⚸
+  ☺  U+263A  0.55  ink 0.15  E  Consolas         WHITE SMILING FACE
+  ☻  U+263B  0.55  ink 0.21  E  Consolas         BLACK SMILING FACE
+  ☼  U+263C  0.55  ink 0.09     Consolas         WHITE SUN WITH RAYS
+  ☿  U+263F  0.55  ink 0.14  E  Segoe UI Symbol  MERCURY
+  ♀  U+2640  0.55  ink 0.13  E  Consolas         FEMALE SIGN
+  ♁  U+2641  0.55  ink 0.11  E  Segoe UI Symbol  EARTH
+  ♂  U+2642  0.55  ink 0.14  E  Consolas         MALE SIGN
+  ♠  U+2660  0.55  ink 0.17  E  Consolas         BLACK SPADE SUIT
+  ♣  U+2663  0.55  ink 0.17  E  Consolas         BLACK CLUB SUIT
+  ♥  U+2665  0.55  ink 0.21  E  Consolas         BLACK HEART SUIT
+  ♦  U+2666  0.55  ink 0.16  E  Consolas         BLACK DIAMOND SUIT
+  ♪  U+266A  0.55  ink 0.08     Consolas         EIGHTH NOTE
+  ♫  U+266B  0.55  ink 0.14     Consolas         BEAMED EIGHTH NOTES
+  ♯  U+266F  0.55  ink 0.09     Consolas         MUSIC SHARP SIGN
+  ⚨  U+26A8  0.55  ink 0.12  E  Segoe UI Symbol  VERTICAL MALE WITH STROKE SIGN
+  ⚱  U+26B1  0.55  ink 0.11  E  Segoe UI Symbol  FUNERAL URN
+  ⚲  U+26B2  0.55  ink 0.10     Segoe UI Symbol  NEUTER
+  ⚳  U+26B3  0.55  ink 0.08     Segoe UI Symbol  CERES
+  ⚴  U+26B4  0.55  ink 0.10     Segoe UI Symbol  PALLAS
+  ⚵  U+26B5  0.55  ink 0.12     Segoe UI Symbol  JUNO
+  ⚷  U+26B7  0.55  ink 0.11     Segoe UI Symbol  CHIRON
+  ⚸  U+26B8  0.55  ink 0.08     Segoe UI Symbol  BLACK MOON LILITH
+-- width 0.56 --  ♇
+  ♇  U+2647  0.56  ink 0.14  E  Segoe UI Symbol  PLUTO
+-- width 0.57 --  ☽☾
+  ☽  U+263D  0.57  ink 0.08     Segoe UI Symbol  FIRST QUARTER MOON
+  ☾  U+263E  0.57  ink 0.08     Segoe UI Symbol  LAST QUARTER MOON
+-- width 0.58 --  ⚚
+  ⚚  U+269A  0.58  ink 0.08     Segoe UI Symbol  STAFF OF HERMES
+-- width 0.60 --  ☧
+  ☧  U+2627  0.60  ink 0.15     Segoe UI Symbol  CHI RHO
+-- width 0.61 --  ☦☨♰♱
+  ☦  U+2626  0.61  ink 0.10  E  Segoe UI Symbol  ORTHODOX CROSS
+  ☨  U+2628  0.61  ink 0.08     Segoe UI Symbol  CROSS OF LORRAINE
+  ♰  U+2670  0.61  ink 0.09     Segoe UI Symbol  WEST SYRIAC CROSS
+  ♱  U+2671  0.61  ink 0.06     Segoe UI Symbol  EAST SYRIAC CROSS
+-- width 0.65 --  ☍♿
+  ☍  U+260D  0.65  ink 0.09     Segoe UI Symbol  OPPOSITION
+  ♿  U+267F  0.65  ink 0.15  E  Segoe UI Symbol  WHEELCHAIR SYMBOL
+-- width 0.66 --  ⚭
+  ⚭  U+26AD  0.66  ink 0.12     Segoe UI Symbol  MARRIAGE SYMBOL
+-- width 0.68 --  ♡♢♤♧⚓⚹⚺⚻⚼
+  ♡  U+2661  0.68  ink 0.10     Segoe UI Symbol  WHITE HEART SUIT
+  ♢  U+2662  0.68  ink 0.09     Segoe UI Symbol  WHITE DIAMOND SUIT
+  ♤  U+2664  0.68  ink 0.12     Segoe UI Symbol  WHITE SPADE SUIT
+  ♧  U+2667  0.68  ink 0.12     Segoe UI Symbol  WHITE CLUB SUIT
+  ⚓  U+2693  0.68  ink 0.14  E  Segoe UI Symbol  ANCHOR
+  ⚹  U+26B9  0.68  ink 0.07     Segoe UI Symbol  SEXTILE
+  ⚺  U+26BA  0.68  ink 0.09     Segoe UI Symbol  SEMISEXTILE
+  ⚻  U+26BB  0.68  ink 0.09     Segoe UI Symbol  QUINCUNX
+  ⚼  U+26BC  0.68  ink 0.12     Segoe UI Symbol  SESQUIQUADRATE
+-- width 0.69 --  ⚥⚦
+  ⚥  U+26A5  0.69  ink 0.14  E  Segoe UI Symbol  MALE AND FEMALE SIGN
+  ⚦  U+26A6  0.69  ink 0.12  E  Segoe UI Symbol  MALE WITH STROKE SIGN
+-- width 0.70 --  ☃
+  ☃  U+2603  0.70  ink 0.13  E  Segoe UI Symbol  SNOWMAN
+-- width 0.71 --  ☓♅♓
+  ☓  U+2613  0.71  ink 0.09     Segoe UI Symbol  SALTIRE
+  ♅  U+2645  0.71  ink 0.18  E  Segoe UI Symbol  URANUS
+  ♓  U+2653  0.71  ink 0.22  E  Segoe UI Symbol  PISCES
+-- width 0.72 --  ⚐⚑
+  ⚐  U+2690  0.72  ink 0.12     Segoe UI Symbol  WHITE FLAG
+  ⚑  U+2691  0.72  ink 0.26     Segoe UI Symbol  BLACK FLAG
+-- width 0.73 --  ☡
+  ☡  U+2621  0.73  ink 0.10     Segoe UI Symbol  CAUTION SIGN
+-- width 0.74 --  ⚗
+  ⚗  U+2697  0.74  ink 0.17  E  Segoe UI Symbol  ALEMBIC
+-- width 0.75 --  ☖☗☫☬⚀⚁⚂⚃⚄⚅
+  ☖  U+2616  0.75  ink 0.14     Segoe UI Symbol  WHITE SHOGI PIECE
+  ☗  U+2617  0.75  ink 0.37     Segoe UI Symbol  BLACK SHOGI PIECE
+  ☫  U+262B  0.75  ink 0.18     Segoe UI Symbol  FARSI SYMBOL
+  ☬  U+262C  0.75  ink 0.22     Segoe UI Symbol  ADI SHAKTI
+  ⚀  U+2680  0.75  ink 0.13     Segoe UI Symbol  DIE FACE-1
+  ⚁  U+2681  0.75  ink 0.14     Segoe UI Symbol  DIE FACE-2
+  ⚂  U+2682  0.75  ink 0.15     Segoe UI Symbol  DIE FACE-3
+  ⚃  U+2683  0.75  ink 0.15     Segoe UI Symbol  DIE FACE-4
+  ⚄  U+2684  0.75  ink 0.16     Segoe UI Symbol  DIE FACE-5
+  ⚅  U+2685  0.75  ink 0.17     Segoe UI Symbol  DIE FACE-6
+-- width 0.76 --  ☊☋☭⚔
+  ☊  U+260A  0.76  ink 0.16     Segoe UI Symbol  ASCENDING NODE
+  ☋  U+260B  0.76  ink 0.16     Segoe UI Symbol  DESCENDING NODE
+  ☭  U+262D  0.76  ink 0.13     Segoe UI Symbol  HAMMER AND SICKLE
+  ⚔  U+2694  0.76  ink 0.12  E  Segoe UI Symbol  CROSSED SWORDS
+-- width 0.77 --  ☂☔♃⚧
+  ☂  U+2602  0.77  ink 0.12  E  Segoe UI Symbol  UMBRELLA
+  ☔  U+2614  0.77  ink 0.17  E  Segoe UI Symbol  UMBRELLA WITH RAIN DROPS
+  ♃  U+2643  0.77  ink 0.15  E  Segoe UI Symbol  JUPITER
+  ⚧  U+26A7  0.77  ink 0.19  E  Segoe UI Symbol  MALE WITH STROKE AND MALE AND FEMALE SIGN
+-- width 0.78 --  ☈⚒
+  ☈  U+2608  0.78  ink 0.14     Segoe UI Symbol  THUNDERSTORM
+  ⚒  U+2692  0.78  ink 0.17  E  Segoe UI Symbol  HAMMER AND PICK
+-- width 0.80 --  ☘♌⚢
+  ☘  U+2618  0.80  ink 0.22  E  Segoe UI Symbol  SHAMROCK
+  ♌  U+264C  0.80  ink 0.26  E  Segoe UI Symbol  LEO
+  ⚢  U+26A2  0.80  ink 0.21  E  Segoe UI Symbol  DOUBLED FEMALE SIGN
+-- width 0.82 --  ☢♆♼♽♾⚛⚝
+  ☢  U+2622  0.82  ink 0.24  E  Segoe UI Symbol  RADIOACTIVE SIGN
+  ♆  U+2646  0.82  ink 0.17  E  Segoe UI Symbol  NEPTUNE
+  ♼  U+267C  0.82  ink 0.32  E  Segoe UI Symbol  RECYCLED PAPER SYMBOL
+  ♽  U+267D  0.82  ink 0.19  E  Segoe UI Symbol  PARTIALLY-RECYCLED PAPER SYMBOL
+  ♾  U+267E  0.82  ink 0.16  E  Segoe UI Symbol  PERMANENT PAPER SIGN
+  ⚛  U+269B  0.82  ink 0.18  E  Segoe UI Symbol  ATOM SYMBOL
+  ⚝  U+269D  0.82  ink 0.10     Segoe UI Symbol  OUTLINED WHITE STAR
+-- width 0.83 --  ★☆☕
+  ★  U+2605  0.83  ink 0.18     Segoe UI Symbol  BLACK STAR
+  ☆  U+2606  0.83  ink 0.11     Segoe UI Symbol  WHITE STAR
+  ☕  U+2615  0.83  ink 0.30  E  Segoe UI Symbol  HOT BEVERAGE
+-- width 0.84 --  ☀☉♐⚆⚇⚈⚉⚙⚩⚪⚫
+  ☀  U+2600  0.84  ink 0.22  E  Segoe UI Symbol  BLACK SUN WITH RAYS
+  ☉  U+2609  0.84  ink 0.13     Segoe UI Symbol  SUN
+  ♐  U+2650  0.84  ink 0.20  E  Segoe UI Symbol  SAGITTARIUS
+  ⚆  U+2686  0.84  ink 0.13     Segoe UI Symbol  WHITE CIRCLE WITH DOT RIGHT
+  ⚇  U+2687  0.84  ink 0.14     Segoe UI Symbol  WHITE CIRCLE WITH TWO DOTS
+  ⚈  U+2688  0.84  ink 0.29     Segoe UI Symbol  BLACK CIRCLE WITH WHITE DOT RIGHT
+  ⚉  U+2689  0.84  ink 0.28     Segoe UI Symbol  BLACK CIRCLE WITH TWO WHITE DOTS
+  ⚙  U+2699  0.84  ink 0.16  E  Segoe UI Symbol  GEAR
+  ⚩  U+26A9  0.84  ink 0.12  E  Segoe UI Symbol  HORIZONTAL MALE WITH STROKE SIGN
+  ⚪  U+26AA  0.84  ink 0.12  E  Segoe UI Symbol  MEDIUM WHITE CIRCLE
+  ⚫  U+26AB  0.84  ink 0.30  E  Segoe UI Symbol  MEDIUM BLACK CIRCLE
+-- width 0.85 --  ☚☛☜☞☩
+  ☚  U+261A  0.85  ink 0.16     Segoe UI Symbol  BLACK LEFT POINTING INDEX
+  ☛  U+261B  0.85  ink 0.16     Segoe UI Symbol  BLACK RIGHT POINTING INDEX
+  ☜  U+261C  0.85  ink 0.10     Segoe UI Symbol  WHITE LEFT POINTING INDEX
+  ☞  U+261E  0.85  ink 0.10     Segoe UI Symbol  WHITE RIGHT POINTING INDEX
+  ☩  U+2629  0.85  ink 0.12     Segoe UI Symbol  CROSS OF JERUSALEM
+-- width 0.86 --  ☐☑☒☪☮☯☸♊♨⚠⚾⛳⛵⛶⛽
+  ☐  U+2610  0.86  ink 0.15  E  Segoe UI Symbol  BALLOT BOX
+  ☑  U+2611  0.86  ink 0.23  E  Segoe UI Symbol  BALLOT BOX WITH CHECK
+  ☒  U+2612  0.86  ink 0.24  E  Segoe UI Symbol  BALLOT BOX WITH X
+  ☪  U+262A  0.86  ink 0.17  E  Segoe UI Symbol  STAR AND CRESCENT
+  ☮  U+262E  0.86  ink 0.19  E  Segoe UI Symbol  PEACE SYMBOL
+  ☯  U+262F  0.86  ink 0.26  E  Segoe UI Symbol  YIN YANG
+  ☸  U+2638  0.86  ink 0.24  E  Segoe UI Symbol  WHEEL OF DHARMA
+  ♊  U+264A  0.86  ink 0.27  E  Segoe UI Symbol  GEMINI
+  ♨  U+2668  0.86  ink 0.21  E  Segoe UI Symbol  HOT SPRINGS
+  ⚠  U+26A0  0.86  ink 0.18  E  Segoe UI Symbol  WARNING SIGN
+  ⚾  U+26BE  0.86  ink 0.16  E  Segoe UI Symbol  BASEBALL
+  ⛳  U+26F3  0.86  ink 0.25  E  Segoe UI Symbol  FLAG IN HOLE
+  ⛵  U+26F5  0.86  ink 0.27  E  Segoe UI Symbol  SAILBOAT
+  ⛶  U+26F6  0.86  ink 0.08     Segoe UI Symbol  SQUARE FOUR CORNERS
+  ⛽  U+26FD  0.86  ink 0.41  E  Segoe UI Symbol  FUEL PUMP
+-- width 0.87 --  ☁⚣⚤
+  ☁  U+2601  0.87  ink 0.32  E  Segoe UI Symbol  CLOUD
+  ⚣  U+26A3  0.87  ink 0.21  E  Segoe UI Symbol  DOUBLED MALE SIGN
+  ⚤  U+26A4  0.87  ink 0.21  E  Segoe UI Symbol  INTERLOCKED FEMALE AND MALE SIGN
+-- width 0.88 --  ♳♴♵♶♷♸♹♺♻⚜
+  ♳  U+2673  0.88  ink 0.18  E  Segoe UI Symbol  RECYCLING SYMBOL FOR TYPE-1 PLASTICS
+  ♴  U+2674  0.88  ink 0.18  E  Segoe UI Symbol  RECYCLING SYMBOL FOR TYPE-2 PLASTICS
+  ♵  U+2675  0.88  ink 0.18  E  Segoe UI Symbol  RECYCLING SYMBOL FOR TYPE-3 PLASTICS
+  ♶  U+2676  0.88  ink 0.18  E  Segoe UI Symbol  RECYCLING SYMBOL FOR TYPE-4 PLASTICS
+  ♷  U+2677  0.88  ink 0.18  E  Segoe UI Symbol  RECYCLING SYMBOL FOR TYPE-5 PLASTICS
+  ♸  U+2678  0.88  ink 0.19  E  Segoe UI Symbol  RECYCLING SYMBOL FOR TYPE-6 PLASTICS
+  ♹  U+2679  0.88  ink 0.18  E  Segoe UI Symbol  RECYCLING SYMBOL FOR TYPE-7 PLASTICS
+  ♺  U+267A  0.88  ink 0.16  E  Segoe UI Symbol  RECYCLING SYMBOL FOR GENERIC MATERIALS
+  ♻  U+267B  0.88  ink 0.31  E  Segoe UI Symbol  BLACK UNIVERSAL RECYCLING SYMBOL
+  ⚜  U+269C  0.88  ink 0.15  E  Segoe UI Symbol  FLEUR-DE-LIS
+-- width 0.89 --  ♲
+  ♲  U+2672  0.89  ink 0.12  E  Segoe UI Symbol  UNIVERSAL RECYCLING SYMBOL
+-- width 0.90 --  ☙☣☰☱☲☳☴☵☶☷♎⚊⚋⚌⚍⚎⚏⚽
+  ☙  U+2619  0.90  ink 0.22     Segoe UI Symbol  REVERSED ROTATED FLORAL HEART BULLET
+  ☣  U+2623  0.90  ink 0.13  E  Segoe UI Symbol  BIOHAZARD SIGN
+  ☰  U+2630  0.90  ink 0.18     Segoe UI Symbol  TRIGRAM FOR HEAVEN
+  ☱  U+2631  0.90  ink 0.17     Segoe UI Symbol  TRIGRAM FOR LAKE
+  ☲  U+2632  0.90  ink 0.17     Segoe UI Symbol  TRIGRAM FOR FIRE
+  ☳  U+2633  0.90  ink 0.16     Segoe UI Symbol  TRIGRAM FOR THUNDER
+  ☴  U+2634  0.90  ink 0.17     Segoe UI Symbol  TRIGRAM FOR WIND
+  ☵  U+2635  0.90  ink 0.16     Segoe UI Symbol  TRIGRAM FOR WATER
+  ☶  U+2636  0.90  ink 0.16     Segoe UI Symbol  TRIGRAM FOR MOUNTAIN
+  ☷  U+2637  0.90  ink 0.15     Segoe UI Symbol  TRIGRAM FOR EARTH
+  ♎  U+264E  0.90  ink 0.27  E  Segoe UI Symbol  LIBRA
+  ⚊  U+268A  0.90  ink 0.08     Segoe UI Symbol  MONOGRAM FOR YANG
+  ⚋  U+268B  0.90  ink 0.07     Segoe UI Symbol  MONOGRAM FOR YIN
+  ⚌  U+268C  0.90  ink 0.17     Segoe UI Symbol  DIGRAM FOR GREATER YANG
+  ⚍  U+268D  0.90  ink 0.15     Segoe UI Symbol  DIGRAM FOR LESSER YIN
+  ⚎  U+268E  0.90  ink 0.15     Segoe UI Symbol  DIGRAM FOR LESSER YANG
+  ⚏  U+268F  0.90  ink 0.14     Segoe UI Symbol  DIGRAM FOR GREATER YIN
+  ⚽  U+26BD  0.90  ink 0.25  E  Segoe UI Symbol  SOCCER BALL
+-- width 0.91 --  ☄♬
+  ☄  U+2604  0.91  ink 0.13  E  Segoe UI Symbol  COMET
+  ♬  U+266C  0.91  ink 0.19     Segoe UI Symbol  BEAMED SIXTEENTH NOTES
+-- width 0.93 --  ⚮
+  ⚮  U+26AE  0.93  ink 0.15     Segoe UI Symbol  DIVORCE SYMBOL
+-- width 0.94 --  ⚖
+  ⚖  U+2696  0.94  ink 0.28  E  Segoe UI Symbol  SCALES
+-- width 0.96 --  ♏
+  ♏  U+264F  0.96  ink 0.30  E  Segoe UI Symbol  SCORPIUS
+-- width 0.97 --  ♈♉♋♍⚶
+  ♈  U+2648  0.97  ink 0.24  E  Segoe UI Symbol  ARIES
+  ♉  U+2649  0.97  ink 0.26  E  Segoe UI Symbol  TAURUS
+  ♋  U+264B  0.97  ink 0.36  E  Segoe UI Symbol  CANCER
+  ♍  U+264D  0.97  ink 0.38  E  Segoe UI Symbol  VIRGO
+  ⚶  U+26B6  0.97  ink 0.12     Segoe UI Symbol  VESTA
+-- width 1.00 --  ☎☏☠☹♔♕♖♗♘♙♚♛♜♝♞♟⚞⚟⚰⚿⛀⛁⛂⛃⛄⛅⛆⛇⛈⛉⛊⛋⛌⛍⛎⛏⛐⛑⛒⛓⛔⛕⛖⛗⛘⛙⛚⛛⛜⛝⛞⛟⛠⛡⛢⛣⛤⛥⛦⛧⛨⛩⛪⛫⛬⛭⛮⛯⛰⛱⛲⛴⛷⛸⛹⛺⛻⛼⛾⛿
+  ☎  U+260E  1.00  ink 0.48  E  Segoe UI Symbol  BLACK TELEPHONE
+  ☏  U+260F  1.00  ink 0.21  E  Segoe UI Symbol  WHITE TELEPHONE
+  ☠  U+2620  1.00  ink 0.18  E  Segoe UI Symbol  SKULL AND CROSSBONES
+  ☹  U+2639  1.00  ink 0.19  E  Segoe UI Symbol  WHITE FROWNING FACE
+  ♔  U+2654  1.00  ink 0.16     Segoe UI Symbol  WHITE CHESS KING
+  ♕  U+2655  1.00  ink 0.22     Segoe UI Symbol  WHITE CHESS QUEEN
+  ♖  U+2656  1.00  ink 0.15     Segoe UI Symbol  WHITE CHESS ROOK
+  ♗  U+2657  1.00  ink 0.14     Segoe UI Symbol  WHITE CHESS BISHOP
+  ♘  U+2658  1.00  ink 0.10     Segoe UI Symbol  WHITE CHESS KNIGHT
+  ♙  U+2659  1.00  ink 0.10     Segoe UI Symbol  WHITE CHESS PAWN
+  ♚  U+265A  1.00  ink 0.29     Segoe UI Symbol  BLACK CHESS KING
+  ♛  U+265B  1.00  ink 0.29     Segoe UI Symbol  BLACK CHESS QUEEN
+  ♜  U+265C  1.00  ink 0.27     Segoe UI Symbol  BLACK CHESS ROOK
+  ♝  U+265D  1.00  ink 0.24     Segoe UI Symbol  BLACK CHESS BISHOP
+  ♞  U+265E  1.00  ink 0.27     Segoe UI Symbol  BLACK CHESS KNIGHT
+  ♟  U+265F  1.00  ink 0.15  E  Segoe UI Symbol  BLACK CHESS PAWN
+  ⚞  U+269E  1.00  ink 0.15     Segoe UI Symbol  THREE LINES CONVERGING RIGHT
+  ⚟  U+269F  1.00  ink 0.15     Segoe UI Symbol  THREE LINES CONVERGING LEFT
+  ⚰  U+26B0  1.00  ink 0.11  E  Segoe UI Symbol  COFFIN
+  ⚿  U+26BF  1.00  ink 0.31     Segoe UI Symbol  SQUARED KEY
+  ⛀  U+26C0  1.00  ink 0.15     Segoe UI Symbol  WHITE DRAUGHTS MAN
+  ⛁  U+26C1  1.00  ink 0.21     Segoe UI Symbol  WHITE DRAUGHTS KING
+  ⛂  U+26C2  1.00  ink 0.22     Segoe UI Symbol  BLACK DRAUGHTS MAN
+  ⛃  U+26C3  1.00  ink 0.33     Segoe UI Symbol  BLACK DRAUGHTS KING
+  ⛄  U+26C4  1.00  ink 0.26  E  Segoe UI Symbol  SNOWMAN WITHOUT SNOW
+  ⛅  U+26C5  1.00  ink 0.35  E  Segoe UI Symbol  SUN BEHIND CLOUD
+  ⛆  U+26C6  1.00  ink 0.22     Segoe UI Symbol  RAIN
+  ⛇  U+26C7  1.00  ink 0.32  E  Segoe UI Symbol  BLACK SNOWMAN
+  ⛈  U+26C8  1.00  ink 0.13  E  Segoe UI Symbol  THUNDER CLOUD AND RAIN
+  ⛉  U+26C9  1.00  ink 0.16     Segoe UI Symbol  TURNED WHITE SHOGI PIECE
+  ⛊  U+26CA  1.00  ink 0.50     Segoe UI Symbol  TURNED BLACK SHOGI PIECE
+  ⛋  U+26CB  1.00  ink 0.32     Segoe UI Symbol  WHITE DIAMOND IN SQUARE
+  ⛌  U+26CC  1.00  ink 0.19     Segoe UI Symbol  CROSSING LANES
+  ⛍  U+26CD  1.00  ink 0.21     Segoe UI Symbol  DISABLED CAR
+  ⛎  U+26CE  1.00  ink 0.25  E  Segoe UI Symbol  OPHIUCHUS
+  ⛏  U+26CF  1.00  ink 0.15  E  Segoe UI Symbol  PICK
+  ⛐  U+26D0  1.00  ink 0.26     Segoe UI Symbol  CAR SLIDING
+  ⛑  U+26D1  1.00  ink 0.26  E  Segoe UI Symbol  HELMET WITH WHITE CROSS
+  ⛒  U+26D2  1.00  ink 0.27     Segoe UI Symbol  CIRCLED CROSSING LANES
+  ⛓  U+26D3  1.00  ink 0.24  E  Segoe UI Symbol  CHAINS
+  ⛔  U+26D4  1.00  ink 0.49  E  Segoe UI Symbol  NO ENTRY
+  ⛕  U+26D5  1.00  ink 0.20     Segoe UI Symbol  ALTERNATE ONE-WAY LEFT WAY TRAFFIC
+  ⛖  U+26D6  1.00  ink 0.38     Segoe UI Symbol  BLACK TWO-WAY LEFT WAY TRAFFIC
+  ⛗  U+26D7  1.00  ink 0.18     Segoe UI Symbol  WHITE TWO-WAY LEFT WAY TRAFFIC
+  ⛘  U+26D8  1.00  ink 0.62     Segoe UI Symbol  BLACK LEFT LANE MERGE
+  ⛙  U+26D9  1.00  ink 0.17     Segoe UI Symbol  WHITE LEFT LANE MERGE
+  ⛚  U+26DA  1.00  ink 0.13     Segoe UI Symbol  DRIVE SLOW SIGN
+  ⛛  U+26DB  1.00  ink 0.26     Segoe UI Symbol  HEAVY WHITE DOWN-POINTING TRIANGLE
+  ⛜  U+26DC  1.00  ink 0.19     Segoe UI Symbol  LEFT CLOSED ENTRY
+  ⛝  U+26DD  1.00  ink 0.37  E  Segoe UI Symbol  SQUARED SALTIRE
+  ⛞  U+26DE  1.00  ink 0.24     Segoe UI Symbol  FALLING DIAGONAL IN WHITE CIRCLE IN BLACK SQUARE
+  ⛟  U+26DF  1.00  ink 0.42     Segoe UI Symbol  BLACK TRUCK
+  ⛠  U+26E0  1.00  ink 0.16     Segoe UI Symbol  RESTRICTED LEFT ENTRY-1
+  ⛡  U+26E1  1.00  ink 0.20     Segoe UI Symbol  RESTRICTED LEFT ENTRY-2
+  ⛢  U+26E2  1.00  ink 0.15     Segoe UI Symbol  ASTRONOMICAL SYMBOL FOR URANUS
+  ⛣  U+26E3  1.00  ink 0.23  E  Segoe UI Symbol  HEAVY CIRCLE WITH STROKE AND TWO DOTS ABOVE
+  ⛤  U+26E4  1.00  ink 0.09     Segoe UI Symbol  PENTAGRAM
+  ⛥  U+26E5  1.00  ink 0.09     Segoe UI Symbol  RIGHT-HANDED INTERLACED PENTAGRAM
+  ⛦  U+26E6  1.00  ink 0.09     Segoe UI Symbol  LEFT-HANDED INTERLACED PENTAGRAM
+  ⛧  U+26E7  1.00  ink 0.09     Segoe UI Symbol  INVERTED PENTAGRAM
+  ⛨  U+26E8  1.00  ink 0.30     Segoe UI Symbol  BLACK CROSS ON SHIELD
+  ⛩  U+26E9  1.00  ink 0.18  E  Segoe UI Symbol  SHINTO SHRINE
+  ⛪  U+26EA  1.00  ink 0.27  E  Segoe UI Symbol  CHURCH
+  ⛫  U+26EB  1.00  ink 0.16     Segoe UI Symbol  CASTLE
+  ⛬  U+26EC  1.00  ink 0.19     Segoe UI Symbol  HISTORIC SITE
+  ⛭  U+26ED  1.00  ink 0.18     Segoe UI Symbol  GEAR WITHOUT HUB
+  ⛮  U+26EE  1.00  ink 0.20     Segoe UI Symbol  GEAR WITH HANDLES
+  ⛯  U+26EF  1.00  ink 0.21     Segoe UI Symbol  MAP SYMBOL FOR LIGHTHOUSE
+  ⛰  U+26F0  1.00  ink 0.48  E  Segoe UI Symbol  MOUNTAIN
+  ⛱  U+26F1  1.00  ink 0.22  E  Segoe UI Symbol  UMBRELLA ON GROUND
+  ⛲  U+26F2  1.00  ink 0.31  E  Segoe UI Symbol  FOUNTAIN
+  ⛴  U+26F4  1.00  ink 0.43  E  Segoe UI Symbol  FERRY
+  ⛷  U+26F7  1.00  ink 0.36  E  Segoe UI Symbol  SKIER
+  ⛸  U+26F8  1.00  ink 0.38  E  Segoe UI Symbol  ICE SKATE
+  ⛹  U+26F9  1.00  ink 0.22  E  Segoe UI Symbol  PERSON WITH BALL
+  ⛺  U+26FA  1.00  ink 0.34  E  Segoe UI Symbol  TENT
+  ⛻  U+26FB  1.00  ink 0.19     Segoe UI Symbol  JAPANESE BANK SYMBOL
+  ⛼  U+26FC  1.00  ink 0.16     Segoe UI Symbol  HEADSTONE GRAVEYARD SYMBOL
+  ⛾  U+26FE  1.00  ink 0.39     Segoe UI Symbol  CUP ON BLACK SQUARE
+  ⛿  U+26FF  1.00  ink 0.25     Segoe UI Symbol  WHITE FLAG WITH HORIZONTAL MIDDLE BLACK STRIPE
+-- width 1.09 --  ⚯
+  ⚯  U+26AF  1.09  ink 0.14     Segoe UI Symbol  UNMARRIED PARTNERSHIP SYMBOL
+-- width 1.10 --  ♑♒
+  ♑  U+2651  1.10  ink 0.30  E  Segoe UI Symbol  CAPRICORN
+  ♒  U+2652  1.10  ink 0.31  E  Segoe UI Symbol  AQUARIUS
+
+==========================================================================================
+Dingbats  U+2700-U+27BF  (192 glyphs)
+==========================================================================================
+-- width 0.25 --  ❘
+  ❘  U+2758  0.25  ink 0.05     Segoe UI Symbol  LIGHT VERTICAL BAR
+-- width 0.30 --  ❛❜❟❨❩❲❳
+  ❛  U+275B  0.30  ink 0.05     Segoe UI Symbol  HEAVY SINGLE TURNED COMMA QUOTATION MARK ORNAMENT
+  ❜  U+275C  0.30  ink 0.05     Segoe UI Symbol  HEAVY SINGLE COMMA QUOTATION MARK ORNAMENT
+  ❟  U+275F  0.30  ink 0.05     Segoe UI Symbol  HEAVY LOW SINGLE COMMA QUOTATION MARK ORNAMENT
+  ❨  U+2768  0.30  ink 0.05     Segoe UI Symbol  MEDIUM LEFT PARENTHESIS ORNAMENT
+  ❩  U+2769  0.30  ink 0.05     Segoe UI Symbol  MEDIUM RIGHT PARENTHESIS ORNAMENT
+  ❲  U+2772  0.30  ink 0.05     Segoe UI Symbol  LIGHT LEFT TORTOISE SHELL BRACKET ORNAMENT
+  ❳  U+2773  0.30  ink 0.05     Segoe UI Symbol  LIGHT RIGHT TORTOISE SHELL BRACKET ORNAMENT
+-- width 0.31 --  ❙❪❫❬❭
+  ❙  U+2759  0.31  ink 0.09     Segoe UI Symbol  MEDIUM VERTICAL BAR
+  ❪  U+276A  0.31  ink 0.09     Segoe UI Symbol  MEDIUM FLATTENED LEFT PARENTHESIS ORNAMENT
+  ❫  U+276B  0.31  ink 0.09     Segoe UI Symbol  MEDIUM FLATTENED RIGHT PARENTHESIS ORNAMENT
+  ❬  U+276C  0.31  ink 0.05     Segoe UI Symbol  MEDIUM LEFT-POINTING ANGLE BRACKET ORNAMENT
+  ❭  U+276D  0.31  ink 0.05     Segoe UI Symbol  MEDIUM RIGHT-POINTING ANGLE BRACKET ORNAMENT
+-- width 0.36 --  ❴❵
+  ❴  U+2774  0.36  ink 0.10     Segoe UI Symbol  MEDIUM LEFT CURLY BRACKET ORNAMENT
+  ❵  U+2775  0.36  ink 0.10     Segoe UI Symbol  MEDIUM RIGHT CURLY BRACKET ORNAMENT
+-- width 0.44 --  ❚❰❱
+  ❚  U+275A  0.44  ink 0.18     Segoe UI Symbol  HEAVY VERTICAL BAR
+  ❰  U+2770  0.44  ink 0.14     Segoe UI Symbol  HEAVY LEFT-POINTING ANGLE BRACKET ORNAMENT
+  ❱  U+2771  0.44  ink 0.14     Segoe UI Symbol  HEAVY RIGHT-POINTING ANGLE BRACKET ORNAMENT
+-- width 0.49 --  ❢❣
+  ❢  U+2762  0.49  ink 0.15     Segoe UI Symbol  HEAVY EXCLAMATION MARK ORNAMENT
+  ❣  U+2763  0.49  ink 0.15  E  Segoe UI Symbol  HEAVY HEART EXCLAMATION MARK ORNAMENT
+-- width 0.50 --  ✌❕❗
+  ✌  U+270C  0.50  ink 0.19  E  Segoe UI Symbol  VICTORY HAND
+  ❕  U+2755  0.50  ink 0.07  E  Segoe UI Symbol  WHITE EXCLAMATION MARK ORNAMENT
+  ❗  U+2757  0.50  ink 0.12  E  Segoe UI Symbol  HEAVY EXCLAMATION MARK SYMBOL
+-- width 0.51 --  ❮❯
+  ❮  U+276E  0.51  ink 0.11     Segoe UI Symbol  HEAVY LEFT-POINTING ANGLE QUOTATION MARK ORNAMENT
+  ❯  U+276F  0.51  ink 0.11     Segoe UI Symbol  HEAVY RIGHT-POINTING ANGLE QUOTATION MARK ORNAMENT
+-- width 0.52 --  ❝❞❠
+  ❝  U+275D  0.52  ink 0.10     Segoe UI Symbol  HEAVY DOUBLE TURNED COMMA QUOTATION MARK ORNAMENT
+  ❞  U+275E  0.52  ink 0.10     Segoe UI Symbol  HEAVY DOUBLE COMMA QUOTATION MARK ORNAMENT
+  ❠  U+2760  0.52  ink 0.10     Segoe UI Symbol  HEAVY LOW DOUBLE COMMA QUOTATION MARK ORNAMENT
+-- width 0.55 --  ✶❶❷❸❹❺❻❼❽❾❿
+  ✶  U+2736  0.55  ink 0.08  E  Consolas         SIX POINTED BLACK STAR
+  ❶  U+2776  0.55  ink 0.20     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT ONE
+  ❷  U+2777  0.55  ink 0.20     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT TWO
+  ❸  U+2778  0.55  ink 0.20     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT THREE
+  ❹  U+2779  0.55  ink 0.19     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT FOUR
+  ❺  U+277A  0.55  ink 0.20     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT FIVE
+  ❻  U+277B  0.55  ink 0.19     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT SIX
+  ❼  U+277C  0.55  ink 0.21     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT SEVEN
+  ❽  U+277D  0.55  ink 0.18     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT EIGHT
+  ❾  U+277E  0.55  ink 0.19     Consolas         DINGBAT NEGATIVE CIRCLED DIGIT NINE
+  ❿  U+277F  0.55  ink 0.19     Consolas         DINGBAT NEGATIVE CIRCLED NUMBER TEN
+-- width 0.56 --  ❡
+  ❡  U+2761  0.56  ink 0.21     Segoe UI Symbol  CURVED STEM PARAGRAPH SIGN ORNAMENT
+-- width 0.61 --  ✝➧
+  ✝  U+271D  0.61  ink 0.07  E  Segoe UI Symbol  LATIN CROSS
+  ➧  U+27A7  0.61  ink 0.17     Segoe UI Symbol  SQUAT BLACK RIGHTWARDS ARROW
+-- width 0.68 --  ✞
+  ✞  U+271E  0.68  ink 0.09     Segoe UI Symbol  SHADOWED WHITE LATIN CROSS
+-- width 0.69 --  ✡❥
+  ✡  U+2721  0.69  ink 0.13  E  Segoe UI Symbol  STAR OF DAVID
+  ❥  U+2765  0.69  ink 0.30     Segoe UI Symbol  ROTATED HEAVY BLACK HEART BULLET
+-- width 0.71 --  ✟
+  ✟  U+271F  0.71  ink 0.14     Segoe UI Symbol  OUTLINED LATIN CROSS
+-- width 0.72 --  ✍
+  ✍  U+270D  0.72  ink 0.10  E  Segoe UI Symbol  WRITING HAND
+-- width 0.75 --  ✓❦
+  ✓  U+2713  0.75  ink 0.08  E  Segoe UI Symbol  CHECK MARK
+  ❦  U+2766  0.75  ink 0.23     Segoe UI Symbol  FLORAL HEART
+-- width 0.76 --  ➘➚➭➮
+  ➘  U+2798  0.76  ink 0.08     Segoe UI Symbol  HEAVY SOUTH EAST ARROW
+  ➚  U+279A  0.76  ink 0.08     Segoe UI Symbol  HEAVY NORTH EAST ARROW
+  ➭  U+27AD  0.76  ink 0.08     Segoe UI Symbol  HEAVY LOWER RIGHT-SHADOWED WHITE RIGHTWARDS ARROW
+  ➮  U+27AE  0.76  ink 0.08     Segoe UI Symbol  HEAVY UPPER RIGHT-SHADOWED WHITE RIGHTWARDS ARROW
+-- width 0.80 --  ✔
+  ✔  U+2714  0.80  ink 0.14  E  Segoe UI Symbol  HEAVY CHECK MARK
+-- width 0.81 --  ❍
+  ❍  U+274D  0.81  ink 0.10     Segoe UI Symbol  SHADOWED WHITE CIRCLE
+-- width 0.82 --  ✇✕✖✗✘✦✧✩✪✫✬✭✮✯➀➁➂➃➄➅➆➇➈➉➊➋➌➍➎➏➐➑➒➓➲
+  ✇  U+2707  0.82  ink 0.19     Segoe UI Symbol  TAPE DRIVE
+  ✕  U+2715  0.82  ink 0.12  E  Segoe UI Symbol  MULTIPLICATION X
+  ✖  U+2716  0.82  ink 0.22  E  Segoe UI Symbol  HEAVY MULTIPLICATION X
+  ✗  U+2717  0.82  ink 0.12  E  Segoe UI Symbol  BALLOT X
+  ✘  U+2718  0.82  ink 0.20  E  Segoe UI Symbol  HEAVY BALLOT X
+  ✦  U+2726  0.82  ink 0.15     Segoe UI Symbol  BLACK FOUR POINTED STAR
+  ✧  U+2727  0.82  ink 0.08     Segoe UI Symbol  WHITE FOUR POINTED STAR
+  ✩  U+2729  0.82  ink 0.11     Segoe UI Symbol  STRESS OUTLINED WHITE STAR
+  ✪  U+272A  0.82  ink 0.28     Segoe UI Symbol  CIRCLED WHITE STAR
+  ✫  U+272B  0.82  ink 0.12     Segoe UI Symbol  OPEN CENTRE BLACK STAR
+  ✬  U+272C  0.82  ink 0.14     Segoe UI Symbol  BLACK CENTRE WHITE STAR
+  ✭  U+272D  0.82  ink 0.12     Segoe UI Symbol  OUTLINED BLACK STAR
+  ✮  U+272E  0.82  ink 0.14     Segoe UI Symbol  HEAVY OUTLINED BLACK STAR
+  ✯  U+272F  0.82  ink 0.12     Segoe UI Symbol  PINWHEEL STAR
+  ➀  U+2780  0.82  ink 0.12     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT ONE
+  ➁  U+2781  0.82  ink 0.13     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT TWO
+  ➂  U+2782  0.82  ink 0.13     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT THREE
+  ➃  U+2783  0.82  ink 0.14     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT FOUR
+  ➄  U+2784  0.82  ink 0.13     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT FIVE
+  ➅  U+2785  0.82  ink 0.14     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT SIX
+  ➆  U+2786  0.82  ink 0.13     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT SEVEN
+  ➇  U+2787  0.82  ink 0.15     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT EIGHT
+  ➈  U+2788  0.82  ink 0.14     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF DIGIT NINE
+  ➉  U+2789  0.82  ink 0.17     Segoe UI Symbol  DINGBAT CIRCLED SANS-SERIF NUMBER TEN
+  ➊  U+278A  0.82  ink 0.39     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT ONE
+  ➋  U+278B  0.82  ink 0.38     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT TWO
+  ➌  U+278C  0.82  ink 0.38     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT THREE
+  ➍  U+278D  0.82  ink 0.38     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT FOUR
+  ➎  U+278E  0.82  ink 0.38     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT FIVE
+  ➏  U+278F  0.82  ink 0.37     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT SIX
+  ➐  U+2790  0.82  ink 0.39     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT SEVEN
+  ➑  U+2791  0.82  ink 0.37     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT EIGHT
+  ➒  U+2792  0.82  ink 0.37     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT NINE
+  ➓  U+2793  0.82  ink 0.35     Segoe UI Symbol  DINGBAT NEGATIVE CIRCLED SANS-SERIF NUMBER TEN
+  ➲  U+27B2  0.82  ink 0.17     Segoe UI Symbol  CIRCLED HEAVY WHITE RIGHTWARDS ARROW
+-- width 0.84 --  ✰
+  ✰  U+2730  0.84  ink 0.08     Segoe UI Symbol  SHADOWED WHITE STAR
+-- width 0.86 --  ➛
+  ➛  U+279B  0.86  ink 0.07     Segoe UI Symbol  DRAFTING POINT RIGHTWARDS ARROW
+-- width 0.87 --  ✆✙✚✛✜
+  ✆  U+2706  0.87  ink 0.12     Segoe UI Symbol  TELEPHONE LOCATION SIGN
+  ✙  U+2719  0.87  ink 0.16     Segoe UI Symbol  OUTLINED GREEK CROSS
+  ✚  U+271A  0.87  ink 0.23     Segoe UI Symbol  HEAVY GREEK CROSS
+  ✛  U+271B  0.87  ink 0.10     Segoe UI Symbol  OPEN CENTRE CROSS
+  ✜  U+271C  0.87  ink 0.19     Segoe UI Symbol  HEAVY OPEN CENTRE CROSS
+-- width 0.88 --  ✠❏❐❑❒
+  ✠  U+2720  0.88  ink 0.23     Segoe UI Symbol  MALTESE CROSS
+  ❏  U+274F  0.88  ink 0.17     Segoe UI Symbol  LOWER RIGHT DROP-SHADOWED WHITE SQUARE
+  ❐  U+2750  0.88  ink 0.17     Segoe UI Symbol  UPPER RIGHT DROP-SHADOWED WHITE SQUARE
+  ❑  U+2751  0.88  ink 0.18     Segoe UI Symbol  LOWER RIGHT SHADOWED WHITE SQUARE
+  ❒  U+2752  0.88  ink 0.18     Segoe UI Symbol  UPPER RIGHT SHADOWED WHITE SQUARE
+-- width 0.89 --  ✢✣✤✥✱✲✳✴✵✷✸✹✺✻✼✽✾✿❀❁❂❃❄❅❆❇❈❉❊❋❖
+  ✢  U+2722  0.89  ink 0.10     Segoe UI Symbol  FOUR TEARDROP-SPOKED ASTERISK
+  ✣  U+2723  0.89  ink 0.10     Segoe UI Symbol  FOUR BALLOON-SPOKED ASTERISK
+  ✤  U+2724  0.89  ink 0.22     Segoe UI Symbol  HEAVY FOUR BALLOON-SPOKED ASTERISK
+  ✥  U+2725  0.89  ink 0.16     Segoe UI Symbol  FOUR CLUB-SPOKED ASTERISK
+  ✱  U+2731  0.89  ink 0.23  E  Segoe UI Symbol  HEAVY ASTERISK
+  ✲  U+2732  0.89  ink 0.11  E  Segoe UI Symbol  OPEN CENTRE ASTERISK
+  ✳  U+2733  0.89  ink 0.10  E  Segoe UI Symbol  EIGHT SPOKED ASTERISK
+  ✴  U+2734  0.89  ink 0.13  E  Segoe UI Symbol  EIGHT POINTED BLACK STAR
+  ✵  U+2735  0.89  ink 0.13  E  Segoe UI Symbol  EIGHT POINTED PINWHEEL STAR
+  ✷  U+2737  0.89  ink 0.18  E  Segoe UI Symbol  EIGHT POINTED RECTILINEAR BLACK STAR
+  ✸  U+2738  0.89  ink 0.22  E  Segoe UI Symbol  HEAVY EIGHT POINTED RECTILINEAR BLACK STAR
+  ✹  U+2739  0.89  ink 0.22  E  Segoe UI Symbol  TWELVE POINTED BLACK STAR
+  ✺  U+273A  0.89  ink 0.19  E  Segoe UI Symbol  SIXTEEN POINTED ASTERISK
+  ✻  U+273B  0.89  ink 0.13  E  Segoe UI Symbol  TEARDROP-SPOKED ASTERISK
+  ✼  U+273C  0.89  ink 0.13  E  Segoe UI Symbol  OPEN CENTRE TEARDROP-SPOKED ASTERISK
+  ✽  U+273D  0.89  ink 0.20  E  Segoe UI Symbol  HEAVY TEARDROP-SPOKED ASTERISK
+  ✾  U+273E  0.89  ink 0.18  E  Segoe UI Symbol  SIX PETALLED BLACK AND WHITE FLORETTE
+  ✿  U+273F  0.89  ink 0.32  E  Segoe UI Symbol  BLACK FLORETTE
+  ❀  U+2740  0.89  ink 0.18  E  Segoe UI Symbol  WHITE FLORETTE
+  ❁  U+2741  0.89  ink 0.23  E  Segoe UI Symbol  EIGHT PETALLED OUTLINED BLACK FLORETTE
+  ❂  U+2742  0.89  ink 0.25  E  Segoe UI Symbol  CIRCLED OPEN CENTRE EIGHT POINTED STAR
+  ❃  U+2743  0.89  ink 0.18  E  Segoe UI Symbol  HEAVY TEARDROP-SPOKED PINWHEEL ASTERISK
+  ❄  U+2744  0.89  ink 0.15  E  Segoe UI Symbol  SNOWFLAKE
+  ❅  U+2745  0.89  ink 0.11  E  Segoe UI Symbol  TIGHT TRIFOLIATE SNOWFLAKE
+  ❆  U+2746  0.89  ink 0.18  E  Segoe UI Symbol  HEAVY CHEVRON SNOWFLAKE
+  ❇  U+2747  0.89  ink 0.12  E  Segoe UI Symbol  SPARKLE
+  ❈  U+2748  0.89  ink 0.17  E  Segoe UI Symbol  HEAVY SPARKLE
+  ❉  U+2749  0.89  ink 0.17  E  Segoe UI Symbol  BALLOON-SPOKED ASTERISK
+  ❊  U+274A  0.89  ink 0.13  E  Segoe UI Symbol  EIGHT TEARDROP-SPOKED PROPELLER ASTERISK
+  ❋  U+274B  0.89  ink 0.18  E  Segoe UI Symbol  HEAVY EIGHT TEARDROP-SPOKED PROPELLER ASTERISK
+  ❖  U+2756  0.89  ink 0.20     Segoe UI Symbol  BLACK DIAMOND MINUS WHITE X
+-- width 0.90 --  ❧
+  ❧  U+2767  0.90  ink 0.22     Segoe UI Symbol  ROTATED FLORAL HEART BULLET
+-- width 0.96 --  ➢➣
+  ➢  U+27A2  0.96  ink 0.11     Segoe UI Symbol  THREE-D TOP-LIGHTED RIGHTWARDS ARROWHEAD
+  ➣  U+27A3  0.96  ink 0.11     Segoe UI Symbol  THREE-D BOTTOM-LIGHTED RIGHTWARDS ARROWHEAD
+-- width 0.97 --  ❤
+  ❤  U+2764  0.97  ink 0.45  E  Segoe UI Symbol  HEAVY BLACK HEART
+-- width 0.99 --  ✉
+  ✉  U+2709  0.99  ink 0.24  E  Segoe UI Symbol  ENVELOPE
+-- width 1.00 --  ✀✁✂✃✅✈✊✋✎✏✐✑✒✨❌❎❓❔➔➕➖➗➙➜➝➞➟➠➡➤➥➦➨➩➪➫➬➯➰➱➳➴➵➶➷➸➹➺➻➼➽➾➿
+  ✀  U+2700  1.00  ink 0.22     Segoe UI Symbol  BLACK SAFETY SCISSORS
+  ✁  U+2701  1.00  ink 0.11  E  Segoe UI Symbol  UPPER BLADE SCISSORS
+  ✂  U+2702  1.00  ink 0.26  E  Segoe UI Symbol  BLACK SCISSORS
+  ✃  U+2703  1.00  ink 0.11  E  Segoe UI Symbol  LOWER BLADE SCISSORS
+  ✅  U+2705  1.00  ink 0.14  E  Segoe UI Symbol  WHITE HEAVY CHECK MARK
+  ✈  U+2708  1.00  ink 0.19  E  Segoe UI Symbol  AIRPLANE
+  ✊  U+270A  1.00  ink 0.25  E  Segoe UI Symbol  RAISED FIST
+  ✋  U+270B  1.00  ink 0.34  E  Segoe UI Symbol  RAISED HAND
+  ✎  U+270E  1.00  ink 0.18  E  Segoe UI Symbol  LOWER RIGHT PENCIL
+  ✏  U+270F  1.00  ink 0.18  E  Segoe UI Symbol  PENCIL
+  ✐  U+2710  1.00  ink 0.18  E  Segoe UI Symbol  UPPER RIGHT PENCIL
+  ✑  U+2711  1.00  ink 0.09     Segoe UI Symbol  WHITE NIB
+  ✒  U+2712  1.00  ink 0.22  E  Segoe UI Symbol  BLACK NIB
+  ✨  U+2728  1.00  ink 0.17  E  Segoe UI Symbol  SPARKLES
+  ❌  U+274C  1.00  ink 0.32  E  Segoe UI Symbol  CROSS MARK
+  ❎  U+274E  1.00  ink 0.50  E  Segoe UI Symbol  NEGATIVE SQUARED CROSS MARK
+  ❓  U+2753  1.00  ink 0.16  E  Segoe UI Symbol  BLACK QUESTION MARK ORNAMENT
+  ❔  U+2754  1.00  ink 0.09  E  Segoe UI Symbol  WHITE QUESTION MARK ORNAMENT
+  ➔  U+2794  1.00  ink 0.17     Segoe UI Symbol  HEAVY WIDE-HEADED RIGHTWARDS ARROW
+  ➕  U+2795  1.00  ink 0.25  E  Segoe UI Symbol  HEAVY PLUS SIGN
+  ➖  U+2796  1.00  ink 0.14  E  Segoe UI Symbol  HEAVY MINUS SIGN
+  ➗  U+2797  1.00  ink 0.23  E  Segoe UI Symbol  HEAVY DIVISION SIGN
+  ➙  U+2799  1.00  ink 0.09     Segoe UI Symbol  HEAVY RIGHTWARDS ARROW
+  ➜  U+279C  1.00  ink 0.17     Segoe UI Symbol  HEAVY ROUND-TIPPED RIGHTWARDS ARROW
+  ➝  U+279D  1.00  ink 0.08     Segoe UI Symbol  TRIANGLE-HEADED RIGHTWARDS ARROW
+  ➞  U+279E  1.00  ink 0.12     Segoe UI Symbol  HEAVY TRIANGLE-HEADED RIGHTWARDS ARROW
+  ➟  U+279F  1.00  ink 0.11     Segoe UI Symbol  DASHED TRIANGLE-HEADED RIGHTWARDS ARROW
+  ➠  U+27A0  1.00  ink 0.17     Segoe UI Symbol  HEAVY DASHED TRIANGLE-HEADED RIGHTWARDS ARROW
+  ➡  U+27A1  1.00  ink 0.12  E  Segoe UI Symbol  BLACK RIGHTWARDS ARROW
+  ➤  U+27A4  1.00  ink 0.24     Segoe UI Symbol  BLACK RIGHTWARDS ARROWHEAD
+  ➥  U+27A5  1.00  ink 0.21     Segoe UI Symbol  HEAVY BLACK CURVED DOWNWARDS AND RIGHTWARDS ARROW
+  ➦  U+27A6  1.00  ink 0.21     Segoe UI Symbol  HEAVY BLACK CURVED UPWARDS AND RIGHTWARDS ARROW
+  ➨  U+27A8  1.00  ink 0.20     Segoe UI Symbol  HEAVY CONCAVE-POINTED BLACK RIGHTWARDS ARROW
+  ➩  U+27A9  1.00  ink 0.08     Segoe UI Symbol  RIGHT-SHADED WHITE RIGHTWARDS ARROW
+  ➪  U+27AA  1.00  ink 0.08     Segoe UI Symbol  LEFT-SHADED WHITE RIGHTWARDS ARROW
+  ➫  U+27AB  1.00  ink 0.10     Segoe UI Symbol  BACK-TILTED SHADOWED WHITE RIGHTWARDS ARROW
+  ➬  U+27AC  1.00  ink 0.10     Segoe UI Symbol  FRONT-TILTED SHADOWED WHITE RIGHTWARDS ARROW
+  ➯  U+27AF  1.00  ink 0.11     Segoe UI Symbol  NOTCHED LOWER RIGHT-SHADOWED WHITE RIGHTWARDS ARROW
+  ➰  U+27B0  1.00  ink 0.32  E  Segoe UI Symbol  CURLY LOOP
+  ➱  U+27B1  1.00  ink 0.11     Segoe UI Symbol  NOTCHED UPPER RIGHT-SHADOWED WHITE RIGHTWARDS ARROW
+  ➳  U+27B3  1.00  ink 0.08     Segoe UI Symbol  WHITE-FEATHERED RIGHTWARDS ARROW
+  ➴  U+27B4  1.00  ink 0.09     Segoe UI Symbol  BLACK-FEATHERED SOUTH EAST ARROW
+  ➵  U+27B5  1.00  ink 0.09     Segoe UI Symbol  BLACK-FEATHERED RIGHTWARDS ARROW
+  ➶  U+27B6  1.00  ink 0.09     Segoe UI Symbol  BLACK-FEATHERED NORTH EAST ARROW
+  ➷  U+27B7  1.00  ink 0.12     Segoe UI Symbol  HEAVY BLACK-FEATHERED SOUTH EAST ARROW
+  ➸  U+27B8  1.00  ink 0.12     Segoe UI Symbol  HEAVY BLACK-FEATHERED RIGHTWARDS ARROW
+  ➹  U+27B9  1.00  ink 0.12     Segoe UI Symbol  HEAVY BLACK-FEATHERED NORTH EAST ARROW
+  ➺  U+27BA  1.00  ink 0.10     Segoe UI Symbol  TEARDROP-BARBED RIGHTWARDS ARROW
+  ➻  U+27BB  1.00  ink 0.10     Segoe UI Symbol  HEAVY TEARDROP-SHANKED RIGHTWARDS ARROW
+  ➼  U+27BC  1.00  ink 0.15     Segoe UI Symbol  WEDGE-TAILED RIGHTWARDS ARROW
+  ➽  U+27BD  1.00  ink 0.32     Segoe UI Symbol  HEAVY WEDGE-TAILED RIGHTWARDS ARROW
+  ➾  U+27BE  1.00  ink 0.09     Segoe UI Symbol  OPEN-OUTLINED RIGHTWARDS ARROW
+  ➿  U+27BF  1.00  ink 0.22  E  Segoe UI Symbol  DOUBLE CURLY LOOP
+-- width 1.06 --  ✄
+  ✄  U+2704  1.06  ink 0.12  E  Segoe UI Symbol  WHITE SCISSORS
+
+==========================================================================================
+Braille  U+2800-U+28FF  (255 glyphs)
+==========================================================================================
+-- width 0.75 --  ⠁⠂⠃⠄⠅⠆⠇⠈⠉⠊⠋⠌⠍⠎⠏⠐⠑⠒⠓⠔⠕⠖⠗⠘⠙⠚⠛⠜⠝⠞⠟⠠⠡⠢⠣⠤⠥⠦⠧⠨⠩⠪⠫⠬⠭⠮⠯⠰⠱⠲⠳⠴⠵⠶⠷⠸⠹⠺⠻⠼⠽⠾⠿⡀⡁⡂⡃⡄⡅⡆⡇⡈⡉⡊⡋⡌⡍⡎⡏⡐⡑⡒⡓⡔⡕⡖⡗⡘⡙⡚⡛⡜⡝⡞⡟⡠⡡⡢⡣⡤⡥⡦⡧⡨⡩⡪⡫⡬⡭⡮⡯⡰⡱⡲⡳⡴⡵⡶⡷⡸⡹⡺⡻⡼⡽⡾⡿⢀⢁⢂⢃⢄⢅⢆⢇⢈⢉⢊⢋⢌⢍⢎⢏⢐⢑⢒⢓⢔⢕⢖⢗⢘⢙⢚⢛⢜⢝⢞⢟⢠⢡⢢⢣⢤⢥⢦⢧⢨⢩⢪⢫⢬⢭⢮⢯⢰⢱⢲⢳⢴⢵⢶⢷⢸⢹⢺⢻⢼⢽⢾⢿⣀⣁⣂⣃⣄⣅⣆⣇⣈⣉⣊⣋⣌⣍⣎⣏⣐⣑⣒⣓⣔⣕⣖⣗⣘⣙⣚⣛⣜⣝⣞⣟⣠⣡⣢⣣⣤⣥⣦⣧⣨⣩⣪⣫⣬⣭⣮⣯⣰⣱⣲⣳⣴⣵⣶⣷⣸⣹⣺⣻⣼⣽⣾⣿
+  ⠁  U+2801  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-1
+  ⠂  U+2802  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-2
+  ⠃  U+2803  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-12
+  ⠄  U+2804  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-3
+  ⠅  U+2805  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-13
+  ⠆  U+2806  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-23
+  ⠇  U+2807  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-123
+  ⠈  U+2808  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-4
+  ⠉  U+2809  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-14
+  ⠊  U+280A  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-24
+  ⠋  U+280B  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-124
+  ⠌  U+280C  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-34
+  ⠍  U+280D  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-134
+  ⠎  U+280E  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-234
+  ⠏  U+280F  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1234
+  ⠐  U+2810  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-5
+  ⠑  U+2811  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-15
+  ⠒  U+2812  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-25
+  ⠓  U+2813  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-125
+  ⠔  U+2814  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-35
+  ⠕  U+2815  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-135
+  ⠖  U+2816  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-235
+  ⠗  U+2817  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1235
+  ⠘  U+2818  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-45
+  ⠙  U+2819  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-145
+  ⠚  U+281A  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-245
+  ⠛  U+281B  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1245
+  ⠜  U+281C  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-345
+  ⠝  U+281D  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1345
+  ⠞  U+281E  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2345
+  ⠟  U+281F  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12345
+  ⠠  U+2820  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-6
+  ⠡  U+2821  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-16
+  ⠢  U+2822  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-26
+  ⠣  U+2823  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-126
+  ⠤  U+2824  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-36
+  ⠥  U+2825  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-136
+  ⠦  U+2826  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-236
+  ⠧  U+2827  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1236
+  ⠨  U+2828  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-46
+  ⠩  U+2829  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-146
+  ⠪  U+282A  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-246
+  ⠫  U+282B  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1246
+  ⠬  U+282C  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-346
+  ⠭  U+282D  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1346
+  ⠮  U+282E  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2346
+  ⠯  U+282F  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12346
+  ⠰  U+2830  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-56
+  ⠱  U+2831  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-156
+  ⠲  U+2832  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-256
+  ⠳  U+2833  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1256
+  ⠴  U+2834  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-356
+  ⠵  U+2835  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1356
+  ⠶  U+2836  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2356
+  ⠷  U+2837  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12356
+  ⠸  U+2838  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-456
+  ⠹  U+2839  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1456
+  ⠺  U+283A  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2456
+  ⠻  U+283B  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12456
+  ⠼  U+283C  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3456
+  ⠽  U+283D  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13456
+  ⠾  U+283E  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23456
+  ⠿  U+283F  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123456
+  ⡀  U+2840  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-7
+  ⡁  U+2841  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-17
+  ⡂  U+2842  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-27
+  ⡃  U+2843  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-127
+  ⡄  U+2844  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-37
+  ⡅  U+2845  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-137
+  ⡆  U+2846  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-237
+  ⡇  U+2847  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1237
+  ⡈  U+2848  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-47
+  ⡉  U+2849  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-147
+  ⡊  U+284A  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-247
+  ⡋  U+284B  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1247
+  ⡌  U+284C  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-347
+  ⡍  U+284D  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1347
+  ⡎  U+284E  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2347
+  ⡏  U+284F  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12347
+  ⡐  U+2850  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-57
+  ⡑  U+2851  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-157
+  ⡒  U+2852  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-257
+  ⡓  U+2853  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1257
+  ⡔  U+2854  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-357
+  ⡕  U+2855  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1357
+  ⡖  U+2856  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2357
+  ⡗  U+2857  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12357
+  ⡘  U+2858  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-457
+  ⡙  U+2859  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1457
+  ⡚  U+285A  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2457
+  ⡛  U+285B  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12457
+  ⡜  U+285C  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3457
+  ⡝  U+285D  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13457
+  ⡞  U+285E  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23457
+  ⡟  U+285F  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123457
+  ⡠  U+2860  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-67
+  ⡡  U+2861  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-167
+  ⡢  U+2862  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-267
+  ⡣  U+2863  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1267
+  ⡤  U+2864  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-367
+  ⡥  U+2865  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1367
+  ⡦  U+2866  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2367
+  ⡧  U+2867  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12367
+  ⡨  U+2868  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-467
+  ⡩  U+2869  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1467
+  ⡪  U+286A  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2467
+  ⡫  U+286B  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12467
+  ⡬  U+286C  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3467
+  ⡭  U+286D  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13467
+  ⡮  U+286E  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23467
+  ⡯  U+286F  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123467
+  ⡰  U+2870  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-567
+  ⡱  U+2871  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1567
+  ⡲  U+2872  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2567
+  ⡳  U+2873  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12567
+  ⡴  U+2874  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3567
+  ⡵  U+2875  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13567
+  ⡶  U+2876  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23567
+  ⡷  U+2877  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123567
+  ⡸  U+2878  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-4567
+  ⡹  U+2879  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-14567
+  ⡺  U+287A  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-24567
+  ⡻  U+287B  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-124567
+  ⡼  U+287C  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-34567
+  ⡽  U+287D  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-134567
+  ⡾  U+287E  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-234567
+  ⡿  U+287F  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-1234567
+  ⢀  U+2880  0.75  ink 0.02     Segoe UI Symbol  BRAILLE PATTERN DOTS-8
+  ⢁  U+2881  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-18
+  ⢂  U+2882  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-28
+  ⢃  U+2883  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-128
+  ⢄  U+2884  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-38
+  ⢅  U+2885  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-138
+  ⢆  U+2886  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-238
+  ⢇  U+2887  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1238
+  ⢈  U+2888  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-48
+  ⢉  U+2889  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-148
+  ⢊  U+288A  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-248
+  ⢋  U+288B  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1248
+  ⢌  U+288C  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-348
+  ⢍  U+288D  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1348
+  ⢎  U+288E  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2348
+  ⢏  U+288F  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12348
+  ⢐  U+2890  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-58
+  ⢑  U+2891  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-158
+  ⢒  U+2892  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-258
+  ⢓  U+2893  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1258
+  ⢔  U+2894  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-358
+  ⢕  U+2895  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1358
+  ⢖  U+2896  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2358
+  ⢗  U+2897  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12358
+  ⢘  U+2898  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-458
+  ⢙  U+2899  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1458
+  ⢚  U+289A  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2458
+  ⢛  U+289B  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12458
+  ⢜  U+289C  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3458
+  ⢝  U+289D  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13458
+  ⢞  U+289E  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23458
+  ⢟  U+289F  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123458
+  ⢠  U+28A0  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-68
+  ⢡  U+28A1  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-168
+  ⢢  U+28A2  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-268
+  ⢣  U+28A3  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1268
+  ⢤  U+28A4  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-368
+  ⢥  U+28A5  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1368
+  ⢦  U+28A6  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2368
+  ⢧  U+28A7  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12368
+  ⢨  U+28A8  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-468
+  ⢩  U+28A9  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1468
+  ⢪  U+28AA  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2468
+  ⢫  U+28AB  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12468
+  ⢬  U+28AC  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3468
+  ⢭  U+28AD  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13468
+  ⢮  U+28AE  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23468
+  ⢯  U+28AF  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123468
+  ⢰  U+28B0  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-568
+  ⢱  U+28B1  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1568
+  ⢲  U+28B2  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2568
+  ⢳  U+28B3  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12568
+  ⢴  U+28B4  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3568
+  ⢵  U+28B5  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13568
+  ⢶  U+28B6  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23568
+  ⢷  U+28B7  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123568
+  ⢸  U+28B8  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-4568
+  ⢹  U+28B9  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-14568
+  ⢺  U+28BA  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-24568
+  ⢻  U+28BB  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-124568
+  ⢼  U+28BC  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-34568
+  ⢽  U+28BD  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-134568
+  ⢾  U+28BE  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-234568
+  ⢿  U+28BF  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-1234568
+  ⣀  U+28C0  0.75  ink 0.05     Segoe UI Symbol  BRAILLE PATTERN DOTS-78
+  ⣁  U+28C1  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-178
+  ⣂  U+28C2  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-278
+  ⣃  U+28C3  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1278
+  ⣄  U+28C4  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-378
+  ⣅  U+28C5  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1378
+  ⣆  U+28C6  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2378
+  ⣇  U+28C7  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12378
+  ⣈  U+28C8  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-478
+  ⣉  U+28C9  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1478
+  ⣊  U+28CA  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2478
+  ⣋  U+28CB  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12478
+  ⣌  U+28CC  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3478
+  ⣍  U+28CD  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13478
+  ⣎  U+28CE  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23478
+  ⣏  U+28CF  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123478
+  ⣐  U+28D0  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-578
+  ⣑  U+28D1  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1578
+  ⣒  U+28D2  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2578
+  ⣓  U+28D3  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12578
+  ⣔  U+28D4  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3578
+  ⣕  U+28D5  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13578
+  ⣖  U+28D6  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23578
+  ⣗  U+28D7  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123578
+  ⣘  U+28D8  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-4578
+  ⣙  U+28D9  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-14578
+  ⣚  U+28DA  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-24578
+  ⣛  U+28DB  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-124578
+  ⣜  U+28DC  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-34578
+  ⣝  U+28DD  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-134578
+  ⣞  U+28DE  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-234578
+  ⣟  U+28DF  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-1234578
+  ⣠  U+28E0  0.75  ink 0.07     Segoe UI Symbol  BRAILLE PATTERN DOTS-678
+  ⣡  U+28E1  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-1678
+  ⣢  U+28E2  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-2678
+  ⣣  U+28E3  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-12678
+  ⣤  U+28E4  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-3678
+  ⣥  U+28E5  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-13678
+  ⣦  U+28E6  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-23678
+  ⣧  U+28E7  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-123678
+  ⣨  U+28E8  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-4678
+  ⣩  U+28E9  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-14678
+  ⣪  U+28EA  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-24678
+  ⣫  U+28EB  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-124678
+  ⣬  U+28EC  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-34678
+  ⣭  U+28ED  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-134678
+  ⣮  U+28EE  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-234678
+  ⣯  U+28EF  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-1234678
+  ⣰  U+28F0  0.75  ink 0.09     Segoe UI Symbol  BRAILLE PATTERN DOTS-5678
+  ⣱  U+28F1  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-15678
+  ⣲  U+28F2  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-25678
+  ⣳  U+28F3  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-125678
+  ⣴  U+28F4  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-35678
+  ⣵  U+28F5  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-135678
+  ⣶  U+28F6  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-235678
+  ⣷  U+28F7  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-1235678
+  ⣸  U+28F8  0.75  ink 0.11     Segoe UI Symbol  BRAILLE PATTERN DOTS-45678
+  ⣹  U+28F9  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-145678
+  ⣺  U+28FA  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-245678
+  ⣻  U+28FB  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-1245678
+  ⣼  U+28FC  0.75  ink 0.14     Segoe UI Symbol  BRAILLE PATTERN DOTS-345678
+  ⣽  U+28FD  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-1345678
+  ⣾  U+28FE  0.75  ink 0.16     Segoe UI Symbol  BRAILLE PATTERN DOTS-2345678
+  ⣿  U+28FF  0.75  ink 0.18     Segoe UI Symbol  BRAILLE PATTERN DOTS-12345678
+
