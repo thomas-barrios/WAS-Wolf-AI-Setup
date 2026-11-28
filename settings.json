@@ -1,0 +1,421 @@
+{
+  "env": {
+    "CTX_MAX": "1000000"
+  },
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.the-sfl.com)",
+      "Bash(node -e ' *)",
+      "WebFetch(domain:www.tacview.net)",
+      "WebFetch(domain:raia-software-inc.gitbook.io)",
+      "Bash(not exist *)",
+      "PowerShell(Copy-Item \"C:\\\\Users\\\\Wolf\\\\Saved Games\\\\DCS\\\\Scripts\\\\Hooks\\\\OTS_weapons_logger.lua\" \"D:\\\\Users\\\\Wolf\\\\Saved Games\\\\DCS\\\\Scripts\\\\Hooks\\\\OTS_weapons_logger.lua\" -Force)",
+      "Read(//c/Users/Wolf/Documents/Tacview/**)",
+      "Bash(ls \"C:\\\\Users\\\\Wolf\\\\Documents\\\\Tacview\\\\\" | grep -i precision | grep -v INVALID | grep -v PrecisionWrong)",
+      "Read(//c/Users/Wolf/Documents/**)",
+      "PowerShell(Get-ChildItem \"C:\\\\Temp\\\\acmi_analysis\" -Recurse | Where-Object { !$_.PSIsContainer } | Select-Object FullName, Length | Sort-Object FullName)",
+      "Read(//c/Temp/acmi_analysis/**)",
+      "Bash(python3 -c ' *)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(python -c ' *)",
+      "Read(.planning/*)",
+      "Edit(.planning/*)",
+      "Read(STATE.md)",
+      "Edit(STATE.md)",
+      "ClaudeInChromeDomain(pilots.the-sfl.com)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "ClaudeInChromeDomain(the-sfl.com)",
+      "ClaudeInChromeDomain(pilots-the-sfl.com)",
+      "ClaudeInChromeDomain(127.0.0.1:8765)",
+      "ClaudeInChromeDomain(127.0.0.1:8788)",
+      "ClaudeInChromeDomain(localhost:8788)",
+      "ClaudeInChromeDomain(127.0.0.1:8789)",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "mcp__claude-in-chrome"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Wolf\\Saved Games\\DCS\\Scripts",
+      "D:\\Users\\Wolf\\Saved Games\\DCS\\Scripts\\Hooks"
+    ]
+  },
+  "model": "opus",
+  "skillOverrides": {
+    "gsd-add-tests": "off",
+    "gsd-ai-integration-phase": "off",
+    "gsd-audit-fix": "off",
+    "gsd-audit-uat": "off",
+    "gsd-capture": "off",
+    "gsd-config": "off",
+    "gsd-docs-update": "off",
+    "gsd-eval-review": "off",
+    "gsd-explore": "off",
+    "gsd-extract-learnings": "off",
+    "gsd-forensics": "off",
+    "gsd-graphify": "off",
+    "gsd-health": "off",
+    "gsd-help": "off",
+    "gsd-import": "off",
+    "gsd-inbox": "off",
+    "gsd-ingest-docs": "off",
+    "gsd-manager": "off",
+    "gsd-map-codebase": "off",
+    "gsd-mempalace-capture": "off",
+    "gsd-mempalace-recall": "off",
+    "gsd-milestone-summary": "off",
+    "gsd-mvp-phase": "off",
+    "gsd-new-project": "off",
+    "gsd-next": "off",
+    "gsd-ns-context": "off",
+    "gsd-ns-ideate": "off",
+    "gsd-ns-manage": "off",
+    "gsd-ns-project": "off",
+    "gsd-ns-review": "off",
+    "gsd-ns-workflow": "off",
+    "gsd-onboard": "off",
+    "gsd-pause-work": "off",
+    "gsd-phase": "off",
+    "gsd-plan-review-convergence": "off",
+    "gsd-pr-branch": "off",
+    "gsd-resume-work": "off",
+    "gsd-review": "off",
+    "gsd-review-backlog": "off",
+    "gsd-secure-phase": "off",
+    "gsd-settings": "off",
+    "gsd-ship": "off",
+    "gsd-sketch": "off",
+    "gsd-spec-phase": "off",
+    "gsd-spike": "off",
+    "gsd-stats": "off",
+    "gsd-surface": "off",
+    "gsd-thread": "off",
+    "gsd-ui-review": "off",
+    "gsd-ultraplan-phase": "off",
+    "gsd-undo": "off",
+    "gsd-update": "off",
+    "gsd-validate-phase": "off",
+    "gsd-workspace": "off",
+    "gsd-workstreams": "off",
+    "design:accessibility-review": "off",
+    "design:design-critique": "off",
+    "design:design-handoff": "off",
+    "design:design-system": "off",
+    "design:research-synthesis": "off",
+    "design:user-research": "off",
+    "design:ux-copy": "off",
+    "data:analyze": "off",
+    "data:build-dashboard": "off",
+    "data:create-viz": "off",
+    "data:data-context-extractor": "off",
+    "data:data-visualization": "off",
+    "data:explore-data": "off",
+    "data:sql-queries": "off",
+    "data:statistical-analysis": "off",
+    "data:validate-data": "off",
+    "data:write-query": "off",
+    "desktop-commander:ai-tools-setup": "off",
+    "desktop-commander:computer-health-check": "off",
+    "desktop-commander:desktop-commander-overview": "off",
+    "desktop-commander:knowledge-base": "off",
+    "desktop-commander:obsidian-vault": "off",
+    "desktop-commander:terminal": "off",
+    "code-review": "off",
+    "simplify": "off",
+    "init": "off",
+    "security-review": "off",
+    "schedule": "off",
+    "keybindings-help": "off",
+    "fewer-permission-prompts": "off",
+    "plugin-authoring": "off",
+    "run": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:skill-creator": "off"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-check-update.js\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/Wolf/.claude/hooks/gsd-session-state.sh\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-path-export.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-context-monitor.js\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-read-injection-scanner.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/Wolf/.claude/hooks/gsd-graphify-update.sh\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/Wolf/.claude/hooks/gsd-phase-boundary.sh\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/rate-limit-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-prompt-guard.js\"",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-read-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-workflow-guard.js\"",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-worktree-path-guard.js\"",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-agent-isolation-guard.js\"",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-write-guard.js\"",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/Wolf/.claude/hooks/gsd-validate-commit.sh\"",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-secret-read-guard.js\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-context-monitor.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-context-monitor.js\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/session-tokens.js\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/usage-ledger.js\" stop",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-context-monitor.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "FileChanged": [
+      {
+        "matcher": "config.json",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(for n in \"C:/Program Files/nodejs/node.exe\" \"$(command -v node)\" /usr/local/bin/node /usr/bin/node; do [ -x \"$n\" ] && { [ \"${n#/}\" != \"$n\" ] || [ \"${n#?:}\" != \"$n\" ]; } && printf '%s' \"$n\" && break; done)\" \"C:/Users/Wolf/.claude/hooks/gsd-config-reload.js\"",
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/rate-limit-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/usage-ledger.js\" rate",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/rate-limit-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/statusline-ratelimit.js\""
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
+    }
+  },
+  "autoUpdatesChannel": "latest",
+  "tui": "fullscreen",
+  "theme": "dark",
+  "autoCompactEnabled": true,
+  "switchModelsOnFlag": true,
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
+  "autoUpdates": true
+}

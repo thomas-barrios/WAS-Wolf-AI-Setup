@@ -1,4 +1,4 @@
-# WAS-Wolf-AI-Setup — whitelist. Everything in ~/.claude is ignored unless listed here.
+# WAS-Wolf-AI-Setup â€” whitelist. Everything in ~/.claude is ignored unless listed here.
 # Never add: .credentials.json, .claude.json, sessions/, projects/, cache/, state/, usage/, plugins/, skills/synced/, *.state.json
 /*
 !/.gitignore
@@ -19,5 +19,19 @@
 !/hooks/glyph-catalog.txt
 !/hooks/prefix-cloud-message-timestamp.js
 
-# Pending until GSD is the same version on both PCs:
-#   settings.json, customized agents/gsd-{planner,verifier,executor,code-fixer}.md
+# Shared settings (both PCs on GSD 1.20.1)
+!/settings.json
+
+# Customized GSD files (model/effort overrides, gsd-quick inline mode).
+# After a GSD update: run /gsd-update --reapply BEFORE the next sync, or the update's pristine copy gets pushed.
+!/agents/
+/agents/*
+!/agents/gsd-planner.md
+!/agents/gsd-executor.md
+!/agents/gsd-verifier.md
+!/agents/gsd-code-fixer.md
+!/skills/
+/skills/*
+!/skills/gsd-quick/
+/skills/gsd-quick/*
+!/skills/gsd-quick/SKILL.md

@@ -6,11 +6,15 @@ Personal Claude Code layer, synced between **dcs4** and **note5**. The repo *is*
 - `CLAUDE.md` (global instructions)
 - Own hooks: `session-tokens`, `rate-limit-guard`, `usage-check`, `usage-ledger`, `statusline-ratelimit`, `glyph-catalog.txt`, `prefix-cloud-message-timestamp`
 
+- `settings.json`
+- Customized GSD files: `agents/gsd-{planner,executor,verifier,code-fixer}.md` (`model: sonnet`; executor `effort: medium`) and `skills/gsd-quick/SKILL.md` (inline mode)
+- **After a GSD update:** run `/gsd-update --reapply` before the next sync. Both PCs must stay on the same GSD version (now 1.20.1).
+
 ## What is NOT synced (on purpose)
 - GSD agents/skills/hooks -> installed per machine by the GSD installer (keep both PCs on the same GSD version)
 - Plugins (e.g. ECC) -> installed per machine from the marketplace
 - Auth and machine state: `.credentials.json`, `.claude.json`, `sessions/`, `projects/`, `usage/`, `*.state.json`
-- Pending: `settings.json` and customized GSD agents, until GSD versions match
+- GSD-managed files, except the 5 customized ones below
 
 ## Mechanism
 - `was-sync.ps1`: commit local -> `pull --rebase` -> push. Conflict = abort + log, nothing overwritten.
