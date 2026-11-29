@@ -13,6 +13,7 @@ Personal Claude Code layer, synced between **dcs4** and **note5**. The repo *is*
 - Shared multi-session tooling: agents `supervisor`, `owner`, `tester`, `monitor`; skill `write-analysis`; `hooks/usage-watch.js`; `was-lanes.ps1` (lanes named `<code>-<FemaleName>` from the project's `.claude/lanes.json`, see CLAUDE.md § Session names)
 - Launch gate and run state: `hooks/brief-lint.js` (refuses a brief without checkable done conditions, boundaries, scope, sizes, handoff path, or with open questions / loose limits), `templates/worker-brief.md`, `templates/handoff.md` (ideas from ECC `loop-design-check`, `team-agent-orchestration`, `autonomous-loops`)
 - From dcs4 projects (SFL-Apex / GTM), shared so the per-project copies can go: `hooks/run-watch.js` (supervisor checks at no model cost; project guards in `.claude/run-watch.json`), `hooks/gsd-gantt.js` (run from the project root), skill `context-slim` (project extras in `.claude/context-slim.json`), agent `lane-manager` (replaces `gtm-lane-manager` / `sfl-lane-manager`)
+- `skills/was-init`: `/was-init` in a new repo installs the per-project tooling (session export, lanes, doc versions, run-watch, context-slim, CLAUDE.md section)
 - Project conventions from dcs4 (GTM / SFL-Apex), opt-in per project: `hooks/export-sessions.js` (global Stop hook; runs only where `data/sessions/` exists and the project has no own `scripts/export-sessions.js`), skill `doc-versions` (`archive.js` = archive to `revised/` + next version row)
 
 ## What is NOT synced (on purpose)

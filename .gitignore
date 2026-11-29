@@ -56,3 +56,5 @@
 
 # VS Code user settings (synced by was-sync.ps1 to %APPDATA%\Code\User; state file stays local)
 !/vscode/
+# New-repo installer for the per-project WAS tooling
+!/skills/was-init/
