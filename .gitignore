@@ -48,6 +48,11 @@
 !/hooks/export-sessions.js
 !/templates/
 !/skills/doc-versions/
+# Shared from dcs4 projects (SFL-Apex / GTM): watch script, gantt, context-slim, lane-manager
+!/hooks/run-watch.js
+!/hooks/gsd-gantt.js
+!/skills/context-slim/
+!/agents/lane-manager.md
 
 # VS Code user settings (synced by was-sync.ps1 to %APPDATA%\Code\User; state file stays local)
 !/vscode/

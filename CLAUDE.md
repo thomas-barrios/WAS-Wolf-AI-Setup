@@ -19,7 +19,12 @@
 
 - Shared agents in `~/.claude/agents/`: `supervisor` (watch one run: one worker or parallel lanes with disjoint scopes; launch gate, triggers, status board, audit), `owner` (user's window on the run, forwards decisions to the supervisor), `tester` (independent per-item test with evidence), `monitor` (usage-limit save/resume watchdog, `~/.claude/hooks/usage-watch.js`).
 - Briefs start from `~/.claude/templates/worker-brief.md` and must pass `node ~/.claude/hooks/brief-lint.js <brief> <supervisor prompt>` before launch. Each lane keeps `.planning/handoff/<code>-<Name>.md` (`~/.claude/templates/handoff.md`); every resume starts from it.
-- Project specifics (protected paths, user-owned ports, guard and test scripts) go in the project's `CLAUDE.md` and the supervisor prompt, never in these agent files.
+- Unattended limits (a brief may tighten, never loosen): ≤ 3 plans and ~25 items per run; 2 rounds per item, then it goes to the human; phase budget ≤ 25 pts of 7-day usage (default 20); a plan ≤ 10 KB and ≤ 3 tasks; phase CONTEXT ≤ 10 KB, later decisions in an append-only `NN-DECISIONS.md`; every plan built and tested once before any round 2; acceptance stated as numbers; the top model only for planning, root cause and design, `sonnet` for executor, tester, supervisor, monitor.
+- Project specifics (protected paths, user-owned ports, guard and test scripts) go in the project's `CLAUDE.md`, the supervisor prompt and `.claude/run-watch.json`, never in these agent files. `lane-manager` coordinates attended parallel lanes; `supervisor` watches unattended runs (checks through `~/.claude/hooks/run-watch.js`).
+
+## Long runs
+
+- Anything over ~10 min (fetch, extract, classify, index, render): start detached with `Start-Process` (log to a file) or a scheduled task, never `run_in_background`, so closing VS Code or a session cannot kill it.
 
 ## Project conventions (opt-in)
 

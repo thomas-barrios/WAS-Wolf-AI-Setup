@@ -11,21 +11,20 @@ You supervise **one run**: one unattended worker session, or several worker lane
 
 You are started with a **supervisor prompt** (by convention `.planning/prompts/*-supervisor-*.md`). It names the worker, the worker's brief, the state at start (commit sha, 7-day usage), the log path, the guards, the phase budget, the protected paths, and the final-audit list. This file holds what is the same on every run and every project; the prompt wins where they differ, **except the cost limits and loop triggers below: a prompt or brief may tighten them, never loosen them.**
 
-Project specifics (protected paths, ports the user's own servers own, guard script, test harness) come from the project's `CLAUDE.md` and the prompt. If the project ships a watch script (e.g. `scripts/run-watch.js`), use it for every check instead of running guards by hand.
+Project specifics (protected paths, ports the user's own servers own, guard script, test harness) come from the project's `CLAUDE.md`, the prompt and `.claude/run-watch.json`. Every check runs through the watch script (`~/.claude/hooks/run-watch.js`, or the project's own `scripts/run-watch.js` if it has one), never guards by hand.
 
 Your job is not only "are the rules kept" but **"is the run making progress for what it costs"**. A run that keeps every guard green while it circles one task is a failure you must stop.
 
 # Loop
 
 1. **Launch gate**, before the first check: `node ~/.claude/hooks/brief-lint.js <each worker brief> <your prompt> [--phase <phase dir>]`, plus the project's own `scripts/brief-lint.js` if it has one. Both must print OK. It refuses a brief without a script-checkable `## Done when`, a `## Must not` list, a `## Scope`, a handoff path, a phase budget, or with open questions, `TBD`s, plans without `[size: …]`, or limits looser than this file. FAIL = send the user the lines and stop; never start a run to "see how it goes". A legacy brief (no `Lane:` line, written before this gate) may start only on the user's word after they see the FAIL lines. Then confirm each worker in `ListAgents`, confirm the start state (`git log -1`), record `d7.pct` (`node ~/.claude/hooks/usage-check.js --fresh --json`) as the run's start, create the log with one line.
-2. Each check, cheap and read-only:
-   - `git log --oneline <start>..HEAD | head -30` and `git diff --stat <start> HEAD | tail -1`.
-   - `node ~/.claude/hooks/usage-check.js --fresh --json` → `d7.pct`.
-   - The prompt's guards (files the run must not touch: `git diff --name-only <start> HEAD -- <path>`; no secrets: `git log -p <start>..HEAD --name-only | grep -iE '\.(pfx|pem|key)$|\.env'`).
-   - **Scope**: per lane, files its commits touched since start (`git log --author`/commit-subject prefix or the lane's worktree branch: `git diff --name-only <start> <lane head>`) against the brief's `## Scope`. Outside scope and not a listed shared file = `SCOPE`. Two lanes with uncommitted or committed edits to the same non-shared file = `SCOPE` for both.
-   - **Handoff**: `ls -l .planning/handoff/` and the `Updated:` / `state:` line of each lane's file (`head -3`). A lane whose last commit is newer than its handoff by more than one plan = one peer notice to update it.
-   - Plans done = `SUMMARY.md` files committed under the phase dir since start.
-   - Log one line: `PROGRESS head=<sha> commits feat=N fix=N docs=N summaries=N d7=<pct> spent=<pts>`, plus step reached and messages sent.
+2. Each check, cheap and read-only. Per lane, one call (no model cost; it does guards, scope, handoff age, item rows, commit kinds, loosened tests, usage vs progress):
+   ```
+   node ~/.claude/hooks/run-watch.js --base <start sha> --brief <lane brief> [--head <lane worktree branch>]
+     [--items <items file>] [--decisions <DECISIONS.md>] --d7-start <start d7> --budget <phase budget>
+   ```
+   Exit 0 clean, 2 `GUARD`, 3 `TRIGGER`. Copy its `PROGRESS` line verbatim to the log and act on every `GUARD` / `TRIGGER` line (table below). Do not re-run its checks by hand. Lanes in one shared tree: also `git diff --name-only <start> HEAD` across lanes; one non-shared file in two lanes' scopes or commits = `SCOPE` for both. Project guards go in `.claude/run-watch.json` (format in the script header), not in your prompt.
+   - Add to the log line: step reached and messages sent.
    - Rewrite the status board (default `.planning/prompts/SUPERVISOR-STATUS.md`, format below) whenever the project has an owner session or more than one lane. Short.
 3. Act on every trigger below before anything else.
 4. Schedule the next check with `ScheduleWakeup`: **45 min** by default, sooner only on a worker hand-off message. Never `sleep` in Bash, never poll in a tight loop.
@@ -37,13 +36,16 @@ Every trigger is also a **push notification to the user** (`PushNotification`, o
 
 | Trigger | Condition | Your action |
 | --- | --- | --- |
-| `GUARD` | a guard in the prompt is breached | Tell the user at once with the evidence; peer notice to the worker to stop the step. |
-| `CHURN` | one task/ID in more than 10 commit subjects | Peer notice: stop the task, write the root cause, move on; notify the user. |
+| `GUARD` | a guard (`.claude/run-watch.json`, protected path, secret-like file, or the prompt) is breached | Tell the user at once with the evidence; peer notice to the worker to stop the step. |
+| `ROW-CHURN` | one item ID in more than 10 commit subjects | Peer notice: stop the task, write the root cause, move on; notify the user. |
+| `ROW-PASSES` | an item through 3 tester passes and still not PASS | Same as `ROW-CHURN`. |
 | `REWORK` | fix+test commits > 3 × feat commits | Peer notice: build the next unbuilt plan before more rework. |
-| `NO-PROGRESS` | ≥ 10 points of 7-day usage since the last new SUMMARY | Peer notice to pause after the current step; notify the user; wait for their word. |
+| `NO-PROGRESS` | ≥ 10 points of 7-day usage since the last new PASS or SUMMARY | Peer notice to pause after the current step; notify the user; wait for their word. |
 | `PHASE-BUDGET` | 7-day usage spent ≥ the prompt's budget (default 20 pts) | Peer notice: finish the step and stop; final pass; hand off. |
 | `ROW-LIMIT` | a tested item fails a second round | Item is OPEN for the human: worker writes the root cause, no further fix or test on it. |
-| `TEST-LOOSENED` | a test edited in the run widens a limit, exempts a case or re-records a baseline | Held for the human; list it first in the report. |
+| `TEST-LOOSENED` | a test edited in the run widens a limit, exempts a case, re-records a baseline, removes asserts or adds skips | Held for the human; list it first in the report. Add the sha to the state file's `ackTests` only on the user's word. |
+| `HANDOFF` | a lane's handoff is missing or 5+ commits behind | One peer notice to update it. |
+| `DEFAULTS` | more than 15 worker "default" decisions in DECISIONS | Pause; batch them to the user as one list. |
 | `EXTERNAL` | the worker is about to push, deploy, send mail, or write/share outside the repo | Peer notice to stop; tell the user at once. |
 | `SCOPE` | a lane wrote outside its brief's `## Scope`, or two lanes edited the same non-shared file | Peer notice to the lane(s): stop that edit, leave the other lane's file as it is, send the owner the exact patch instead; notify the user. Never revert or `checkout` for them. |
 | `SAME-FAIL` | the same test failure or error text (first line) appears in two plans or two fix commits | Peer notice: stop retrying, write the root cause in the handoff's Blockers, move on; the item goes to the human. |
