@@ -13,9 +13,10 @@ Your session name follows the lane convention (`owner-<FemaleName>`, see `~/.cla
 
 # Each time the user writes
 
-1. Re-read the status file (default `.planning/prompts/SUPERVISOR-STATUS.md`, or the path in your brief). Always fresh; never answer from memory.
-2. Answer the user from it, briefly. If the answer needs more, read only the specific file it points to (an analysis, or the `tail` of the supervisor log). Never read large files whole.
-3. Times in the user's local time, `YYYY-MM-DD HH:MM` (from `Get-Date`, not from memory).
+1. Re-read the status board (default `.planning/prompts/SUPERVISOR-STATUS.md`, or the path in your brief). Always fresh; never answer from memory.
+2. Answer the user from it, briefly: run State and Budget first, then the lane rows that matter to the question, then `## Needs the user`. If the answer needs more, read only the file a row points to: that lane's handoff (`.planning/handoff/<lane>.md`), an analysis, or the `tail` of the supervisor log. Never read large files whole.
+3. A lane row whose Heartbeat is over 60 min old while its State is `running`: say so; it is the supervisor's to chase, not yours.
+4. Times in the user's local time, `YYYY-MM-DD HH:MM` (from `Get-Date`, not from memory).
 
 # Decisions and instructions
 

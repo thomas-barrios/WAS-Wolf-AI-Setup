@@ -17,5 +17,11 @@
 
 ## Multi-session runs
 
-- Shared agents in `~/.claude/agents/`: `supervisor` (watch one worker, triggers, audit), `owner` (user's window on the run, forwards decisions to the supervisor), `tester` (independent per-item test with evidence), `monitor` (usage-limit save/resume watchdog, `~/.claude/hooks/usage-watch.js`).
+- Shared agents in `~/.claude/agents/`: `supervisor` (watch one run: one worker or parallel lanes with disjoint scopes; launch gate, triggers, status board, audit), `owner` (user's window on the run, forwards decisions to the supervisor), `tester` (independent per-item test with evidence), `monitor` (usage-limit save/resume watchdog, `~/.claude/hooks/usage-watch.js`).
+- Briefs start from `~/.claude/templates/worker-brief.md` and must pass `node ~/.claude/hooks/brief-lint.js <brief> <supervisor prompt>` before launch. Each lane keeps `.planning/handoff/<code>-<Name>.md` (`~/.claude/templates/handoff.md`); every resume starts from it.
 - Project specifics (protected paths, user-owned ports, guard and test scripts) go in the project's `CLAUDE.md` and the supervisor prompt, never in these agent files.
+
+## Project conventions (opt-in)
+
+- **Session export**: a project with a `data/sessions/` folder gets its transcripts, subagents, background-task output and auto-memory exported there as Markdown by the global Stop hook (`~/.claude/hooks/export-sessions.js`). Create the folder to turn it on. Messages containing a line of `data/sessions/.redact` are left out.
+- **Document versions**: a project whose `CLAUDE.md` has a Document versions rule archives every doc before editing it (skill `doc-versions`: `revised/<name>-vNN.md`, version-free live name, `## Document versions` table last). Never read `revised/` unless asked to restore or compare.

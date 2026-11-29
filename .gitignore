@@ -43,6 +43,11 @@
 !/agents/tester.md
 !/agents/monitor.md
 !/skills/write-analysis/
+# Launch gate, brief/handoff templates, session export, document versions (from ECC review + dcs4, 2026-11-28)
+!/hooks/brief-lint.js
+!/hooks/export-sessions.js
+!/templates/
+!/skills/doc-versions/
 
 # VS Code user settings (synced by was-sync.ps1 to %APPDATA%\Code\User; state file stays local)
 !/vscode/

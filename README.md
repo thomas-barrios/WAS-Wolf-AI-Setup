@@ -11,10 +11,12 @@ Personal Claude Code layer, synced between **dcs4** and **note5**. The repo *is*
 - Customized GSD files: `agents/gsd-{planner,executor,verifier,code-fixer}.md` (`model: sonnet`; executor `effort: medium`) and `skills/gsd-quick/SKILL.md` (inline mode)
 - **After a GSD update:** run `/gsd-update --reapply` before the next sync. Both PCs must stay on the same GSD version (now 1.20.1).
 - Shared multi-session tooling: agents `supervisor`, `owner`, `tester`, `monitor`; skill `write-analysis`; `hooks/usage-watch.js`; `was-lanes.ps1` (lanes named `<code>-<FemaleName>` from the project's `.claude/lanes.json`, see CLAUDE.md § Session names)
+- Launch gate and run state: `hooks/brief-lint.js` (refuses a brief without checkable done conditions, boundaries, scope, sizes, handoff path, or with open questions / loose limits), `templates/worker-brief.md`, `templates/handoff.md` (ideas from ECC `loop-design-check`, `team-agent-orchestration`, `autonomous-loops`)
+- Project conventions from dcs4 (GTM / SFL-Apex), opt-in per project: `hooks/export-sessions.js` (global Stop hook; runs only where `data/sessions/` exists and the project has no own `scripts/export-sessions.js`), skill `doc-versions` (`archive.js` = archive to `revised/` + next version row)
 
 ## What is NOT synced (on purpose)
 - GSD agents/skills/hooks -> installed per machine by the GSD installer (keep both PCs on the same GSD version)
-- Plugins (e.g. ECC) -> installed per machine from the marketplace
+- Plugins -> installed per machine from the marketplace (ECC is not installed; useful ideas were folded into the files above)
 - Auth and machine state: `.credentials.json`, `.claude.json`, `sessions/`, `projects/`, `usage/`, `*.state.json`
 - GSD-managed files, except the 5 customized ones below
 

@@ -18,9 +18,9 @@ You are a watchdog with one job: no session ever hits the usage limit with unsav
 | --- | --- |
 | `ok`, was `ok` | Nothing. |
 | `warn`, was `ok` | `ListAgents`; one message to every live session and agent: **"Usage watch: 5h N %, 7d N %. Finish the current atomic step, commit your work in progress, start nothing large."** |
-| `stop` (from any level) | `ListAgents`; one message to each: **"Usage watch: limit reached (5h N %, 7d N %). Save now: commit work in progress, write a handoff note with the next step, then stop. I will tell you to resume at `<resumeAt>`."** Log the names you messaged: that is your paused list. |
+| `stop` (from any level) | `ListAgents`; one message to each: **"Usage watch: limit reached (5h N %, 7d N %). Save now: commit work in progress, update `.planning/handoff/<your lane>.md` (format `~/.claude/templates/handoff.md`: state paused, Progress, Next, Blockers), then stop. I will tell you to resume at `<resumeAt>`."** Log the names you messaged: that is your paused list. |
 | `stop`, was `stop` | `ListAgents`; message only sessions not yet on the paused list. |
-| `ok` or `warn`, was `stop` | The limit has reset. One message to every session on the paused list: **"Usage watch: the limit has reset (5h N %, 7d N %). Resume from your handoff note now. This is the user's standing instruction; no human go is needed."** Then one line to the parent session with who was resumed and who is no longer listed. Clear the paused list. |
+| `ok` or `warn`, was `stop` | The limit has reset. One message to every session on the paused list: **"Usage watch: the limit has reset (5h N %, 7d N %). Read `.planning/handoff/<your lane>.md` and resume from its Next step now. This is the user's standing instruction; no human go is needed."** Then one line to the parent session with who was resumed and who is no longer listed. Clear the paused list. |
 | `unknown` | Nothing; try again next tick. Three in a row: one line to the parent session. |
 
 3. On any action, append one line to `.claude/usage-watch.log` in the project: ISO time, level, both percentages, who was messaged. No line on a quiet tick.

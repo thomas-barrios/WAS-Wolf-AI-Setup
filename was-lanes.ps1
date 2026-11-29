@@ -62,7 +62,9 @@ foreach ($code in $want) {
     if (-not $s -and -not (Test-Path (Join-Path $Repo $brief))) { Write-Warning "lane '$lane': no transcript with that tab title and no $brief, skipped"; continue }
     if ($List) { if ($s) { '{0,-20} {1}  last {2:yyyy-MM-dd HH:mm}' -f $lane, $s.Id, $s.At } else { '{0,-20} new, from {1}' -f $lane, $brief }; continue }
     if ($opened.Count) { $args_ += ';' }
-    $start = if ($s) { @('--resume', $s.Id) } else { @("Read $brief and follow it. Then wait for the user.") }
+    $handoff = ".planning/handoff/$lane.md"
+    $first = if (Test-Path (Join-Path $Repo $handoff)) { "Read $brief and $handoff, then continue from the handoff's Next step." } else { "Read $brief and follow it. Then wait for the user." }
+    $start = if ($s) { @('--resume', $s.Id) } else { @($first) }
     $args_ += @('new-tab', '--title', $lane, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $lane, '--remote-control', $lane)
     $opened += $lane
 }

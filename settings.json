@@ -337,6 +337,15 @@
             "timeout": 20
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/export-sessions.js\"",
+            "timeout": 30
+          }
+        ]
       }
     ],
     "PreCompact": [
