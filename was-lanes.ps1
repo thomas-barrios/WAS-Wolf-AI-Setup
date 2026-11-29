@@ -126,7 +126,8 @@ foreach ($code in $want) {
     if ($here) { "running: $name (as '$($here.name)', session $($here.sessionId))"; continue }
     if (Test-NameRunning $lane) { Write-Warning "a session named '$lane' (no project prefix) is running; if it is this project's, close it first or this lane gets two clients" }
     $handoff = ".planning/handoff/$lane.md"
-    $who = "You are session $name (lane $lane of project $Prj, $Repo). Message only this project's $Prj-* sessions; other projects only owner to owner."
+    # No ";" in this prompt: wt.exe splits its command line on it (new-tab ; split-pane).
+    $who = "You are session $name (lane $lane of project $Prj, $Repo). Message only this project's $Prj-* sessions, other projects only owner to owner."
     $first = if (Test-Path (Join-Path $Repo $handoff)) { "$who Read $brief and $handoff, then continue from the handoff's Next step." } else { "$who Read $brief and follow it. Then wait for the user." }
     $start = if ($s) { @('--resume', $s.Id) } else { @($first) }
     $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name))
@@ -170,7 +171,8 @@ if ($DryRun) { "would open $($panes.Count) ($mode) in window '$Window': $($names
 # Launched from inside a Claude session, lanes would inherit its identity (session id, messaging socket,
 # child-session marker: no transcript saving, no messaging) and its tool-shell settings (NO_COLOR: no colors;
 # GIT_TERMINAL_PROMPT=0, GIT_EDITOR, TERM, ...). Start them with a clean environment.
-Get-ChildItem env: | Where-Object { $_.Name -match '^(CLAUDE|Claude Code$|NO_COLOR$|FORCE_COLOR$|GIT_TERMINAL_PROMPT$|GIT_EDITOR$|GIT_ASKPASS$|COREPACK_ENABLE_AUTO_PIN$|MSYSTEM$|TERM$|SHELL$)' } |
+# Lanes use the claude.ai login: an inherited ANTHROPIC_API_KEY / AUTH_TOKEN would switch them to API billing.
+Get-ChildItem env: | Where-Object { $_.Name -match '^(CLAUDE|ANTHROPIC_API_KEY$|ANTHROPIC_AUTH_TOKEN$|Claude Code$|NO_COLOR$|FORCE_COLOR$|GIT_TERMINAL_PROMPT$|GIT_EDITOR$|GIT_ASKPASS$|COREPACK_ENABLE_AUTO_PIN$|MSYSTEM$|TERM$|SHELL$)' } |
     ForEach-Object { Remove-Item "env:$($_.Name)" }
 & wt.exe @args_
 "opened $($panes.Count) $mode in window '$Window': $($names -join ', ')  (claude: $Claude)"
