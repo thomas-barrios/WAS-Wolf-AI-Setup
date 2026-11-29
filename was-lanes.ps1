@@ -1,42 +1,92 @@
 <#
 Opens a project's lanes in Windows Terminal, each resuming that lane's Claude session.
-Lane names follow ~/.claude/CLAUDE.md § Session names: <code>-<FemaleName>.
-Lanes already running (a claude.exe with --name <lane>, or with the lane's session id, e.g. in VS Code) are
-skipped, so a lane never gets two clients.
+Lane names follow ~/.claude/CLAUDE.md § Session names: <code>-<FemaleName>, unique within the project.
+Several projects run at once, so the machine-wide session name (--name, --remote-control, tab title) is
+<PRJ>-<code>-<FemaleName>, e.g. KAS-owner-Anny, ROI-owner-Anny: ListAgents / SendMessage / Remote Control
+never mix up two projects' lanes. Briefs and handoffs keep the project-local <code>-<FemaleName>.
+Lanes already running (a claude.exe with --name <PRJ>-<lane>, or with the lane's session id, e.g. in VS Code)
+are skipped, so a lane never gets two clients.
 
   pwsh -File ~/.claude/was-lanes.ps1                       # all lanes of the project in the current dir, one tab each
   pwsh -File ~/.claude/was-lanes.ps1 -Repo D:\Projects\X   # another project
-  pwsh -File ~/.claude/was-lanes.ps1 -Only bb,Diana        # some lanes (code, name or code-Name)
+  pwsh -File ~/.claude/was-lanes.ps1 -Only bb,Diana        # some lanes (code, name, code-Name or PRJ-code-Name)
   pwsh -File ~/.claude/was-lanes.ps1 -Exclude board,sup    # leave lanes out (e.g. the ones that live in VS Code)
-  pwsh -File ~/.claude/was-lanes.ps1 -Grid -Window lanes   # ONE window "lanes", lanes as evenly tiled panes
-                                                           # (8 -> 4x2, 9 -> 3x3); if lanes already run there,
-                                                           # the missing ones are added as panes
+  pwsh -File ~/.claude/was-lanes.ps1 -Grid                 # ONE window named after the project (-Window to override),
+                                                           # lanes as evenly tiled panes (8 -> 4x2, 9 -> 3x3); if this
+                                                           # project's lanes already run there, missing ones are added
   pwsh -File ~/.claude/was-lanes.ps1 -List                 # print lane -> session id, open nothing
+  pwsh -File ~/.claude/was-lanes.ps1 -List -All            # every registered project: lanes, running or not, repo
   pwsh -File ~/.claude/was-lanes.ps1 -DryRun               # print what would open and the wt.exe command
 
 Lanes come from <repo>/.claude/lanes.json, an ordered object of code -> female first name:
-  { "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }
+  { "_project": "KAS", "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }
+Keys starting with "_" are settings, not lanes. "_project" (letters, digits) defaults to the repo folder name up
+to its first '-' (KAS-Knowledge-Assimilation -> KAS). It must be unique on the machine.
+Every run records the project in ~/.claude/state/lanes-registry.json ({ PRJ: { repo, lanes: { code: session name } } }):
+owners read it (or -List -All) to find the other projects' owners. Cross-project messages go owner to owner only.
 Session ids are looked up at run time: for each lane, the newest transcript whose tab title (customTitle)
-equals the lane name. A lane with no transcript starts fresh from .planning/prompts/<lane>-brief.md if it
-exists, else it is skipped and reported.
+equals the session name (or the older bare <code>-<Name> or <code>). A lane with no transcript starts fresh from
+.planning/prompts/<lane>-brief.md if it exists, else it is skipped and reported.
 #>
-param([string]$Repo = (Get-Location).Path, [string[]]$Only, [string[]]$Exclude, [switch]$Grid, [string]$Window = 'new',
-      [switch]$List, [switch]$DryRun)
+param([string]$Repo = (Get-Location).Path, [string[]]$Only, [string[]]$Exclude, [switch]$Grid, [string]$Window,
+      [switch]$List, [switch]$All, [switch]$DryRun)
 
 $ErrorActionPreference = 'Stop'
+$Registry = Join-Path $env:USERPROFILE '.claude\state\lanes-registry.json'
+function Read-Registry { $r = [ordered]@{}; if (Test-Path $Registry) { try { (Get-Content $Registry -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $r[$_.Name] = $_.Value } } catch { Write-Warning "unreadable $Registry, rebuilt" } }; $r }
+$running = @(Get-CimInstance Win32_Process -Filter "Name='claude.exe'" | ForEach-Object CommandLine | Where-Object { $_ })
+# Live sessions as Claude Code records them (~/.claude/sessions/<pid>.json: sessionId, cwd, name, also after a
+# manual /rename or in VS Code). Only entries whose pid is still alive count.
+$pids = @{}; Get-Process -ErrorAction SilentlyContinue | ForEach-Object { $pids[$_.Id] = $true }
+$live = @(Get-ChildItem (Join-Path $env:USERPROFILE '.claude\sessions') -Filter *.json -ErrorAction SilentlyContinue | ForEach-Object {
+    try { Get-Content $_.FullName -Raw | ConvertFrom-Json } catch { }
+} | Where-Object { $_ -and $_.pid -and $pids.ContainsKey([int]$_.pid) })
+function Test-NameRunning($name) {
+    [bool](($running | Where-Object { $_ -match "--name\s+`"?$([regex]::Escape($name))(`"|\s|$)" }) -or ($live | Where-Object { $_.name -ieq $name }))
+}
+function Test-IdRunning($id) { [bool](($running | Where-Object { $_ -match [regex]::Escape($id) }) -or ($live | Where-Object { $_.sessionId -eq $id })) }
+
+if ($List -and $All) {
+    $reg = Read-Registry
+    if (-not $reg.Count) { "no projects in $Registry yet (run was-lanes in each project once)"; return }
+    foreach ($p in $reg.Keys) {
+        "$p  $($reg[$p].repo)"
+        $reg[$p].lanes.PSObject.Properties | ForEach-Object { '  {0,-28} {1}' -f $_.Value, $(if (Test-NameRunning $_.Value) { 'running' } else { '-' }) }
+    }
+    return
+}
+
 $Repo = (Resolve-Path $Repo).Path
 $cfg = Join-Path $Repo '.claude\lanes.json'
 if (-not (Test-Path $cfg)) { throw "no $cfg; create it as { ""<code>"": ""<FemaleName>"", ... }" }
 $Lanes = [ordered]@{}
-(Get-Content $cfg -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $Lanes[$_.Name] = $_.Value }
+$Prj = (Split-Path $Repo -Leaf) -replace '-.*$', ''
+(Get-Content $cfg -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object {
+    if ($_.Name -eq '_project') { $Prj = [string]$_.Value } elseif ($_.Name -notlike '_*') { $Lanes[$_.Name] = $_.Value }
+}
+if ($Prj -notmatch '^[A-Za-z0-9]+$') { throw "project code '$Prj' must be letters and digits; set ""_project"" in $cfg" }
+$dupe = $Lanes.Values | Group-Object | Where-Object Count -gt 1
+if ($dupe) { throw "names used twice in ${cfg}: $($dupe.Name -join ', ')" }
+$reg = Read-Registry
+$clash = $reg.Keys | Where-Object { $_ -ieq $Prj -and $reg[$_].repo -and $reg[$_].repo -ne $Repo -and (Test-Path $reg[$_].repo) }
+if ($clash) { throw "project code '$Prj' is already $($reg[$clash].repo); set a unique ""_project"" in $cfg" }
 function Get-LaneLabel($code) { '{0}-{1}' -f $code, $Lanes[$code] }
+function Get-SessionName($code) { '{0}-{1}' -f $Prj, (Get-LaneLabel $code) }
 function Resolve-Lanes($list) {
     $list -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | ForEach-Object {
         $q = $_
-        $code = $Lanes.Keys | Where-Object { $_ -eq $q -or $Lanes[$_] -eq $q -or (Get-LaneLabel $_) -eq $q } | Select-Object -First 1
+        $code = $Lanes.Keys | Where-Object { $_ -eq $q -or $Lanes[$_] -eq $q -or (Get-LaneLabel $_) -eq $q -or (Get-SessionName $_) -eq $q } | Select-Object -First 1
         if ($code) { $code } else { Write-Warning "lane '$q': unknown, skipped" }
     }
 }
+if (-not $DryRun) {
+    $laneMap = [ordered]@{}; foreach ($c in $Lanes.Keys) { $laneMap[$c] = Get-SessionName $c }
+    foreach ($k in @($reg.Keys | Where-Object { $_ -ieq $Prj })) { $reg.Remove($k) }
+    $reg[$Prj] = [ordered]@{ repo = $Repo; lanes = $laneMap; updated = (Get-Date -Format s) }
+    New-Item -ItemType Directory -Force (Split-Path $Registry) | Out-Null
+    $reg | ConvertTo-Json -Depth 5 | Set-Content $Registry -Encoding utf8
+}
+if (-not $Window) { $Window = if ($Grid) { $Prj } else { 'new' } }
 
 # Transcript folder: the project path with ':', '\', '/', '.' turned into '-' (matched case-insensitively).
 $slug = $Repo -replace '[:\\/\.]', '-'
@@ -61,21 +111,25 @@ if ($Transcripts) {
 
 $want = if ($Only) { Resolve-Lanes $Only } else { $Lanes.Keys }
 if ($Exclude -and -not $Only) { $ex = @(Resolve-Lanes $Exclude); $want = $want | Where-Object { $ex -notcontains $_ } }
-$running = @(Get-CimInstance Win32_Process -Filter "Name='claude.exe'" | ForEach-Object CommandLine | Where-Object { $_ })
 
 $panes = @()
 foreach ($code in $want) {
-    $lane = Get-LaneLabel $code
-    # Before /rename the tab title is still the bare code; take whichever transcript is newer.
-    $s = @($latest[$lane], $latest[$code]) | Where-Object { $_ } | Sort-Object { $_.At } -Descending | Select-Object -First 1
+    $lane = Get-LaneLabel $code          # project-local: briefs, handoffs
+    $name = Get-SessionName $code        # machine-wide: --name, --remote-control, tab title
+    # Older sessions carry the bare lane or code as tab title; take whichever transcript is newest.
+    $s = @($latest[$name], $latest[$lane], $latest[$code]) | Where-Object { $_ } | Sort-Object { $_.At } -Descending | Select-Object -First 1
     $brief = ".planning/prompts/$lane-brief.md"
-    if (-not $s -and -not (Test-Path (Join-Path $Repo $brief))) { Write-Warning "lane '$lane': no transcript with that tab title and no $brief, skipped"; continue }
-    if ($List) { if ($s) { '{0,-20} {1}  last {2:yyyy-MM-dd HH:mm}' -f $lane, $s.Id, $s.At } else { '{0,-20} new, from {1}' -f $lane, $brief }; continue }
-    if ($running | Where-Object { $_ -match "--name\s+$([regex]::Escape($lane))(\s|$)" -or ($s -and $_ -match [regex]::Escape($s.Id)) }) { "running: $lane"; continue }
+    if (-not $s -and -not (Test-Path (Join-Path $Repo $brief))) { Write-Warning "lane '$name': no transcript with that tab title and no $brief, skipped"; continue }
+    if ($List) { if ($s) { '{0,-28} {1}  last {2:yyyy-MM-dd HH:mm}' -f $name, $s.Id, $s.At } else { '{0,-28} new, from {1}' -f $name, $brief }; continue }
+    if ((Test-NameRunning $name) -or ($s -and (Test-IdRunning $s.Id))) { "running: $name"; continue }
+    $here = $live | Where-Object { $_.cwd -ieq $Repo -and ($_.name -ieq $lane -or $_.name -ieq $code -or $_.name -like "*-$code-*" -or $_.name -like "$code-*") } | Select-Object -First 1
+    if ($here) { "running: $name (as '$($here.name)', session $($here.sessionId))"; continue }
+    if (Test-NameRunning $lane) { Write-Warning "a session named '$lane' (no project prefix) is running; if it is this project's, close it first or this lane gets two clients" }
     $handoff = ".planning/handoff/$lane.md"
-    $first = if (Test-Path (Join-Path $Repo $handoff)) { "Read $brief and $handoff, then continue from the handoff's Next step." } else { "Read $brief and follow it. Then wait for the user." }
+    $who = "You are session $name (lane $lane of project $Prj, $Repo). Message only this project's $Prj-* sessions; other projects only owner to owner."
+    $first = if (Test-Path (Join-Path $Repo $handoff)) { "$who Read $brief and $handoff, then continue from the handoff's Next step." } else { "$who Read $brief and follow it. Then wait for the user." }
     $start = if ($s) { @('--resume', $s.Id) } else { @($first) }
-    $panes += , (@('--title', $lane, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $lane, '--remote-control', $lane))
+    $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name))
 }
 if ($List) { return }
 if (-not $panes.Count) { 'all lanes running'; return }
@@ -83,8 +137,8 @@ if (-not $panes.Count) { 'all lanes running'; return }
 function Get-Frac($a, $b) { ([double]$a / $b).ToString('0.####', [Globalization.CultureInfo]::InvariantCulture) }
 $args_ = @('-w', $Window)
 $mode = 'tabs'
-if ($Grid -and $Window -ne 'new' -and ($running | Where-Object { $_ -match '--name\s+\S+' -and $_ -notmatch 'stream-json' })) {
-    # lanes already run in Windows Terminal: add the missing ones as panes to the named window
+if ($Grid -and $Window -ne 'new' -and ($running | Where-Object { $_ -match "--name\s+`"?$([regex]::Escape($Prj))-" -and $_ -notmatch 'stream-json' })) {
+    # this project's lanes already run in Windows Terminal: add the missing ones as panes to the named window
     $mode = 'added panes'
     for ($i = 0; $i -lt $panes.Count; $i++) { if ($i) { $args_ += ';' }; $args_ += @('split-pane') + $panes[$i] }
 } elseif ($Grid) {

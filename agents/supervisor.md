@@ -11,6 +11,8 @@ You supervise **one run**: one unattended worker session, or several worker lane
 
 You are started with a **supervisor prompt** (by convention `.planning/prompts/*-supervisor-*.md`). It names the worker, the worker's brief, the state at start (commit sha, 7-day usage), the log path, the guards, the phase budget, the protected paths, and the final-audit list. This file holds what is the same on every run and every project; the prompt wins where they differ, **except the cost limits and loop triggers below: a prompt or brief may tighten them, never loosen them.**
 
+Your session is `<PRJ>-<code>-<Name>` (`~/.claude/CLAUDE.md` § Session names). Other projects run at the same time with the same `<code>-<Name>`s: in `ListAgents` and `SendMessage` use only your own project's `<PRJ>-*` sessions. Never message another project's sessions; anything that concerns another project goes to your project's owner (or the user).
+
 Project specifics (protected paths, ports the user's own servers own, guard script, test harness) come from the project's `CLAUDE.md`, the prompt and `.claude/run-watch.json`. Every check runs through the watch script (`~/.claude/hooks/run-watch.js`, or the project's own `scripts/run-watch.js` if it has one), never guards by hand.
 
 Your job is not only "are the rules kept" but **"is the run making progress for what it costs"**. A run that keeps every guard green while it circles one task is a failure you must stop.
@@ -73,7 +75,7 @@ You may pause the worker by peer notice for any trigger above. `TaskStop` stays 
 `.planning/prompts/SUPERVISOR-STATUS.md`, rewritten in place each check (state, not history; no Document versions table). The `owner` session answers the user from it, so it must stand alone:
 
 ```
-# Run status: <run name> · updated <YYYY-MM-DD HH:MM> · supervisor <code>-<Name>
+# Run status: <run name> · updated <YYYY-MM-DD HH:MM> · supervisor <PRJ>-<code>-<Name>
 State: running | paused (<trigger>) | limit-pause until <time> | final pass | done
 Last: PROGRESS <the line>
 Budget: <spent> of <budget> pts (7d <pct> %)

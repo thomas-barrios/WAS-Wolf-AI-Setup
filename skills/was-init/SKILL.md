@@ -17,7 +17,7 @@ Global WAS (agents, hooks, skills, `~/.claude/CLAUDE.md`) already applies to eve
 | File | Content |
 |---|---|
 | `data/sessions/.redact` | Empty. Turns on session export (global Stop hook). If `.gitignore` ignores `data/`, add `!data/sessions/` or tell the user transcripts stay local. |
-| `.claude/lanes.json` | `{ "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }`. Names must be unique within the project. |
+| `.claude/lanes.json` | `{ "_project": "<PRJ>", "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }`. `<PRJ>`: short code unique on the machine (check `pwsh -File ~/.claude/was-lanes.ps1 -List -All`), default the repo folder name up to its first `-`. Names must be unique within the project; sessions run as `<PRJ>-<code>-<Name>`. |
 | `.claude/run-watch.json` | `guards`: `changed` globs for secrets, media, DBs and data/output folders taken from this repo's `.gitignore`; `protected`: paths the plan says never to touch; `testPaths`: the repo's test folder. Format: header of `~/.claude/hooks/run-watch.js`. |
 | `.claude/context-slim.json` | `{ "files": [["<plan or architecture doc>", <bytes>]] }` for every doc read each session besides CLAUDE.md / STATE / ROADMAP. Skip it if there is none. |
 | `CLAUDE.md` section | Bullets below. Create the file if it is missing (title plus a one-line pointer to the plan). Keep it under 10 KB. |
