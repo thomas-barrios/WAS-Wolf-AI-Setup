@@ -14,6 +14,10 @@ are skipped, so a lane never gets two clients.
   pwsh -File ~/.claude/was-lanes.ps1 -Grid                 # ONE window named after the project (-Window to override),
                                                            # lanes as evenly tiled panes (8 -> 4x2, 9 -> 3x3); if this
                                                            # project's lanes already run there, missing ones are added
+  pwsh -File ~/.claude/was-lanes.ps1 -Relayout             # equal pane widths: close this project's terminal lanes
+                                                           # (all idle, else refuses; -Force cuts them off) and reopen
+                                                           # them as an even -Grid, each resuming its transcript.
+                                                           # Run it from outside those lanes. -Only/-Exclude narrow it.
   pwsh -File ~/.claude/was-lanes.ps1 -List                 # print lane -> session id, open nothing
   pwsh -File ~/.claude/was-lanes.ps1 -List -All            # every registered project: lanes, running or not, repo
   pwsh -File ~/.claude/was-lanes.ps1 -DryRun               # print what would open and the wt.exe command
@@ -29,7 +33,8 @@ equals the session name (or the older bare <code>-<Name> or <code>). A lane with
 .planning/prompts/<lane>-brief.md if it exists, else it is skipped and reported.
 #>
 param([string]$Repo = (Get-Location).Path, [string[]]$Only, [string[]]$Exclude, [switch]$Grid, [string]$Window,
-      [switch]$List, [switch]$All, [switch]$DryRun)
+      [switch]$List, [switch]$All, [switch]$DryRun, [switch]$Relayout, [switch]$Force)
+$closing = @()
 
 $ErrorActionPreference = 'Stop'
 $Registry = Join-Path $env:USERPROFILE '.claude\state\lanes-registry.json'
@@ -112,6 +117,57 @@ if ($Transcripts) {
 $want = if ($Only) { Resolve-Lanes $Only } else { $Lanes.Keys }
 if ($Exclude -and -not $Only) { $ex = @(Resolve-Lanes $Exclude); $want = $want | Where-Object { $ex -notcontains $_ } }
 
+if ($Relayout) {
+    # Windows Terminal cannot equalize or resize panes from outside, so: close this project's terminal lanes
+    # and reopen them as an even grid. Each lane resumes its own transcript. VS Code lanes are not touched.
+    $Grid = $true
+    if (-not $PSBoundParameters.ContainsKey('Window')) { $Window = $Prj }
+    $term = @($live | Where-Object { $_.entrypoint -eq 'cli' -and $_.name } | Where-Object {
+        $n = $_.name; $c = $Lanes.Keys | Where-Object { (Get-SessionName $_) -ieq $n } | Select-Object -First 1
+        $c -and $want -contains $c })
+    if (-not $term.Count) { "no $Prj lanes running in Windows Terminal; nothing to relayout"; return }
+    $busy = @($term | Where-Object { $_.status -ne 'idle' })
+    if ($busy.Count -and -not $Force) {
+        # 'shell' = a background command started by that session; it dies with the session
+        throw "not idle: $(($busy | ForEach-Object { "$($_.name) ($($_.status))" }) -join ', '). Wait, or -Force to cut them off."
+    }
+    $anc = @(); $p = $PID
+    for ($i = 0; $i -lt 12 -and $p; $i++) { $anc += [int]$p; $p = (Get-CimInstance Win32_Process -Filter "ProcessId=$p" -ErrorAction SilentlyContinue).ParentProcessId }
+    $self = $term | Where-Object { $anc -contains [int]$_.pid }
+    if ($self) { throw "run -Relayout from outside the lanes: it would close $($self.name), which is running this script" }
+    $want = @($Lanes.Keys | Where-Object { $c = $_; $term | Where-Object { $_.name -ieq (Get-SessionName $c) } })
+    if ($DryRun) {
+        "would close: $(($term | ForEach-Object name) -join ', ')"
+        $closing = @($term | ForEach-Object name)
+    } else {
+        $term | ForEach-Object { Stop-Process -Id ([int]$_.pid) -Force -ErrorAction SilentlyContinue }
+        foreach ($t in $term) { Wait-Process -Id ([int]$t.pid) -Timeout 15 -ErrorAction SilentlyContinue }
+        # Close the now-dead windows: a Windows Terminal window's title is its focused pane's title (the lane name)
+        Add-Type -Namespace WasLanes -Name Win -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc f, IntPtr l);
+public delegate bool EnumProc(IntPtr h, IntPtr l);
+[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int n);
+[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
+[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+'@
+        $names_ = @($term | ForEach-Object name)
+        $hw = [System.Collections.Generic.List[IntPtr]]::new()
+        [WasLanes.Win]::EnumWindows({ param($h, $l)
+            $c = [Text.StringBuilder]::new(256); [void][WasLanes.Win]::GetClassName($h, $c, 256)
+            if ($c.ToString() -eq 'CASCADIA_HOSTING_WINDOW_CLASS') {
+                $t = [Text.StringBuilder]::new(256); [void][WasLanes.Win]::GetWindowText($h, $t, 256)
+                $title = $t.ToString() -replace '^\W+', ''
+                if ($names_ | Where-Object { $title -ieq $_ }) { $hw.Add($h) }
+            }; $true }, [IntPtr]::Zero) | Out-Null
+        foreach ($h in $hw) { [void][WasLanes.Win]::PostMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) }
+        Start-Sleep -Seconds 2
+        "closed: $($names_ -join ', ') ($($hw.Count) window(s))"
+        $running = @(Get-CimInstance Win32_Process -Filter "Name='claude.exe'" | ForEach-Object CommandLine | Where-Object { $_ })
+        $pids = @{}; Get-Process -ErrorAction SilentlyContinue | ForEach-Object { $pids[$_.Id] = $true }
+        $live = @($live | Where-Object { $pids.ContainsKey([int]$_.pid) })
+    }
+}
+
 $panes = @()
 foreach ($code in $want) {
     $lane = Get-LaneLabel $code          # project-local: briefs, handoffs
@@ -121,9 +177,10 @@ foreach ($code in $want) {
     $brief = ".planning/prompts/$lane-brief.md"
     if (-not $s -and -not (Test-Path (Join-Path $Repo $brief))) { Write-Warning "lane '$name': no transcript with that tab title and no $brief, skipped"; continue }
     if ($List) { if ($s) { '{0,-28} {1}  last {2:yyyy-MM-dd HH:mm}' -f $name, $s.Id, $s.At } else { '{0,-28} new, from {1}' -f $name, $brief }; continue }
-    if ((Test-NameRunning $name) -or ($s -and (Test-IdRunning $s.Id))) { "running: $name"; continue }
+    $isClosing = $closing -contains $name   # -Relayout -DryRun: treat the lanes it would close as closed
+    if (-not $isClosing -and ((Test-NameRunning $name) -or ($s -and (Test-IdRunning $s.Id)))) { "running: $name"; continue }
     $here = $live | Where-Object { $_.cwd -ieq $Repo -and ($_.name -ieq $lane -or $_.name -ieq $code -or $_.name -like "*-$code-*" -or $_.name -like "$code-*") } | Select-Object -First 1
-    if ($here) { "running: $name (as '$($here.name)', session $($here.sessionId))"; continue }
+    if ($here -and -not $isClosing) { "running: $name (as '$($here.name)', session $($here.sessionId))"; continue }
     if (Test-NameRunning $lane) { Write-Warning "a session named '$lane' (no project prefix) is running; if it is this project's, close it first or this lane gets two clients" }
     $handoff = ".planning/handoff/$lane.md"
     # No ";" in this prompt: wt.exe splits its command line on it (new-tab ; split-pane).
@@ -138,7 +195,7 @@ if (-not $panes.Count) { 'all lanes running'; return }
 function Get-Frac($a, $b) { ([double]$a / $b).ToString('0.####', [Globalization.CultureInfo]::InvariantCulture) }
 $args_ = @('-w', $Window)
 $mode = 'tabs'
-if ($Grid -and $Window -ne 'new' -and ($running | Where-Object { $_ -match "--name\s+`"?$([regex]::Escape($Prj))-" -and $_ -notmatch 'stream-json' })) {
+if ($Grid -and -not $Relayout -and $Window -ne 'new' -and ($running | Where-Object { $_ -match "--name\s+`"?$([regex]::Escape($Prj))-" -and $_ -notmatch 'stream-json' })) {
     # this project's lanes already run in Windows Terminal: add the missing ones as panes to the named window
     $mode = 'added panes'
     for ($i = 0; $i -lt $panes.Count; $i++) { if ($i) { $args_ += ';' }; $args_ += @('split-pane') + $panes[$i] }
