@@ -224,7 +224,7 @@ try {
     $trusted = [bool](@($cj.projects.Keys) | Where-Object { $key = $_; $cand | Where-Object { $key -ceq $_ } } | Where-Object { $cj.projects[$_].hasTrustDialogAccepted } | Select-Object -First 1)
 } catch { }
 if (-not $trusted -and -not $DryRun) {
-    throw "Claude Code does not trust '$Repo' yet, so every lane would stop at the trust screen. Once, in a terminal: cd to it or a parent (e.g. D:Projects); claude   -> answer 'Yes, I trust this folder', type /exit, then run was-lanes again."
+    throw "Claude Code does not trust '$Repo' yet, so every lane would stop at the trust screen. Once, in a terminal: cd to it or a parent (e.g. D:\Projects); claude   -> answer 'Yes, I trust this folder', type /exit, then run was-lanes again."
 }
 if (-not $trusted) { Write-Warning "'$Repo' is not trusted yet: a real launch would refuse (see the message without -DryRun)" }
 
