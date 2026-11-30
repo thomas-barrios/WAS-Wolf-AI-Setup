@@ -288,6 +288,8 @@ cfg.projects.forEach((p, idx) => {
       boardOut.push(...pl.rows);
     }
   }
+  // Standard: every project is GSD or plan-lite. Anything else is flagged, not shown as plain git.
+  row.plan = row.kind === 'gsd' ? 'GSD' : row.kind === 'plan' ? 'plan-lite' : 'no plan';
   Object.assign(row, board(root));
   boardOut.push(...boardRows(root, p.code), ...commitRows(root, p.code));
   if (row.run_state) row.kind = row.kind === 'git' ? 'run' : `${row.kind}+run`;

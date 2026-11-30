@@ -36,10 +36,10 @@ If the project's `CLAUDE.md` existed, it follows its own Document versions rule 
 
 Do not create `.planning/prompts/` or `.planning/handoff/` files; they come with the first lane brief.
 
-### Planning style (ask once if the repo has neither `.planning/ROADMAP.md` nor `PLAN.md`)
+### Plan (no question: every project is GSD or plan-lite)
 
-- **GSD** for software: `/gsd-new-project`. The progress board reads `.planning/STATE.md` and `ROADMAP.md`.
-- **plan-lite** for small or non-code projects: a root `PLAN.md` (KISS) with a steps table that has a `Status` column. The progress board (`progress-snapshot.js`, kind `plan`) reads the first table with a `Status` column, so in a plan with several tables only the one that tracks work gets it:
+- Repo has `.planning/ROADMAP.md` or `.planning/STATE.md` → **GSD**. Leave it; the progress board reads those files.
+- Otherwise → **plan-lite**, automatically. A root `PLAN.md` (KISS) with a steps table that has a `Status` column. If `PLAN.md` exists, add the `Status` column to the table that tracks work (archive first under its Document versions rule); if not, create it from the template. The progress board (`progress-snapshot.js`, kind `plan`) reads the first table with a `Status` column; a project with neither shows a "no plan" flag.
 
 ```
 ## Steps

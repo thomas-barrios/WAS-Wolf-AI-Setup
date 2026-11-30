@@ -153,7 +153,7 @@ function render() {
   if (!tab) {
     $('cards').replaceChildren(...P.map((p) => {
       const c = el('div', 'card proj'); c.onclick = () => show(p.code);
-      const h = el('div', 'head'); const t = el('div'); t.append(el('div', 'code', p.code), el('div', 'sub', p.name));
+      const h = el('div', 'head'); const t = el('div'); t.append(el('div', 'code', p.code), el('div', 'sub', p.name)); if (p.plan) t.append(el('span', 'chip' + (p.plan === 'no plan' ? ' needs' : ''), p.plan));
       h.append(t, el('span', 'chip ' + (p.status === 'needs you' ? 'needs' : p.status), p.status)); c.append(h);
       if (p.needs) c.append(el('div', 'needs', 'Needs you: ' + p.needs));
       if (p.phase) c.append(el('div', '', [p.milestone, 'Phase ' + p.phase + ': ' + (p.phase_name || '')].filter(Boolean).join(' · ')));
@@ -171,7 +171,7 @@ function render() {
   }
   const p = P.find((x) => x.code === tab);
   $('ptitle').textContent = p.code + ' · ' + p.name;
-  const facts = [['Needs you', p.needs || 'Nothing'], ['Status', p.status], ['Milestone', p.milestone],
+  const facts = [['Needs you', p.needs || 'Nothing'], ['Plan', p.plan === 'no plan' ? 'no plan: add a PLAN.md with a Status column (plan-lite) or use GSD' : p.plan], ['Status', p.status], ['Milestone', p.milestone],
     ['Current phase', p.phase ? p.phase + ': ' + (p.phase_name || '') + ' (' + (p.gsd_status || '') + ')' : ''],
     ['Plans done in the milestone', p.pct != null ? p.plans_done + ' of ' + p.plans_total + ' (' + p.pct + '%)' : ''],
     ['Phases done', p.phases_total ? p.phases_done + ' of ' + p.phases_total : ''], ['Last step', p.next],
@@ -180,7 +180,7 @@ function render() {
     ['Run', p.run_title], ['Run state', p.run_state], ['Last progress line', p.run_last], ['Budget', p.run_budget],
     ['Supervisor board updated', p.board_updated], ['Last commit', p.last_commit ? when(p.last_commit) + ': ' + (p.last_commit_msg || '') : ''],
     ['Commits in 7 days', p.commits_7d], ['Uncommitted files', p.dirty], ['Branch', p.branch]].filter((f) => f[1] !== '' && f[1] != null);
-  $('pfacts').replaceChildren(...facts.map(([k, v]) => { const d = el('div'); const b = el('span', k === 'Needs you' && p.needs ? 'needs' : '', v); d.append(el('span', '', k), b); return d; }));
+  $('pfacts').replaceChildren(...facts.map(([k, v]) => { const d = el('div'); const b = el('span', (k === 'Needs you' && p.needs) || (k === 'Plan' && p.plan === 'no plan') ? 'needs' : '', v); d.append(el('span', '', k), b); return d; }));
   const ph = D.phases.filter((d) => d.project === tab);
   gantt($('pgantt'), ph, (d) => d.num + ' ' + d.name);
   rowsInto($('pphases'), ph.slice().sort((a, b) => ord(b, a)), 7, (d) => [d.num, d.name, d.state, d.plans_done, d.plans, when(d.start), when(d.end)], [3, 4], 99, 'This project has no GSD roadmap.');
