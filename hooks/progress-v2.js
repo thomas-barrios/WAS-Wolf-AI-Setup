@@ -125,7 +125,8 @@ function parseNeeds(txt, since) {
       }
     }
     const id = tag ? tag[1] : 'n' + require('crypto').createHash('sha1').update(text.slice(0, 80)).digest('hex').slice(0, 6);
-    out.push({ id, text: text.slice(0, 600), options, since });
+    const info = /^(FYI|Info|Note|Decided|Decisions in force|Closed|Done|Alerts?)\b/i.test(text); // a note, not a question: no buttons, not counted
+    out.push({ id, text: text.slice(0, 600), options, since, info });
   }
   return out;
 }
@@ -261,6 +262,7 @@ table { width: 100%; border-collapse: collapse; }
 .lnk { font: inherit; font-size: 12px; background: none; border: 0; color: var(--run); cursor: pointer; padding: 0 4px; }
 .need.done .nq { color: var(--muted); -webkit-line-clamp: 2; } .nans { font-size: 13px; color: var(--ok); }
 .nerr { color: var(--bad); font-size: 12px; } .nerr:empty { display: none; }
+.need.info { font-size: 12px; color: var(--faint); padding: 3px 0; }
 .blk { font-size: 12px; color: var(--warn); margin-top: 4px; } .stl { font-size: 12px; color: var(--warn); margin-top: 4px; }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
@@ -333,6 +335,7 @@ function planTable(p, win) {
 const openEd = {}; // need id → the "Other" box (or "change answer") is open
 function needCard(p, n) {
   const k = p.code + ':' + n.id, a = n.answer, ed = openEd[k];
+  if (n.info) return '<div class="need info" title="' + esc(n.text) + '">ℹ ' + esc(short(n.text, 140)) + '</div>';
   const q = '<div class="nq" title="' + esc(n.text) + '">' + esc(n.text) + (n.stale ? ' <span class="tag stale" title="status file older than 90 min: may already be done">may be stale</span>' : '') + '</div>';
   if (a && !ed) return '<div class="need done">' + q + '<div class="nans">✓ <b>' + esc(a.choice) + '</b>' + (a.note ? ' · ' + esc(short(a.note, 80)) : '') + ' <span class="sub">' + esc(ago(a.at)) + ' ago · ' + (a.open ? 'waiting for the run to act' : esc(a.state)) + '</span> <button class="lnk" onclick="edit(\'' + k + '\')">change</button></div></div>';
   const opts = n.options.length ? n.options : [{ label: 'Done', desc: 'I did it', def: false }];
@@ -408,12 +411,12 @@ function flags(p) {
   return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
 }
 function dash() {
-  const nN = D.projects.reduce((s, p) => s + p.x.needs.filter((n) => !n.answer).length, 0);
+  const nN = D.projects.reduce((s, p) => s + p.x.needs.filter((n) => !n.answer && !n.info).length, 0);
   return '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>⚠ Needs you' + (nN ? ' (' + nN + ')' : '') + '</th></tr></thead><tbody>' +
     D.projects.map((p) => '<tr class="p">' +
       '<td class="go" onclick="go(\'' + p.code + '\')"><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div><div class="sub gitl">commit ' + gitCell(p) + '</div>' + flags(p) + '</td>' +
       '<td class="go" onclick="go(\'' + p.code + '\')">' + planTable(p, 2) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
-      '<td class="nd' + (p.x.needs.some((n) => !n.answer) ? ' has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
+      '<td class="nd' + (p.x.needs.some((n) => !n.answer && !n.info) ? ' has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
     '</tbody></table>' +
     '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project or its plan for the full view</span></div>';
 }
@@ -422,7 +425,7 @@ function project(code) {
   if (!p) return '<p>Unknown project ' + esc(code) + '</p>';
   const x = p.x, gsd = p.kind && p.kind.startsWith('gsd');
   const head = '<div class="ph"><button class="back" onclick="go(\'dash\')">← Dashboard</button><span class="code">' + p.code + '</span><span>' + esc(p.name) + '</span><span class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</span><span class="sub">' + esc(p.plan) + (p.run_state ? ' + run' : '') + '</span></div>';
-  const needs = '<div class="box needs' + (x.needs.some((n) => !n.answer) ? ' has' : '') + '"><h2>⚠ Needs you</h2>' + (x.needs.map((n) => needCard(p, n)).join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
+  const needs = '<div class="box needs' + (x.needs.some((n) => !n.answer && !n.info) ? ' has' : '') + '"><h2>⚠ Needs you</h2>' + (x.needs.map((n) => needCard(p, n)).join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
   const blk = '<div class="box blocked' + (x.blockers.length ? ' has' : '') + '"><h2>Blockers</h2>' + (x.blockers.map((b) => '<div>• <b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</div>').join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
   const stale = x.stale.length ? '<div class="warnline">⚠ ' + x.stale.map(esc).join('<br>⚠ ') + '</div>' : '';
   const plan = '<div class="box">' + planTable(p, null) + (gsd ? '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(String(p.gsd_status || '').replace(/_/g, ' ')) + '</dd><dt>Last plan</dt><dd title="' + esc(p.next) + '">' + esc(short(p.next, 90)) + '</dd></dl>' : '') + '</div>';
@@ -438,7 +441,7 @@ function project(code) {
 }
 function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
-  const nNeeds = (p) => p.x.needs.filter((n) => !n.answer).length + p.x.blockers.length;
+  const nNeeds = (p) => p.x.needs.filter((n) => !n.answer && !n.info).length + p.x.blockers.length;
   const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
   const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms' + (STATIC ? ' (' + esc(ago(D.snapshot_at) || 'now') + ' ago) · file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ' · every 5 s') + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + (STATIC ? ' · <a href="' + LIVE + '" target="_blank">live page (answers) ↗</a>' : ' · <a href="/v1">v1</a>') + '</span>';
   const y = window.scrollY;
