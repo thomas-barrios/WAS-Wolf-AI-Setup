@@ -426,8 +426,11 @@
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "autoUpdates": true,
   "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(tools/index/haiku_prod.py:*) — filename-flagged as production-tagged script in GTM-Strategy-Execution; treat edits/executions as a prod-adjacent write pending confirmation"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: None configured",
@@ -454,10 +457,8 @@
       "**Trusted repo**: D:\\Projects\\GTM-Strategy-Execution (origin: https://github.com/thomas-barrios/GTM-Strategy-Execution.git), private — confidential material is fine here; content ported from outside this repo is not its own work",
       "**Org-specific CLIs**: gsd-tools (project workflow CLI, 11×); powershell/pwsh (Windows shell, frequent)",
       "Routine under D:\\Projects\\GTM-Strategy-Execution\\ prefix: GSD workflow commands (/gsd-quick, /gsd-debug, /gsd-execute-phase), document-version archiving to revised/<name>-vNN.md, analysis write-ups to data/analysis/, detached long-running jobs logging to D:\\Projects\\data\\*.log"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(tools/index/haiku_prod.py:*) — filename-flagged as production-tagged script in GTM-Strategy-Execution; treat edits/executions as a prod-adjacent write pending confirmation"
     ]
-  }
+  },
+  "autoUpdates": true,
+  "inputNeededNotifEnabled": false
 }
