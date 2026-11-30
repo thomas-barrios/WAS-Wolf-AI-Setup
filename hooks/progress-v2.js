@@ -56,17 +56,9 @@ function enrich(cfg, data) {
     if (upd) x.board_age_min = Math.round((now - upd) / 60000);
     const runOpen = p.run_state && !/\b(done|closed|finished|complete[d]?)\b/i.test(p.run_state);
 
-    if (txt) {
-      const sec = /^## Needs the user\s*\r?\n([\s\S]*?)(?:\r?\n## |$)/m.exec(txt);
-      if (sec) {
-        for (const l of sec[1].split(/\r?\n/)) {
-          if (!/^\s*([-*]|\d+\.)\s+/.test(l)) continue;
-          const t = clean(l.replace(/^\s*([-*]|\d+\.)\s+/, ''));
-          if (!t || EMPTY.test(t) || /^(nothing|none)\b/i.test(t)) continue;
-          x.needs.push({ text: t.slice(0, 300), since: p.board_updated || '' });
-        }
-      }
-    }
+    if (txt) x.needs = parseNeeds(txt, p.board_updated || '');
+    const answers = root ? readAnswers(root) : [];
+    for (const n of x.needs) n.answer = answers.filter((a) => a.id === n.id).pop() || null; // the latest answer wins
     for (const r of rowsBy(p.code, 'lanes')) {
       const who = (r.name || '').split('·')[0].replace(/\(.*?\)/g, '').trim();
       const bm = /Blocker[^:]*:\s*([^·]+)/i.exec(r.detail || '');
@@ -99,6 +91,76 @@ function enrich(cfg, data) {
   return data;
 }
 const rank = (n) => (/-owner-/i.test(n) ? 0 : /-supervisor-/i.test(n) ? 1 : 2);
+
+// "## Needs the user" → [{ id, text, options[{ label, desc, def }], since }]. Format (agents/supervisor.md § Status board):
+//   - [KAS-D1] <question, one line, evidence path>
+//     - keep (default): 32b check + guard, step 5 ends 12-01 ~10:00
+//     - 14b: qwen3:14b check + guard, ends tonight ~21:30
+// Older prose items with "Option <label> (default): <text>." inline are split the same way. No options = an action
+// item (the page offers "Done" / "Other"). The id is the [tag], else a hash of the question, so it survives reorders.
+function parseNeeds(txt, since) {
+  // to the next "## " or the end of the FILE ("$" with /m stopped at the first line end: only one need was ever read)
+  const sec = /^## Needs the user[ \t]*\r?\n([\s\S]*?)(?=\r?\n## |(?![\s\S]))/m.exec(txt);
+  if (!sec) return [];
+  const out = [];
+  for (const l of sec[1].split(/\r?\n/)) {
+    const m = /^(\s*)(?:[-*]|\d+\.)\s+(.*)$/.exec(l);
+    if (!m) continue;
+    const t = clean(m[2]);
+    if (m[1].length >= 2 && out.length) { // nested bullet = an option of the item above
+      const o = /^(.+?)(\s*\(default\))?\s*:\s*(.*)$/i.exec(t) || [null, t, '', ''];
+      out[out.length - 1].options.push({ label: o[1].trim().slice(0, 40), desc: o[3].trim().slice(0, 200), def: !!o[2] });
+      continue;
+    }
+    if (!t || EMPTY.test(t) || /^(nothing|none)\b/i.test(t)) continue;
+    const tag = /^\[([\w.-]{1,40})\]\s*/.exec(t);
+    let text = tag ? t.slice(tag[0].length) : t;
+    const options = [];
+    const inl = text.split(/\s(?=Option\s+[^:]{1,30}:)/);
+    if (inl.length > 1) {
+      text = inl.shift().trim();
+      for (const s of inl) {
+        const o = /^Option\s+(.+?)(\s*\(default\))?\s*:\s*(.*)$/i.exec(s.trim());
+        if (o) options.push({ label: o[1].trim().slice(0, 40), desc: o[3].trim().replace(/\.$/, '').slice(0, 300), def: !!o[2] });
+      }
+    }
+    const id = tag ? tag[1] : 'n' + require('crypto').createHash('sha1').update(text.slice(0, 80)).digest('hex').slice(0, 6);
+    out.push({ id, text: text.slice(0, 600), options, since });
+  }
+  return out;
+}
+
+// .planning/prompts/USER-ANSWERS.md: append-only, one line per click on the board, read by supervisor / owner:
+//   - 2026-11-30 22:10 · KAS-D1 · keep · open · q: Speed vs. check quality … · note: <free text>
+// The run marks a line done by replacing "open" with "done <sha or HH:MM>". run-watch.js flags open lines (ANSWER).
+const ANSWERS = (root) => path.join(root, '.planning', 'prompts', 'USER-ANSWERS.md');
+function readAnswers(root) {
+  const t = read(ANSWERS(root));
+  if (!t) return [];
+  return t.split(/\r?\n/).map((l) => /^- (\d{4}-\d\d-\d\d \d\d:\d\d) · ([\w.-]+) · (.*?) · (open|done[^·]*?)(?: · q: (.*?))?(?: · note: (.*))?$/.exec(l))
+    .filter(Boolean).map((m) => ({ at: m[1], id: m[2], choice: m[3], open: m[4] === 'open', state: m[4].trim(), note: m[6] || '' }));
+}
+function answer(cfg, a) {
+  const one = (s, n) => String(s || '').replace(/[\r\n]+/g, ' ').replace(/·/g, ',').trim().slice(0, n);
+  const cp = (cfg.projects || []).find((x) => x.code === a.code);
+  if (!cp || !cp.dir) throw new Error('unknown project ' + a.code);
+  if (!/^[\w.-]{1,40}$/.test(a.id || '')) throw new Error('bad id');
+  const choice = one(a.choice, 120);
+  if (!choice) throw new Error('empty answer');
+  const root = path.isAbsolute(cp.dir) ? cp.dir : path.join(cfg.root || 'C:\\Projects', cp.dir);
+  const f = ANSWERS(root);
+  const d = new Date(), z = (n) => String(n).padStart(2, '0');
+  const at = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  let head = '';
+  if (!fs.existsSync(f)) {
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    head = '# User answers from the progress board\n\nAppend-only. One line per click: time · item id · answer · open|done · q: question · note: free text.\n' +
+      'The supervisor (or owner, with no run) acts on each open line, then replaces "open" with "done <sha or HH:MM>" and updates ## Needs the user.\n\n';
+  }
+  const line = `- ${at} · ${a.id} · ${choice} · open · q: ${one(a.q, 140)}${a.note ? ' · note: ' + one(a.note, 600) : ''}\n`;
+  fs.appendFileSync(f, head + line);
+  return { at, file: f };
+}
 // What a session is doing / waiting on, for the Run · sessions column. Session <PRJ>-<code>-<Name> → lane <code>-<Name>.
 // Text, first hit wins: handoff "Now:" line → handoff "state:" (when more than one word) → the lane's state on the
 // supervisor board. lane = short name shown on the page; wait = the text says it cannot move; stale = heartbeat note.
@@ -183,6 +245,23 @@ table { width: 100%; border-collapse: collapse; }
 .sl .sess { align-self: center; } .sl b { font-weight: 600; white-space: nowrap; } .sl .sdo { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .sl .sdo.w { color: var(--warn); } .sl.idle { color: var(--faint); } .sl.idle .sess span { background: var(--todo); }
 .git { font-variant-numeric: tabular-nums; white-space: nowrap; cursor: help; border-bottom: 1px dotted var(--faint); } .git.warn { color: var(--warn); }
+.ptable tr.p:hover td { background: none; } .ptable td.go { cursor: pointer; } .ptable td.go:hover { background: var(--row); }
+.gitl { margin-top: 4px; } .ptitle { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.ptable .dt td { padding: 3px 8px 3px 0; font-size: 13px; } .dt tr.fold td { color: var(--faint); font-size: 12px; font-style: italic; }
+.ptable td.nd.has { box-shadow: inset 3px 0 0 var(--bad); }
+.need { padding: 2px 0 8px; } .need + .need { border-top: 1px solid var(--line); padding-top: 8px; }
+.nq { font-size: 13px; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.opts { display: grid; gap: 4px; }
+.opt { font: inherit; text-align: left; display: grid; gap: 1px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; }
+.opt:hover:not([disabled]) { border-color: var(--run); background: var(--row); } .opt[disabled] { cursor: not-allowed; opacity: .6; }
+.opt b { font-size: 13px; font-weight: 600; } .opt b i { font-style: normal; font-weight: 400; font-size: 11px; color: var(--run); margin-left: 4px; }
+.opt span { font-size: 12px; color: var(--muted); } .opt.def { border-color: var(--run); } .oth-l { justify-self: start; padding: 2px 0; } .lnk[disabled] { color: var(--faint); cursor: not-allowed; }
+.oth { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: start; }
+.oth textarea { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--run); border-radius: 6px; background: var(--panel); color: var(--fg); resize: vertical; }
+.lnk { font: inherit; font-size: 12px; background: none; border: 0; color: var(--run); cursor: pointer; padding: 0 4px; }
+.need.done .nq { color: var(--muted); -webkit-line-clamp: 2; } .nans { font-size: 13px; color: var(--ok); }
+.nerr { color: var(--bad); font-size: 12px; } .nerr:empty { display: none; }
+.blk { font-size: 12px; color: var(--warn); margin-top: 4px; } .stl { font-size: 12px; color: var(--warn); margin-top: 4px; }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
 .legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
@@ -208,32 +287,79 @@ const ago = (s) => { const d = parse(s); if (!d) return ''; const m = Math.round
 const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
 const STATIC = !!window.PROGRESS_DATA; // single-file page written by progress-page.js: data baked in, no server
+const TOKEN = window.ANSWER_TOKEN || ''; // set by progress-serve.js; answers can only be sent from the served page
+const LIVE = 'http://127.0.0.1:7788/';
+const typing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest('.need') && /INPUT|TEXTAREA/.test(a.tagName) && a.value); };
 async function load() {
   if (STATIC) { D = window.PROGRESS_DATA; err = D.error || null; render(); return; }
   try { const r = await fetch('/api/v2', { cache: 'no-store' }); D = await r.json(); err = D.error || null; lastOk = new Date(); }
   catch (e) { err = String(e); }
-  render();
+  if (!typing()) render(); // never wipe a half-typed "Other" answer
 }
 window.addEventListener('hashchange', () => { view = (location.hash || '#').slice(1) || 'dash'; render(); });
 function go(v) { location.hash = v === 'dash' ? '' : v; }
 
-function steps(p) {
+// Roadmap / plan as a table: PLAN.md steps (# · Step · Status · Done when) or GSD phases (# · Phase · Status · Plans).
+// win = rows shown each side of the current one on the dashboard; the rest fold into "… n done" / "… n more" rows.
+function planRows(p) {
   if (p.kind && p.kind.startsWith('gsd')) {
     const ph = D.phases.filter((x) => x.project === p.code && x.state !== 'backlog');
-    const many = ph.length > 8;
-    return '<div class="steps' + (many ? ' many' : '') + '">' + ph.map((x) =>
-      '<span class="s ' + x.state + '" title="Phase ' + esc(x.num) + ': ' + esc(x.name) + ' (' + x.state + (x.plans ? ', ' + x.plans_done + '/' + x.plans + ' plans' : '') + ')"><i></i>' + (many ? '' : '<b>' + esc(short(x.name, 10)) + '</b>') + '</span>').join('') + '</div>' +
-      '<div class="pct">phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + (p.plans_total ? ' · plans ' + p.plans_done + '/' + p.plans_total + ' (' + p.pct + ' %)' : '') + '</div>';
+    const rows = ph.map((r) => ({ num: r.num, name: r.name, state: r.state, mark: r.state, tip: (r.start || '').slice(0, 10) + (r.end ? ' → ' + r.end.slice(0, 10) : ''), last: r.plans ? r.plans_done + '/' + r.plans : '' }));
+    if (p.phase && !ph.some((r) => String(r.num) === String(p.phase))) // ROADMAP rows the collector missed: show the current phase anyway
+      rows.push({ num: p.phase, name: p.phase_name || '', state: 'running', mark: String(p.gsd_status || 'current').replace(/_/g, ' '), tip: 'not in the parsed roadmap rows', last: '' });
+    return { rows, head: ['#', 'Phase', 'Status', 'Plans'], title: 'Roadmap · ' + (p.milestone || 'GSD') + ' · phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + (p.plans_total ? ' · plans ' + p.plans_done + '/' + p.plans_total + ' (' + p.pct + ' %)' : '') };
   }
   const st = D.board.filter((x) => x.project === p.code && x.section === 'plan');
-  if (!st.length) return '<span class="tag stale">no plan</span>';
-  return '<div class="steps">' + st.map((x) => '<span class="s ' + x.state + '" title="' + esc(x.num + ' ' + x.name + ' (' + x.state + ')') + '"><i></i><b>' + esc(short(x.name.split(/\s+/)[0], 9)) + '</b></span>').join('') + '</div>' +
-    '<div class="pct">' + p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)</div>';
+  return { rows: st.map((r) => ({ num: r.num, name: r.name, state: r.state, mark: r.state === 'done' ? '✓ ' + (r.start || '').slice(5) : r.state, tip: r.lane || '', last: r.end || '', lastTip: r.end })),
+    head: ['#', 'Step', 'Status', 'Done when'], title: 'Plan · PLAN.md · ' + (st.length ? p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)' : 'no Status table') };
 }
-function nowCell(p) {
-  if (p.kind && p.kind.startsWith('gsd')) return '<div class="now">Phase ' + esc(p.phase) + ' ' + esc(p.phase_name) + '</div><div class="when">' + esc(p.gsd_status) + (p.next ? ' · ' + esc(short(p.next, 110)) : '') + '</div>';
-  if (p.plan_step) return '<div class="now">' + esc(p.plan_step) + ' <span class="mark ' + p.plan_step_state + '">' + esc(p.plan_step_state) + '</span></div>' + (p.plan_done_when ? '<div class="when">done when: ' + esc(short(p.plan_done_when, 110)) + '</div>' : '');
-  return '<span class="empty">—</span>';
+function planTable(p, win) {
+  const t = planRows(p), rows = t.rows;
+  if (!rows.length) return '<div class="ptitle">' + esc(t.title) + '</div><div class="empty">' + (p.kind && p.kind.startsWith('gsd') ? 'No roadmap rows.' : 'Add a Status column to PLAN.md (plan-lite).') + '</div>';
+  let cur = rows.findIndex((r) => /^(doing|running|active|blocked)$/.test(r.state));
+  if (cur < 0) cur = rows.findIndex((r) => r.state !== 'done' && r.state !== 'deferred');
+  if (cur < 0) cur = rows.length - 1;
+  const lo = win == null ? 0 : Math.max(0, cur - win), hi = win == null ? rows.length - 1 : Math.min(rows.length - 1, cur + win);
+  const fold = (rs, word) => { const n = rs.length, d = rs.filter((r) => r.state === 'done').length; return '<tr class="fold"><td class="n">…</td><td colspan="3">' + n + ' ' + (word === 'before' && d === n ? 'done' : word === 'before' ? 'earlier (' + d + ' done)' : 'more') + '</td></tr>'; };
+  const lastW = win == null ? 70 : 44;
+  const body = (lo > 0 ? fold(rows.slice(0, lo), 'before') : '') +
+    rows.slice(lo, hi + 1).map((r, i) => '<tr' + (lo + i === cur ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + esc(r.state) + '" title="' + esc(r.tip) + '">' + esc(r.mark) + '</span></td><td class="sub" title="' + esc(r.lastTip || '') + '">' + esc(short(r.last, lastW)) + '</td></tr>').join('') +
+    (hi < rows.length - 1 ? fold(rows.slice(hi + 1), 'after') : '');
+  return '<div class="ptitle">' + esc(t.title) + '</div><table class="dt"><thead><tr>' + t.head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
+}
+
+// "Needs you" as questions: options are buttons; a click records the answer (POST /api/answer → the project's
+// .planning/prompts/USER-ANSWERS.md) for the supervisor / owner to act on. "Other…" takes free text.
+const openEd = {}; // need id → the "Other" box (or "change answer") is open
+function needCard(p, n) {
+  const k = p.code + ':' + n.id, a = n.answer, ed = openEd[k];
+  const q = '<div class="nq" title="' + esc(n.text) + '">' + esc(n.text) + (n.stale ? ' <span class="tag stale" title="status file older than 90 min: may already be done">may be stale</span>' : '') + '</div>';
+  if (a && !ed) return '<div class="need done">' + q + '<div class="nans">✓ <b>' + esc(a.choice) + '</b>' + (a.note ? ' · ' + esc(short(a.note, 80)) : '') + ' <span class="sub">' + esc(ago(a.at)) + ' ago · ' + (a.open ? 'waiting for the run to act' : esc(a.state)) + '</span> <button class="lnk" onclick="edit(\'' + k + '\')">change</button></div></div>';
+  const opts = n.options.length ? n.options : [{ label: 'Done', desc: 'I did it', def: false }];
+  const dis = STATIC ? ' disabled title="Open the live page to answer: ' + LIVE + '"' : '';
+  const btn = (o, i) => '<button class="opt' + (o.def ? ' def' : '') + '"' + dis + ' onclick="pick(\'' + k + '\',' + i + ')"><b>' + esc(o.label) + (o.def ? ' <i>default</i>' : '') + '</b>' + (o.desc ? '<span>' + esc(o.desc) + '</span>' : '') + '</button>';
+  const other = ed === 'other' ? '<div class="oth"><textarea rows="2" id="o-' + esc(k) + '" placeholder="Your answer…"></textarea><button class="opt def" onclick="sendOther(\'' + k + '\')">Send</button><button class="lnk" onclick="edit(\'' + k + '\', null)">cancel</button></div>'
+    : '<button class="lnk oth-l"' + dis + ' onclick="edit(\'' + k + '\', \'other\')">Other… (type an answer)</button>';
+  return '<div class="need">' + q + '<div class="opts">' + opts.map(btn).join('') + other + '</div>' + (STATIC ? '<div class="sub">read-only file · <a href="' + LIVE + '" target="_blank">answer on the live page ↗</a></div>' : '') + '<div class="nerr" id="e-' + esc(k) + '"></div></div>';
+}
+function findNeed(k) { const [c, id] = k.split(':'); const p = D.projects.find((x) => x.code === c); return { p, n: p && p.x.needs.find((x) => x.id === id) }; }
+function edit(k, mode) { openEd[k] = mode === undefined ? 'change' : mode; if (!openEd[k]) delete openEd[k]; render(); if (mode === 'other') { const t = document.getElementById('o-' + k); if (t) t.focus(); } }
+function pick(k, i) { const { p, n } = findNeed(k); const o = n.options.length ? n.options[i] : { label: 'Done' }; send(p, n, o.label, ''); }
+function sendOther(k) { const { p, n } = findNeed(k); const t = (document.getElementById('o-' + k) || {}).value || ''; if (t.trim()) send(p, n, 'other', t.trim()); }
+async function send(p, n, choice, note) {
+  const k = p.code + ':' + n.id, e = document.getElementById('e-' + k);
+  try {
+    const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: p.code, id: n.id, q: n.text, choice, note }) });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error || r.status);
+    n.answer = { at: j.at, choice, note, open: true, state: 'open' }; delete openEd[k]; render(); load();
+  } catch (x) { if (e) e.textContent = 'Not sent: ' + (x.message || x); }
+}
+function needsCell(p) {
+  const blk = p.x.blockers.map((b) => '<div class="blk">⛔ <b>' + esc(b.who) + '</b>: ' + esc(short(b.text, 120)) + '</div>').join('');
+  const st = p.x.stale.length ? '<div class="stl" title="' + esc(p.x.stale.join('\n')) + '">⚠ ' + p.x.stale.length + ' stale: ' + esc(short(p.x.stale[0], 70)) + '</div>' : '';
+  const nd = p.x.needs.map((n) => needCard(p, n)).join('');
+  return nd + blk + st || '<span class="empty">—</span>';
 }
 const first = (t, n) => short(String(t || '').split('·')[0].trim(), n);
 // One line per working or waiting session (dot · lane · what it does / waits on); idle ones grouped on one line.
@@ -281,48 +407,25 @@ function flags(p) {
   if (p.plan === 'no plan') f.push('<span class="tag stale">no plan</span>');
   return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
 }
-function alertItems(kind) {
-  const out = [];
-  for (const p of D.projects) {
-    if (kind === 'needs') p.x.needs.forEach((n) => out.push('<div class="item" onclick="go(\'' + p.code + '\')"><span class="prj">' + p.code + '</span><span class="txt">' + esc(n.text) + (n.stale ? ' <span class="tag stale" title="status file older than 90 min: may already be done">may be stale</span>' : '') + '</span><span class="age">' + esc(n.since ? ago(n.since) : '') + '</span></div>'));
-    if (kind === 'blocked') p.x.blockers.forEach((b) => out.push('<div class="item" onclick="go(\'' + p.code + '\')"><span class="prj">' + p.code + '</span><span class="txt"><b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</span><span class="age"></span></div>'));
-  }
-  return out;
-}
 function dash() {
-  const needs = alertItems('needs'), blk = alertItems('blocked'), stale = D.projects.flatMap((p) => p.x.stale.map((s) => p.code + ': ' + s));
-  return '<section class="alerts">' +
-    '<div class="box needs' + (needs.length ? ' has' : '') + '"><h2>⚠ Needs you (' + needs.length + ')</h2>' + (needs.join('') || '<div class="ok">Nothing needs you ✓</div>') + '</div>' +
-    '<div class="box blocked' + (blk.length ? ' has' : '') + '"><h2>⛔ Blocked (' + blk.length + ')</h2>' + (blk.join('') || '<div class="ok">Nothing blocked ✓</div>') + '</div>' +
-    '</section>' +
-    (stale.length ? '<div class="warnline">⚠ Possibly stale: ' + stale.map(esc).join(' · ') + '</div>' : '') +
-    '<table class="ptable"><thead><tr><th style="width:150px">Project</th><th style="width:330px">Roadmap / plan</th><th>Now</th><th class="hide-s" style="width:340px">Run · sessions</th><th style="width:64px">Git</th></tr></thead><tbody>' +
-    D.projects.map((p) => '<tr class="p" onclick="go(\'' + p.code + '\')">' +
-      '<td><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div>' + flags(p) + '</td>' +
-      '<td>' + steps(p) + '</td><td>' + nowCell(p) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
-      '<td>' + gitCell(p) + '</td></tr>').join('') +
+  const nN = D.projects.reduce((s, p) => s + p.x.needs.filter((n) => !n.answer).length, 0);
+  return '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>⚠ Needs you' + (nN ? ' (' + nN + ')' : '') + '</th></tr></thead><tbody>' +
+    D.projects.map((p) => '<tr class="p">' +
+      '<td class="go" onclick="go(\'' + p.code + '\')"><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div><div class="sub gitl">commit ' + gitCell(p) + '</div>' + flags(p) + '</td>' +
+      '<td class="go" onclick="go(\'' + p.code + '\')">' + planTable(p, 2) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
+      '<td class="nd' + (p.x.needs.some((n) => !n.answer) ? ' has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
     '</tbody></table>' +
-    '<div class="legend"><span><span class="s done"><i></i></span>done</span><span><span class="s doing"><i></i></span>doing / running</span><span><span class="s"><i></i></span>todo</span><span><span class="s blocked"><i></i></span>blocked</span><span><span class="s deferred"><i></i></span>deferred</span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a row for the project</span></div>';
+    '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project or its plan for the full view</span></div>';
 }
 function project(code) {
   const p = D.projects.find((x) => x.code === code);
   if (!p) return '<p>Unknown project ' + esc(code) + '</p>';
   const x = p.x, gsd = p.kind && p.kind.startsWith('gsd');
   const head = '<div class="ph"><button class="back" onclick="go(\'dash\')">← Dashboard</button><span class="code">' + p.code + '</span><span>' + esc(p.name) + '</span><span class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</span><span class="sub">' + esc(p.plan) + (p.run_state ? ' + run' : '') + '</span></div>';
-  const needs = '<div class="box needs' + (x.needs.length ? ' has' : '') + '"><h2>Needs you</h2>' + (x.needs.map((n) => '<div>• ' + esc(n.text) + (n.stale ? ' <span class="tag stale">may be stale</span>' : '') + '</div>').join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
+  const needs = '<div class="box needs' + (x.needs.some((n) => !n.answer) ? ' has' : '') + '"><h2>⚠ Needs you</h2>' + (x.needs.map((n) => needCard(p, n)).join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
   const blk = '<div class="box blocked' + (x.blockers.length ? ' has' : '') + '"><h2>Blockers</h2>' + (x.blockers.map((b) => '<div>• <b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</div>').join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
   const stale = x.stale.length ? '<div class="warnline">⚠ ' + x.stale.map(esc).join('<br>⚠ ') + '</div>' : '';
-  let plan;
-  if (gsd) {
-    const ph = D.phases.filter((r) => r.project === code);
-    plan = '<div class="box"><h2>Roadmap · ' + esc(p.milestone || '') + ' · phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + '</h2><table class="dt"><thead><tr><th>#</th><th>Phase</th><th>Status</th><th>Plans</th><th>Dates</th></tr></thead><tbody>' +
-      ph.map((r) => '<tr' + (r.state === 'running' ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + r.state + '">' + esc(r.state) + '</span></td><td>' + (r.plans ? r.plans_done + '/' + r.plans : '') + '</td><td class="sub">' + esc((r.start || '').slice(0, 10)) + (r.end ? ' → ' + esc(r.end.slice(0, 10)) : '') + '</td></tr>').join('') + '</tbody></table>' +
-      '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(p.gsd_status) + '</dd><dt>Stopped at</dt><dd title="' + esc(p.next) + '">' + esc(short(p.next, 90)) + '</dd></dl></div>';
-  } else {
-    const st = D.board.filter((r) => r.project === code && r.section === 'plan');
-    plan = '<div class="box"><h2>Plan · PLAN.md · ' + (st.length ? p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)' : 'no Status table') + '</h2>' + (st.length ? '<table class="dt"><thead><tr><th>#</th><th>Step</th><th>Status</th><th>Done when</th></tr></thead><tbody>' +
-      st.map((r) => '<tr' + (p.plan_step && p.plan_step.startsWith(r.num + ' ') ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + r.state + '" title="' + esc(r.lane) + '">' + (r.state === 'done' ? '✓ ' + esc(r.start.slice(5)) : esc(r.state)) + '</span></td><td class="sub" title="' + esc(r.end) + '">' + esc(short(r.end, 60)) + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">Add a Status column to PLAN.md (plan-lite).</div>') + '</div>';
-  }
+  const plan = '<div class="box">' + planTable(p, null) + (gsd ? '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(String(p.gsd_status || '').replace(/_/g, ' ')) + '</dd><dt>Last plan</dt><dd title="' + esc(p.next) + '">' + esc(short(p.next, 90)) + '</dd></dl>' : '') + '</div>';
   const lanes = D.board.filter((r) => r.project === code && r.section === 'lanes');
   const run = '<div class="box"><h2>Run' + (p.run_title ? ' · ' + esc(p.run_title) : '') + (p.board_updated ? ' · status ' + esc(p.board_updated.slice(11) || p.board_updated) + ' (' + esc(ago(p.board_updated)) + ' ago)' : '') + '</h2>' +
     (chips(p, 90) || '<div class="empty">no live sessions</div>') +
@@ -335,9 +438,9 @@ function project(code) {
 }
 function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
-  const nNeeds = (p) => p.x.needs.length + p.x.blockers.length;
+  const nNeeds = (p) => p.x.needs.filter((n) => !n.answer).length + p.x.blockers.length;
   const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
-  const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms' + (STATIC ? ' (' + esc(ago(D.snapshot_at) || 'now') + ' ago) · file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ' · every 5 s') + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + (STATIC ? '' : ' · <a href="/">v1</a>') + '</span>';
+  const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms' + (STATIC ? ' (' + esc(ago(D.snapshot_at) || 'now') + ' ago) · file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ' · every 5 s') + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + (STATIC ? ' · <a href="' + LIVE + '" target="_blank">live page (answers) ↗</a>' : ' · <a href="/v1">v1</a>') + '</span>';
   const y = window.scrollY;
   $('#app').innerHTML = '<header><h1>Projects progress</h1>' + meta + tabs + '</header>' + (view === 'dash' ? dash() : project(view));
   window.scrollTo(0, y);
@@ -345,4 +448,4 @@ function render() {
 load(); if (STATIC) setInterval(() => location.reload(), 60000); else setInterval(load, 5000);
 </script></body></html>`;
 
-module.exports = { enrich, PAGE };
+module.exports = { enrich, answer, PAGE };

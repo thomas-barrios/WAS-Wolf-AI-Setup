@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Shared WAS copy. OPTIONAL: the default local view is the single file from progress-page.js (no server).
-// Live local view of the Projects Progress board: http://127.0.0.1:7788
+// Live local view of the Projects Progress board: http://127.0.0.1:7788 (the only view where "Needs you" can be answered)
 // Same data as the artifact (progress-snapshot.js collect()), read live; the page polls every 5 s. No model, no upload.
 //   Start detached:  pwsh -File ~/.claude/progress-serve.ps1         (logs to ~/.claude/state/progress-serve.log)
 //   Direct:          node ~/.claude/hooks/progress-serve.js [--port 7788] [--config <file>]
-//   Endpoints:       /v2 (redesign: needs, blockers, roadmap, project tabs)  /  (page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
+//   Endpoints:       / and /v2 (board; POST /api/answer records a click)  /v1 (old page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
 const http = require('http');
 const snap = require('./progress-snapshot.js');
 const v2 = require('./progress-v2.js'); // /v2 page + /api/v2 (needs, blockers, stale flags, live sessions)
@@ -35,6 +35,27 @@ async function data() {
   return busy;
 }
 
+// POST /api/answer {code, id, q, choice, note}: a click on a "Needs you" option. Appends one line to
+// <project>/.planning/prompts/USER-ANSWERS.md (progress-v2.js answer()). Only from this server's own page:
+// same-origin Origin header + the per-start token baked into the served page, so another site cannot post.
+const TOKEN = require('crypto').randomBytes(16).toString('hex');
+const ORIGINS = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+function answer(req, res) {
+  const out = (code, o) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
+  if (req.method !== 'POST') return out(405, { error: 'POST only' });
+  if (!ORIGINS.has(req.headers.origin || '') || req.headers['x-answer-token'] !== TOKEN) return out(403, { error: 'reload the page (token or origin mismatch)' });
+  let body = '';
+  req.on('data', (c) => { body += c; if (body.length > 8192) req.destroy(); });
+  req.on('end', () => {
+    try {
+      const a = JSON.parse(body);
+      const r = v2.answer(snap.loadConfig(CONFIG), a);
+      console.log(`${new Date().toISOString()} answer ${a.code} ${a.id}: ${String(a.choice).slice(0, 60)} -> ${r.file}`);
+      out(200, { ok: true, at: r.at });
+    } catch (e) { out(400, { error: String(e.message || e) }); }
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   const url = (req.url || '/').split('?')[0];
   try {
@@ -50,12 +71,13 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify(out));
     }
-    if (url === '/v2') {
+    if (url === '/api/answer') return answer(req, res);
+    if (url === '/' || url === '/index.html' || url === '/v2') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-      return res.end(v2.PAGE);
+      return res.end(v2.PAGE.replace('<script>', `<script>window.ANSWER_TOKEN = ${JSON.stringify(TOKEN)};</script>\n<script>`));
     }
     if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
-    if (url === '/' || url === '/index.html') {
+    if (url === '/v1') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(PAGE);
     }

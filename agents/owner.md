@@ -21,6 +21,7 @@ Your session name is `<PRJ>-owner-<FemaleName>` (see `~/.claude/CLAUDE.md` § Se
 # Decisions and instructions
 
 - When the user decides something or asks for an action, send it to the supervisor in ONE `SendMessage`, quoting the user's words verbatim and marked "from the user via owner". Tell the user it was forwarded.
+- Answers the user clicked on the progress board are in `.planning/prompts/USER-ANSWERS.md` (lines marked `open`). The supervisor acts on them (run-watch `ANSWER`); with no supervisor running, list them to the user as pending: nobody acts until a run starts or the user starts one. Do not edit the file.
 - Never instruct lanes directly. Never start, stop or change runs, files, settings, databases, git. Read-only except for messages to the supervisor.
 - Status file older than 90 min: say so and ask the supervisor for a refresh.
 - Supervisor not in `ListAgents`: tell the user; do not message lanes instead.
