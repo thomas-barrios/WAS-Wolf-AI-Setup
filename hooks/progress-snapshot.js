@@ -158,6 +158,39 @@ function boardRows(root, code) {
   }
   return rows;
 }
+// plan-lite: root PLAN.md, first table with a Status column (todo / doing / blocked / done <date> <commit>).
+// Rows without a value in the first column (sub-rows) are not steps. Returns {fields, rows} or null.
+function planLite(root, code) {
+  const txt = read(path.join(root, 'PLAN.md'));
+  if (!txt) return null;
+  const t = mdTables(txt).find((x) => x.cols.some((c) => /^status$/i.test(c)));
+  if (!t) return null;
+  const lc = t.cols.map((c) => c.toLowerCase());
+  const iStatus = lc.findIndex((c) => c === 'status');
+  const iWhen = lc.findIndex((c) => /done when|gate/.test(c));
+  const iStep = lc.findIndex((c, k) => k > 0 && k !== iStatus && k !== iWhen);
+  const steps = t.rows.filter((r) => (r[0] || '').trim()).map((r, i) => {
+    const st = (r[iStatus] || '').trim();
+    const m = /^(done|doing|blocked|todo)\b\s*(\d{4}-\d{2}-\d{2})?\s*([0-9a-f]{6,40})?/i.exec(st);
+    const full = r[iStep >= 0 ? iStep : 1] || '';
+    const name = (/^(.{1,90}?)(?:\.\s|:\s|$)/.exec(full) || [, full])[1].replace(/\.$/, '');
+    return { id: `${code}-p${i + 1}`, project: code, section: 'plan', order: i + 1, num: r[0], name,
+      state: m ? m[1].toLowerCase() : (st ? st.slice(0, 40) : 'todo'), start: m && m[2] ? m[2] : '', lane: m && m[3] ? m[3] : '',
+      end: iWhen >= 0 ? (r[iWhen] || '').slice(0, 200) : '' };
+  });
+  if (!steps.length) return null;
+  const done = steps.filter((s) => s.state === 'done').length;
+  const cur = steps.find((s) => s.state === 'doing') || steps.find((s) => s.state === 'blocked') || steps.find((s) => s.state === 'todo');
+  return {
+    rows: steps,
+    fields: {
+      plan_steps_done: done, plan_steps_total: steps.length, plan_pct: Math.round((100 * done) / steps.length),
+      plan_step: cur ? `${cur.num} ${cur.name}` : 'all steps done', plan_step_state: cur ? cur.state : 'done',
+      plan_done_when: cur ? cur.end : '',
+    },
+  };
+}
+
 function commitRows(root, code) {
   return git(root, ['log', '-8', '--format=%at|%h|%s']).split(/\n/).filter(Boolean).map((l, i) => {
     const [t, h, ...m] = l.split('|');
@@ -246,9 +279,18 @@ cfg.projects.forEach((p, idx) => {
       });
     }
   }
+  if (row.kind === 'git') {
+    const pl = planLite(root, p.code);
+    if (pl) {
+      row.kind = 'plan';
+      Object.assign(row, pl.fields);
+      row.pct = pl.fields.plan_pct;
+      boardOut.push(...pl.rows);
+    }
+  }
   Object.assign(row, board(root));
   boardOut.push(...boardRows(root, p.code), ...commitRows(root, p.code));
-  if (row.run_state) row.kind = row.kind === 'gsd' ? 'gsd+run' : 'run';
+  if (row.run_state) row.kind = row.kind === 'git' ? 'run' : `${row.kind}+run`;
   if (row.needs) row.status = 'needs you';
   else if (/running/i.test(row.run_state || '') || row.gsd_status === 'executing') row.status = idleDays <= 2 ? 'running' : row.status;
   projects.push(row);

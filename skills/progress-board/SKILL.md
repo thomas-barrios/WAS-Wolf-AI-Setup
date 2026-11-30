@@ -39,6 +39,7 @@ What the script reads per repo (all optional; a repo with none of them shows git
 - `.planning/STATE.md` frontmatter: milestone, current phase, status, `stopped_at`, `progress.completed_plans/total_plans` (→ %).
 - `.planning/ROADMAP.md` `- [x] **Phase N: name**` lines (`~~…~~` or `(DEFERRED` = deferred, `999.x` = backlog) and `.planning/phases/<N>-*/` PLAN/SUMMARY counts and first/last commit times (→ timeline).
 - `.planning/prompts/SUPERVISOR-STATUS.md`: header (run title, `updated …`), `State:`, `Last:`, `Budget:` lines, first item under `## Needs the user` (→ status `needs you`; items starting `Nothing`/`None` or `Owner:`/`Supervisor:` are ignored), the first table (lanes) and the table under `## Timeline` (run timeline, kept as text).
+- `PLAN.md` (plan-lite, only when there is no GSD state): first table with a `Status` column (`todo` / `doing` / `blocked` / `done <date> <commit>`) → steps done of total, %, current step (first `doing`, else `blocked`, else `todo`) and its done-when; kind `plan`.
 - git: branch, last commit, commits in 7 days, uncommitted files. Status: `active` ≤ 2 days since last commit, `quiet` ≤ 14, else `idle`.
 
 ## Changing the page

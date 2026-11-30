@@ -107,6 +107,7 @@ th { color: var(--muted); font-weight: 500; font-size: 12px; } td.n { text-align
   <div class="card"><h2>Status</h2><div class="facts" id="pfacts"></div></div>
   <div class="card" style="margin-top:18px"><h2>Phase timeline, last 90 days</h2><div class="gantt" id="pgantt"></div></div>
   <div class="card" style="margin-top:18px"><h2>Roadmap phases</h2><div class="scroll"><table><thead><tr><th>Phase</th><th>Name</th><th>State</th><th>Plans done</th><th>Plans</th><th>First commit</th><th>Last commit</th></tr></thead><tbody id="pphases"></tbody></table></div></div>
+  <div class="card" style="margin-top:18px"><h2>Plan steps (PLAN.md)</h2><div class="scroll"><table><thead><tr><th>#</th><th>Step</th><th>Status</th><th>Done on</th><th>Commit</th><th>Done when</th></tr></thead><tbody id="pplan"></tbody></table></div></div>
   <div class="card" style="margin-top:18px"><h2>Supervisor board: lanes</h2><div class="scroll"><table><thead><tr><th>Lane / job</th><th>State</th><th>Heartbeat</th><th>Details</th></tr></thead><tbody id="planes"></tbody></table></div></div>
   <div class="card" style="margin-top:18px"><h2>Supervisor board: run timeline</h2><div class="scroll"><table><thead><tr><th>Task</th><th>Lane</th><th>Start</th><th>End</th><th>State</th></tr></thead><tbody id="ptimeline"></tbody></table></div></div>
   <div class="card" style="margin-top:18px"><h2>Recent commits</h2><div class="scroll"><table><thead><tr><th>When</th><th>Commit</th><th>Message</th></tr></thead><tbody id="pcommits"></tbody></table></div></div>
@@ -157,6 +158,7 @@ function render() {
       if (p.needs) c.append(el('div', 'needs', 'Needs you: ' + p.needs));
       if (p.phase) c.append(el('div', '', [p.milestone, 'Phase ' + p.phase + ': ' + (p.phase_name || '')].filter(Boolean).join(' · ')));
       if (p.pct != null) { const b = el('div', 'bar'); const i = el('i'); i.style.width = Math.min(100, p.pct) + '%'; if (p.pct >= 100) i.style.background = 'var(--ok)'; b.append(i); c.append(b, el('div', 'sub', p.plans_done + ' of ' + p.plans_total + ' plans in the milestone')); }
+      if (p.plan_step) { c.append(el('div', '', 'Plan step ' + p.plan_step + ' (' + p.plan_step_state + ')')); const b = el('div', 'bar'); const i = el('i'); i.style.width = Math.min(100, p.plan_pct) + '%'; if (p.plan_pct >= 100) i.style.background = 'var(--ok)'; b.append(i); c.append(b, el('div', 'sub', p.plan_steps_done + ' of ' + p.plan_steps_total + ' plan steps done')); }
       if (p.run_title) c.append(el('div', '', 'Run: ' + p.run_title));
       if (p.run_state) c.append(el('div', 'sub', p.run_state));
       if (p.status === 'missing') { c.append(el('div', 'sub', 'Repo folder not found.')); return c; }
@@ -173,6 +175,8 @@ function render() {
     ['Current phase', p.phase ? p.phase + ': ' + (p.phase_name || '') + ' (' + (p.gsd_status || '') + ')' : ''],
     ['Plans done in the milestone', p.pct != null ? p.plans_done + ' of ' + p.plans_total + ' (' + p.pct + '%)' : ''],
     ['Phases done', p.phases_total ? p.phases_done + ' of ' + p.phases_total : ''], ['Last step', p.next],
+    ['Plan step', p.plan_step ? p.plan_step + ' (' + p.plan_step_state + ')' : ''], ['Step done when', p.plan_done_when],
+    ['Plan steps done', p.plan_steps_total ? p.plan_steps_done + ' of ' + p.plan_steps_total + ' (' + p.plan_pct + '%)' : ''],
     ['Run', p.run_title], ['Run state', p.run_state], ['Last progress line', p.run_last], ['Budget', p.run_budget],
     ['Supervisor board updated', p.board_updated], ['Last commit', p.last_commit ? when(p.last_commit) + ': ' + (p.last_commit_msg || '') : ''],
     ['Commits in 7 days', p.commits_7d], ['Uncommitted files', p.dirty], ['Branch', p.branch]].filter((f) => f[1] !== '' && f[1] != null);
@@ -181,6 +185,7 @@ function render() {
   gantt($('pgantt'), ph, (d) => d.num + ' ' + d.name);
   rowsInto($('pphases'), ph.slice().sort((a, b) => ord(b, a)), 7, (d) => [d.num, d.name, d.state, d.plans_done, d.plans, when(d.start), when(d.end)], [3, 4], 99, 'This project has no GSD roadmap.');
   const B = (s) => D.board.filter((d) => d.project === tab && d.section === s).sort(ord);
+  rowsInto($('pplan'), B('plan'), 6, (d) => [d.num, d.name, d.state, d.start, d.lane, d.end], [], 5, 'No PLAN.md with a Status column.');
   rowsInto($('planes'), B('lanes'), 4, (d) => [d.name, d.state, d.heartbeat, d.detail], [], 1, 'No supervisor board in this repo.');
   rowsInto($('ptimeline'), B('timeline'), 5, (d) => [d.name, d.lane, d.start, d.end, d.state], [], 4, 'The supervisor board has no timeline.');
   rowsInto($('pcommits'), B('commits'), 3, (d) => [when(d.start), d.lane, d.name], [], 2, 'No commits.');

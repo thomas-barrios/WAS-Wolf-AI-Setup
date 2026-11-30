@@ -36,6 +36,27 @@ If the project's `CLAUDE.md` existed, it follows its own Document versions rule 
 
 Do not create `.planning/prompts/` or `.planning/handoff/` files; they come with the first lane brief.
 
+### Planning style (ask once if the repo has neither `.planning/ROADMAP.md` nor `PLAN.md`)
+
+- **GSD** for software: `/gsd-new-project`. The progress board reads `.planning/STATE.md` and `ROADMAP.md`.
+- **plan-lite** for small or non-code projects: a root `PLAN.md` (KISS) with a steps table that has a `Status` column. The progress board (`progress-snapshot.js`, kind `plan`) reads the first table with a `Status` column, so in a plan with several tables only the one that tracks work gets it:
+
+```
+## Steps
+
+| # | Step | Done when | Status |
+| --- | --- | --- | --- |
+| 1 | **<Short name>.** <What to do.> | <Checkable condition> | todo |
+```
+
+  `Status` is `todo`, `doing`, `blocked` or `done <YYYY-MM-DD> <commit>`. Rows with an empty `#` are sub-rows, not steps. Optional: `NOTES.md` for findings (or the `write-analysis` skill), and a short `- [ ]` next-actions list under the current step for small items between runs. CLAUDE.md bullet:
+
+```
+*   **Plan**: `PLAN.md`. Re-read it before any major decision. Whoever passes a step's "Done when" sets its Status to `done <YYYY-MM-DD> <commit>` and the next step to `doing`.
+```
+
+Then add the project to `progress-projects.json` in the WAS repo (`{code, name, dir}`) so it shows on the progress board.
+
 ## 3. Check and report
 
 - Every JSON file parses (`node -e "JSON.parse(require('fs').readFileSync(process.argv[1]))" <file>`).
