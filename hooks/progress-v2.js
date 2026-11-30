@@ -59,6 +59,13 @@ function enrich(cfg, data) {
     if (txt) x.needs = parseNeeds(txt, p.board_updated || '');
     const answers = root ? readAnswers(root) : [];
     for (const n of x.needs) n.answer = answers.filter((a) => a.id === n.id).pop() || null; // the latest answer wins
+    // The snapshot sets status "needs you" when the section has ANY text (notes, answered items too). The Project
+    // column shows activity only; needs / blocked live in their own column. Recompute activity here.
+    if (p.status === 'needs you') {
+      const idleDays = p.last_commit ? (now - parseLocal(p.last_commit)) / 86400e3 : 999;
+      const act = idleDays <= 2 ? 'active' : idleDays <= 14 ? 'quiet' : 'idle';
+      p.status = (/running/i.test(p.run_state || '') || p.gsd_status === 'executing') && idleDays <= 2 ? 'running' : act;
+    }
     for (const r of rowsBy(p.code, 'lanes')) {
       const who = (r.name || '').split('·')[0].replace(/\(.*?\)/g, '').trim();
       const bm = /Blocker[^:]*:\s*([^·]+)/i.exec(r.detail || '');
@@ -225,6 +232,7 @@ nav .n { display: inline-block; min-width: 16px; padding: 0 4px; margin-left: 4p
 .box h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
 .box.needs.has { border-color: var(--bad); } .box.needs.has h2 { color: var(--bad); }
 .box.blocked.has { border-color: var(--warn); } .box.blocked.has h2 { color: var(--warn); }
+.box.needs.blk { border-color: var(--warn); } .box.needs.blk h2 { color: var(--warn); }
 .item { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer; }
 .item:first-of-type { border-top: 0; } .item:hover .txt { text-decoration: underline; }
 .item .prj { font-weight: 600; } .item .txt { overflow-wrap: anywhere; } .item .age { color: var(--faint); font-size: 12px; white-space: nowrap; }
@@ -259,7 +267,7 @@ table { width: 100%; border-collapse: collapse; }
 .ptable tr.p:hover td { background: none; } .ptable td.go { cursor: pointer; } .ptable td.go:hover { background: var(--row); }
 .gitl { margin-top: 4px; } .ptitle { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
 .ptable .dt td { padding: 3px 8px 3px 0; font-size: 13px; } .dt tr.fold td { color: var(--faint); font-size: 12px; font-style: italic; }
-.ptable td.nd.has { box-shadow: inset 3px 0 0 var(--bad); }
+.ptable td.nd.has { box-shadow: inset 3px 0 0 var(--bad); } .ptable td.nd.blk-has { box-shadow: inset 3px 0 0 var(--warn); }
 .need { padding: 6px 0; min-width: 0; } .need + .need, .fold-h { border-top: 1px solid var(--line); }
 .nhead { display: flex; gap: 8px; align-items: baseline; } .nt { font-size: 13px; font-weight: 600; min-width: 0; }
 .nhead .age { margin-left: auto; color: var(--faint); font-size: 11px; white-space: nowrap; }
@@ -270,6 +278,7 @@ table { width: 100%; border-collapse: collapse; }
 .oin { font: inherit; font-size: 12px; flex: 1 1 120px; min-width: 90px; max-width: 220px; padding: 2px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); }
 .oin:focus { outline: none; border-bottom-color: var(--run); } .oin.sm { flex: 0 1 70px; min-width: 50px; font-size: 11px; }
 .ndet { font-size: 11px; color: var(--faint); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kd.b { color: var(--warn); } .need.blkd { font-size: 12px; }
 .kd { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin-right: 6px; }
 .need.todo .nt, .need.note .nt { font-weight: 400; font-size: 12px; } .need.note .nt { color: var(--faint); }
 .need.todo .pills { margin-top: 2px; } .need.ans { font-size: 12px; } .need.ans .nt { font-weight: 400; color: var(--muted); }
@@ -388,7 +397,8 @@ function needsCell(p, open, bare) { // bare: needs only (the project view shows 
   const dec = p.x.needs.filter((n) => n.kind === 'decision');
   const rest = p.x.needs.filter((n) => n.kind !== 'decision');
   const todo = rest.filter((n) => n.kind === 'todo' && (!n.answer || reopen[k(n)])), done = rest.filter((n) => n.kind === 'todo' && n.answer && !reopen[k(n)]), notes = rest.filter((n) => n.kind === 'note');
-  let html = dec.map((n) => needCard(p, n)).join('');
+  const blk = bare ? '' : p.x.blockers.map((b) => '<div class="need blkd"><span class="kd b">blocked</span><b>' + esc(b.who) + '</b>: <span title="' + esc(b.text) + '">' + esc(short(b.text, 110)) + '</span></div>').join('');
+  let html = dec.map((n) => needCard(p, n)).join('') + blk;
   if (rest.length) {
     const isOpen = open || unfold[p.code];
     const parts = [todo.length ? todo.length + ' to-do' + (todo.length > 1 ? 's' : '') : '', done.length ? done.length + ' handled' : '', notes.length ? notes.length + ' note' + (notes.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · ');
@@ -396,9 +406,8 @@ function needsCell(p, open, bare) { // bare: needs only (the project view shows 
     if (isOpen) html += '<div class="fold-b">' + todo.map((n) => needCard(p, n)).join('') + done.map((n) => answered(p, n)).join('') + notes.map((n) => needCard(p, n)).join('') + '</div>';
   }
   if (STATIC && p.x.needs.some((n) => n.kind !== 'note')) html += '<div class="sub">read-only file · <a href="' + LIVE + '" target="_blank">answer on the live page ↗</a></div>';
-  const blk = p.x.blockers.map((b) => '<div class="blk">⛔ <b>' + esc(b.who) + '</b>: ' + esc(short(b.text, 120)) + '</div>').join('');
   const st = p.x.stale.length ? '<div class="stl" title="' + esc(p.x.stale.join('\n')) + '">⚠ ' + p.x.stale.length + ' stale: ' + esc(short(p.x.stale[0], 70)) + '</div>' : '';
-  return (bare ? html : html + blk + st) || '<span class="empty">—</span>';
+  return (bare ? html : html + st) || '<span class="empty">—</span>';
 }
 const pending = (p) => p.x.needs.filter((n) => n.kind !== 'note' && !n.answer).length; // decisions + to-dos not yet answered
 function findNeed(k) { const i = k.indexOf(':'), c = k.slice(0, i), id = k.slice(i + 1); const p = D.projects.find((x) => x.code === c); return { p, n: p && p.x.needs.find((x) => x.id === id) }; }
@@ -462,12 +471,12 @@ function flags(p) {
   return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
 }
 function dash() {
-  const nN = D.projects.reduce((s, p) => s + pending(p), 0);
-  return '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>⚠ Needs you' + (nN ? ' (' + nN + ')' : '') + '</th></tr></thead><tbody>' +
+  const nN = D.projects.reduce((s, p) => s + pending(p), 0), nB = D.projects.reduce((s, p) => s + p.x.blockers.length, 0);
+  return '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>⚠ Needs you · ⛔ Blocked' + (nN || nB ? ' (' + nN + ' · ' + nB + ')' : '') + '</th></tr></thead><tbody>' +
     D.projects.map((p) => '<tr class="p">' +
       '<td class="go" onclick="go(\'' + p.code + '\')"><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div><div class="sub gitl">commit ' + gitCell(p) + '</div>' + flags(p) + '</td>' +
       '<td class="go" onclick="go(\'' + p.code + '\')">' + planTable(p, 2) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
-      '<td class="nd' + (pending(p) ? ' has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
+      '<td class="nd' + (pending(p) ? ' has' : p.x.blockers.length ? ' blk-has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
     '</tbody></table>' +
     '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project or its plan for the full view</span></div>';
 }
@@ -476,9 +485,7 @@ function project(code) {
   if (!p) return '<p>Unknown project ' + esc(code) + '</p>';
   const x = p.x, gsd = p.kind && p.kind.startsWith('gsd');
   const head = '<div class="ph"><button class="back" onclick="go(\'dash\')">← Dashboard</button><span class="code">' + p.code + '</span><span>' + esc(p.name) + '</span><span class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</span><span class="sub">' + esc(p.plan) + (p.run_state ? ' + run' : '') + '</span></div>';
-  const needs = '<div class="box needs' + (pending(p) ? ' has' : '') + '"><h2>⚠ Needs you</h2>' + (x.needs.length ? needsCell(p, true, true) : '<div class="ok">Nothing ✓</div>') + '</div>';
-  const blk = '<div class="box blocked' + (x.blockers.length ? ' has' : '') + '"><h2>Blockers</h2>' + (x.blockers.map((b) => '<div>• <b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</div>').join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
-  const stale = x.stale.length ? '<div class="warnline">⚠ ' + x.stale.map(esc).join('<br>⚠ ') + '</div>' : '';
+  const needs = '<div class="box needs' + (pending(p) ? ' has' : x.blockers.length ? ' blk' : '') + '"><h2>⚠ Needs you · ⛔ Blocked</h2>' + (x.needs.length || x.blockers.length || x.stale.length ? needsCell(p, true) : '<div class="ok">Nothing ✓</div>') + '</div>';
   const plan = '<div class="box">' + planTable(p, null) + (gsd ? '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(String(p.gsd_status || '').replace(/_/g, ' ')) + '</dd><dt>Last plan</dt><dd title="' + esc(p.next) + '">' + esc(short(p.next, 90)) + '</dd></dl>' : '') + '</div>';
   const lanes = D.board.filter((r) => r.project === code && r.section === 'lanes');
   const run = '<div class="box"><h2>Run' + (p.run_title ? ' · ' + esc(p.run_title) : '') + (p.board_updated ? ' · status ' + esc(p.board_updated.slice(11) || p.board_updated) + ' (' + esc(ago(p.board_updated)) + ' ago)' : '') + '</h2>' +
@@ -488,7 +495,7 @@ function project(code) {
   const commits = D.board.filter((r) => r.project === code && r.section === 'commits');
   const gitb = '<div class="box"><h2>Git · ' + esc(p.branch) + ' · ' + (p.commits_7d || 0) + ' commits / 7 d · ' + (p.dirty || 0) + ' uncommitted</h2><table class="dt"><tbody>' +
     commits.slice(0, 6).map((c) => '<tr><td class="n">' + esc((c.start || '').slice(5).replace('T', ' ')) + '</td><td class="sub" style="white-space:nowrap">' + esc(c.lane) + '</td><td title="' + esc(c.name) + '">' + esc(short(c.name, 70)) + '</td></tr>').join('') + '</tbody></table></div>';
-  return head + '<section class="alerts">' + needs + blk + '</section>' + stale + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
+  return head + needs + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
 }
 function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
