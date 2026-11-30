@@ -14,10 +14,13 @@ are skipped, so a lane never gets two clients.
   pwsh -File ~/.claude/was-lanes.ps1 -Grid                 # ONE window named after the project (-Window to override),
                                                            # lanes as evenly tiled panes (8 -> 4x2, 9 -> 3x3); if this
                                                            # project's lanes already run there, missing ones are added
-  pwsh -File ~/.claude/was-lanes.ps1 -Relayout             # equal pane widths: close this project's terminal lanes
+  pwsh -File ~/.claude/was-lanes.ps1 -Relayout             # one terminal for the whole team, equal panes: close this
+                                                           # project's running lanes, VS Code ones (owner) included,
                                                            # (all idle, else refuses; -Force cuts them off) and reopen
-                                                           # them as an even -Grid, each resuming its transcript.
+                                                           # them as an even -Grid, each resuming the same session.
                                                            # Run it from outside those lanes. -Only/-Exclude narrow it.
+Grid order: owner, supervisor, then workers in lanes.json order; at most 5 columns, so a full team
+(owner + supervisor + 8 workers) is 2 rows of 5.
   pwsh -File ~/.claude/was-lanes.ps1 -List                 # print lane -> session id, open nothing
   pwsh -File ~/.claude/was-lanes.ps1 -List -All            # every registered project: lanes, running or not, repo
   pwsh -File ~/.claude/was-lanes.ps1 -DryRun               # print what would open and the wt.exe command
@@ -122,7 +125,9 @@ if ($Relayout) {
     # and reopen them as an even grid. Each lane resumes its own transcript. VS Code lanes are not touched.
     $Grid = $true
     if (-not $PSBoundParameters.ContainsKey('Window')) { $Window = $Prj }
-    $term = @($live | Where-Object { $_.entrypoint -eq 'cli' -and $_.name } | Where-Object {
+    # The whole team moves into the grid, the owner too: lanes running in VS Code are closed there as well
+    # (close their VS Code tab afterwards). The session running this script is never closed (checked below).
+    $term = @($live | Where-Object { $_.name } | Where-Object {
         $n = $_.name; $c = $Lanes.Keys | Where-Object { (Get-SessionName $_) -ieq $n } | Select-Object -First 1
         $c -and $want -contains $c })
     if (-not $term.Count) { "no $Prj lanes running in Windows Terminal; nothing to relayout"; return }
@@ -136,6 +141,7 @@ if ($Relayout) {
     $self = $term | Where-Object { $anc -contains [int]$_.pid }
     if ($self) { throw "run -Relayout from outside the lanes: it would close $($self.name), which is running this script" }
     $want = @($Lanes.Keys | Where-Object { $c = $_; $term | Where-Object { $_.name -ieq (Get-SessionName $c) } })
+    foreach ($t in $term) { if ($t.sessionId) { $latest[$t.name] = @{ Id = $t.sessionId; At = Get-Date } } }   # reopen exactly the session that was running
     if ($DryRun) {
         "would close: $(($term | ForEach-Object name) -join ', ')"
         $closing = @($term | ForEach-Object name)
@@ -168,6 +174,8 @@ public delegate bool EnumProc(IntPtr h, IntPtr l);
     }
 }
 
+# Team order: owner, supervisor, then the workers in lanes.json order (grid reads left to right, top to bottom)
+$want = @(@($want) | Sort-Object { switch ($_) { 'owner' { 0 } 'supervisor' { 1 } default { 2 } } }, { [array]::IndexOf(@($Lanes.Keys), $_) })
 $panes = @()
 foreach ($code in $want) {
     $lane = Get-LaneLabel $code          # project-local: briefs, handoffs
@@ -203,7 +211,8 @@ if ($Grid -and -not $Relayout -and $Window -ne 'new' -and ($running | Where-Obje
     # rows first (pane ids 0..R-1 are the row starters), then split each row into equal columns
     $mode = 'grid'
     $n = $panes.Count
-    $nRows = [int][Math]::Max(1, [Math]::Ceiling([Math]::Sqrt($n / 2)))
+    # at most 5 columns: a full team (owner + supervisor + 8 workers = 10) is 2 rows of 5; 5 -> 1x5, 8 -> 2x4
+    $nRows = [int][Math]::Max(1, [Math]::Ceiling($n / 5))
     $nCols = [int][Math]::Ceiling($n / $nRows)
     $gridRows = [System.Collections.Generic.List[object]]::new()
     for ($ri = 0; $ri -lt $nRows; $ri++) {
