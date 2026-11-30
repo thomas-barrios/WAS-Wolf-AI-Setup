@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Shared WAS copy. OPTIONAL: the default local view is the single file from progress-page.js (no server).
-// Live local view of the Projects Progress board: http://127.0.0.1:7788 (the only view where "Needs you" can be answered)
+// Live view of the Projects Progress board: http://127.0.0.1:7788 on this PC, http://<this PC>:7788 on the LAN (no passcode;
+// see LAN access below). The only view where "Needs you" can be answered.
 // Same data as the artifact (progress-snapshot.js collect()), read live; the page polls every 5 s. No model, no upload.
 //   Start detached:  pwsh -File ~/.claude/progress-serve.ps1         (logs to ~/.claude/state/progress-serve.log)
-//   Direct:          node ~/.claude/hooks/progress-serve.js [--port 7788] [--config <file>]
+//   Direct:          node ~/.claude/hooks/progress-serve.js [--port 7788] [--host 0.0.0.0] [--config <file>]
 //   Endpoints:       / and /v2 (board; POST /api/answer records a click)  /v1 (old page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
 const http = require('http');
 const snap = require('./progress-snapshot.js');
@@ -38,12 +39,12 @@ async function data() {
 // POST /api/answer {code, id, q, choice, note}: a click on a "Needs you" option. Appends one line to
 // <project>/.planning/prompts/USER-ANSWERS.md (progress-v2.js answer()). Only from this server's own page:
 // same-origin Origin header + the per-start token baked into the served page, so another site cannot post.
-const TOKEN = require('crypto').randomBytes(16).toString('hex');
-const ORIGINS = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+const crypto = require('crypto');
+const TOKEN = crypto.randomBytes(16).toString('hex');
 function answer(req, res) {
   const out = (code, o) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
   if (req.method !== 'POST') return out(405, { error: 'POST only' });
-  if (!ORIGINS.has(req.headers.origin || '') || req.headers['x-answer-token'] !== TOKEN) return out(403, { error: 'reload the page (token or origin mismatch)' });
+  if ((req.headers.origin || '') !== 'http://' + req.headers.host || req.headers['x-answer-token'] !== TOKEN) return out(403, { error: 'reload the page (token or origin mismatch)' });
   let body = '';
   req.on('data', (c) => { body += c; if (body.length > 8192) req.destroy(); });
   req.on('end', () => {
@@ -56,8 +57,17 @@ function answer(req, res) {
   });
 }
 
+// LAN access: open to anyone on the LAN at http://<this PC>:7788 (no passcode, by the user's choice).
+// Only Host names of this PC are served, so a web page elsewhere cannot reach the board through DNS rebinding.
+const os = require('os');
+const HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', os.hostname().toLowerCase(),
+  ...Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4').map((i) => i.address)]);
+
 const server = http.createServer(async (req, res) => {
   const url = (req.url || '/').split('?')[0];
+  const host = String(req.headers.host || '').toLowerCase().replace(/:\d+$/, '');
+  if (!HOSTS.has(host)) { res.writeHead(421, { 'content-type': 'text/plain' }); return res.end('unknown host'); }
+  if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
   try {
     if (url === '/api/data') {
       const d = await data();
@@ -87,7 +97,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.on('error', (e) => { console.error(`${new Date().toISOString()} ${e.code === 'EADDRINUSE' ? `port ${PORT} in use (already running?)` : e.message}`); process.exit(1); });
-server.listen(PORT, '127.0.0.1', () => console.log(`${new Date().toISOString()} progress board live at http://127.0.0.1:${PORT} (config ${CONFIG})`));
+const HOST = opt('--host', '0.0.0.0'); // 0.0.0.0 = LAN too (no passcode); --host 127.0.0.1 = this PC only
+server.listen(PORT, HOST, () => console.log(`${new Date().toISOString()} progress board live at http://127.0.0.1:${PORT} and http://${os.hostname().toLowerCase()}:${PORT} (listen ${HOST}, config ${CONFIG})`));
 
 const PAGE = String.raw`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
