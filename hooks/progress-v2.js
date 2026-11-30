@@ -152,6 +152,7 @@ table { width: 100%; border-collapse: collapse; }
 .flags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
 .sess { display: flex; gap: 3px; flex-wrap: wrap; } .sess span { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
 .sess span.busy, .sess span.shell { background: var(--run); } .sess span.waiting { background: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-bottom: 3px; } .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
 .legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
@@ -202,11 +203,17 @@ function nowCell(p) {
   if (p.plan_step) return '<div class="now">' + esc(p.plan_step) + ' <span class="mark ' + p.plan_step_state + '">' + esc(p.plan_step_state) + '</span></div>' + (p.plan_done_when ? '<div class="when">done when: ' + esc(short(p.plan_done_when, 110)) + '</div>' : '');
   return '<span class="empty">—</span>';
 }
-function runCell(p) {
+const first = (t, n) => short(String(t || '').split('·')[0].trim(), n);
+function chips(p) {
   const s = p.x.sessions;
-  const dots = s.length ? '<div class="sess" title="' + esc(s.map((z) => z.name + ': ' + z.status + ' (' + z.where + ')').join('\n')) + '">' + s.map((z) => '<span class="' + esc(z.status) + '"></span>').join('') + '</div>' : '';
-  if (!p.run_state) return (dots ? dots + '<div class="sub">' + s.length + ' session' + (s.length > 1 ? 's' : '') + '</div>' : '<span class="empty">no run</span>');
-  return dots + '<div class="sub" title="' + esc(p.run_state) + '">' + esc(short(p.run_title, 40)) + '</div><div class="sub">' + esc(short(p.run_state, 70)) + '</div>';
+  if (!s.length) return '';
+  const pre = new RegExp('^' + p.code + '-', 'i');
+  return '<div class="chips">' + s.map((z) => '<span class="chip" title="' + esc(z.name + ': ' + z.status + ' (' + z.where + ')') + '"><span class="sess"><span class="' + esc(z.status) + '"></span></span>' + esc(z.name.replace(pre, '').replace(/-[A-Z][a-z]+$/, '')) + '</span>').join('') + '</div>';
+}
+function runCell(p) {
+  const c = chips(p);
+  if (!p.run_state) return c || '<span class="empty">no run</span>';
+  return c + '<div class="sub" title="' + esc(p.run_state) + '">' + esc(short(p.run_title, 34)) + ' · ' + esc(first(p.run_state, 40)) + '</div>';
 }
 function flags(p) {
   const f = p.x.stale.map((s) => '<span class="tag stale" title="' + esc(s) + '">⚠ stale</span>');
@@ -250,20 +257,20 @@ function project(code) {
     const ph = D.phases.filter((r) => r.project === code);
     plan = '<div class="box"><h2>Roadmap · ' + esc(p.milestone || '') + ' · phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + '</h2><table class="dt"><thead><tr><th>#</th><th>Phase</th><th>Status</th><th>Plans</th><th>Dates</th></tr></thead><tbody>' +
       ph.map((r) => '<tr' + (r.state === 'running' ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + r.state + '">' + esc(r.state) + '</span></td><td>' + (r.plans ? r.plans_done + '/' + r.plans : '') + '</td><td class="sub">' + esc((r.start || '').slice(0, 10)) + (r.end ? ' → ' + esc(r.end.slice(0, 10)) : '') + '</td></tr>').join('') + '</tbody></table>' +
-      '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(p.gsd_status) + '</dd><dt>Stopped at</dt><dd>' + esc(p.next) + '</dd></dl></div>';
+      '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(p.gsd_status) + '</dd><dt>Stopped at</dt><dd title="' + esc(p.next) + '">' + esc(short(p.next, 90)) + '</dd></dl></div>';
   } else {
     const st = D.board.filter((r) => r.project === code && r.section === 'plan');
     plan = '<div class="box"><h2>Plan · PLAN.md · ' + (st.length ? p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)' : 'no Status table') + '</h2>' + (st.length ? '<table class="dt"><thead><tr><th>#</th><th>Step</th><th>Status</th><th>Done when</th></tr></thead><tbody>' +
-      st.map((r) => '<tr' + (p.plan_step && p.plan_step.startsWith(r.num + ' ') ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + r.state + '">' + (r.state === 'done' ? '✓ ' : '') + esc(r.state) + '</span>' + (r.start ? '<div class="sub">' + esc(r.start) + ' ' + esc(r.lane) + '</div>' : '') + '</td><td class="sub">' + esc(r.end) + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">Add a Status column to PLAN.md (plan-lite).</div>') + '</div>';
+      st.map((r) => '<tr' + (p.plan_step && p.plan_step.startsWith(r.num + ' ') ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + r.state + '" title="' + esc(r.lane) + '">' + (r.state === 'done' ? '✓ ' + esc(r.start.slice(5)) : esc(r.state)) + '</span></td><td class="sub" title="' + esc(r.end) + '">' + esc(short(r.end, 60)) + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">Add a Status column to PLAN.md (plan-lite).</div>') + '</div>';
   }
   const lanes = D.board.filter((r) => r.project === code && r.section === 'lanes');
   const run = '<div class="box"><h2>Run' + (p.run_title ? ' · ' + esc(p.run_title) : '') + (p.board_updated ? ' · status ' + esc(p.board_updated.slice(11) || p.board_updated) + ' (' + esc(ago(p.board_updated)) + ' ago)' : '') + '</h2>' +
-    (p.run_state ? '<dl class="kv"><dt>State</dt><dd>' + esc(p.run_state) + '</dd>' + (p.run_last ? '<dt>Last</dt><dd>' + esc(p.run_last) + '</dd>' : '') + (p.run_budget ? '<dt>Budget</dt><dd>' + esc(p.run_budget) + '</dd>' : '') + '</dl>' : '<div class="empty">No supervisor status file.</div>') +
-    (lanes.length ? '<table class="dt" style="margin-top:8px"><thead><tr><th>Lane</th><th>State</th><th>Beat</th></tr></thead><tbody>' + lanes.map((r) => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.state) + (r.detail ? '<div class="sub">' + esc(r.detail) + '</div>' : '') + '</td><td class="sub">' + esc(r.heartbeat) + '</td></tr>').join('') + '</tbody></table>' : '') +
-    '<h2 style="margin-top:10px">Live sessions</h2>' + (x.sessions.length ? '<table class="dt"><tbody>' + x.sessions.map((s) => '<tr><td>' + esc(s.name) + '</td><td><span class="mark ' + (s.status === 'idle' ? 'done' : s.status === 'waiting' ? 'blocked' : 'doing') + '">' + esc(s.status) + '</span></td><td class="sub">' + esc(s.where) + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">none running</div>') + '</div>';
+    (chips(p) || '<div class="empty">no live sessions</div>') +
+    (p.run_state ? '<dl class="kv" style="margin-top:6px"><dt>State</dt><dd title="' + esc(p.run_state) + '">' + esc(first(p.run_state, 80)) + '</dd>' + (p.run_budget ? '<dt>Budget</dt><dd title="' + esc(p.run_budget) + '">' + esc(first(p.run_budget, 60)) + '</dd>' : '') + '</dl>' : '<div class="empty">No supervisor status file.</div>') +
+    (lanes.length ? '<table class="dt" style="margin-top:8px"><thead><tr><th>Lane</th><th>State</th><th>Beat</th></tr></thead><tbody>' + lanes.map((r) => '<tr><td title="' + esc(r.name) + '">' + esc(short(r.name.split('·')[0].replace(/\(.*?\)/g, '').trim(), 22)) + '</td><td title="' + esc(r.state + (r.detail ? '\n' + r.detail : '')) + '">' + esc(first(r.state, 60)) + '</td><td class="sub">' + esc(r.heartbeat) + '</td></tr>').join('') + '</tbody></table>' : '') + '</div>';
   const commits = D.board.filter((r) => r.project === code && r.section === 'commits');
   const gitb = '<div class="box"><h2>Git · ' + esc(p.branch) + ' · ' + (p.commits_7d || 0) + ' commits / 7 d · ' + (p.dirty || 0) + ' uncommitted</h2><table class="dt"><tbody>' +
-    commits.map((c) => '<tr><td class="n">' + esc((c.start || '').slice(5).replace('T', ' ')) + '</td><td class="sub" style="white-space:nowrap">' + esc(c.lane) + '</td><td>' + esc(c.name) + '</td></tr>').join('') + '</tbody></table></div>';
+    commits.slice(0, 6).map((c) => '<tr><td class="n">' + esc((c.start || '').slice(5).replace('T', ' ')) + '</td><td class="sub" style="white-space:nowrap">' + esc(c.lane) + '</td><td title="' + esc(c.name) + '">' + esc(short(c.name, 70)) + '</td></tr>').join('') + '</tbody></table></div>';
   return head + '<section class="alerts">' + needs + blk + '</section>' + stale + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
 }
 function render() {
