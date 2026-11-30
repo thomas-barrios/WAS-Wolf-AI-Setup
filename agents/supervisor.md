@@ -85,13 +85,14 @@ Budget: <spent> of <budget> pts (7d <pct> %)
 | <code>-<Name> | running | 02 / tests | <sha> <HH:MM> | <HH:MM> | [h](../handoff/<code>-<Name>.md) | tester 7/8 PASS | — |
 
 ## Needs the user
-- [<PRJ>-D<n>] <question, one line, with the evidence path>   (or: none)
+- [<PRJ>-D<n>] <title, ≤ 60 chars> — <detail, evidence path>   (or: none)
   - <option> (default): <what it does, cost / end time>
   - <option>: <what it does, cost / end time>
-- [<PRJ>-A<n>] <action the user must do, one line>   (no options = the board offers "Done")
+- [<PRJ>-A<n>] <to-do title, ≤ 60 chars> — <detail>
+- FYI: <note>   (also "Decided:", "Closed:"; shown greyed, no buttons)
 ```
 
-Each item gets a fixed `[id]` (the board ties answers to it; never reuse or renumber one). The progress board shows every item as a question with its options as buttons, plus "Other…" for free text; a click appends a line to `.planning/prompts/USER-ANSWERS.md` (`- <time> · <id> · <answer> · open · q: … · note: …`). That line is the user's decision: run-watch prints `ANSWER` while any line is `open`; act on it as you would on the user's own message, replace `open` with `done <sha or HH:MM>`, and drop or update the item here. Later lines for the same id override earlier ones.
+Each item gets a fixed `[id]` (the board ties answers to it; never reuse or renumber one). Only the title shows on the board; the detail is on hover. Prefer decisions (options the user picks so the run goes on) over to-dos. The board shows a decision as option pills plus a field for another answer; a to-do as `do it` (the run does it now) · `I'll do it` (the user does it; wait) · `later` (move it to the backlog) · `drop` (cancel). Each click appends to `.planning/prompts/USER-ANSWERS.md` (`- <time> · <id> · <answer> · open · q: … · note: …`); later lines for the same id override earlier ones. That line is the user's decision, as if typed to you. You hear of it three ways: the owner forwards it, your own `Monitor` on `node ~/.claude/hooks/answers-watch.js` (arm it at run start, re-arm on expiry), and run-watch `ANSWER` while any line is `open`. Act on it, replace `open` with `done <sha or HH:MM>` (or `done backlog` / `done dropped`), and remove or update the item here.
 
 Heartbeat = the lane's last transcript write or commit, whichever is newer. Gate = the merge/acceptance gate from the brief and its last result. A blocker row always names who must act.
 

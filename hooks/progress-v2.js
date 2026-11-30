@@ -125,9 +125,15 @@ function parseNeeds(txt, since) {
       }
     }
     const id = tag ? tag[1] : 'n' + require('crypto').createHash('sha1').update(text.slice(0, 80)).digest('hex').slice(0, 6);
-    const info = /^(FYI|Info|Note|Decided|Decisions in force|Closed|Done|Alerts?)\b/i.test(text); // a note, not a question: no buttons, not counted
-    out.push({ id, text: text.slice(0, 600), options, since, info });
+    // kind: decision (has options) · todo (something to do, no options) · note (FYI / decided / closed: no buttons, not counted)
+    const info = /^(FYI|Info|Note|Decided|Decisions in force|Closed|Done|Alerts?)\b/i.test(text);
+    let kind = info ? 'note' : 'todo'; // becomes 'decision' below once nested option bullets are read
+    // title: "<title> — <detail>" as the supervisor writes it; else the first clause, cut at a sentence / colon / dash
+    const dm = /^(.{8,80}?)\s+[—–]\s+/.exec(text) || /^(.{15,80}?)(?:[:.;]\s|\s\(|\s-\s|\s→\s)/.exec(text);
+    const title = (dm ? dm[1] : text).replace(/^(optional, any time|your call|fyi)\s*[:,]\s*/i, '').slice(0, 80);
+    out.push({ id, text: text.slice(0, 600), title, options, since, kind, info });
   }
+  for (const n of out) if (n.options.length) n.kind = 'decision';
   return out;
 }
 
@@ -250,19 +256,22 @@ table { width: 100%; border-collapse: collapse; }
 .gitl { margin-top: 4px; } .ptitle { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
 .ptable .dt td { padding: 3px 8px 3px 0; font-size: 13px; } .dt tr.fold td { color: var(--faint); font-size: 12px; font-style: italic; }
 .ptable td.nd.has { box-shadow: inset 3px 0 0 var(--bad); }
-.need { padding: 2px 0 8px; } .need + .need { border-top: 1px solid var(--line); padding-top: 8px; }
-.nq { font-size: 13px; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.opts { display: grid; gap: 4px; }
-.opt { font: inherit; text-align: left; display: grid; gap: 1px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; }
-.opt:hover:not([disabled]) { border-color: var(--run); background: var(--row); } .opt[disabled] { cursor: not-allowed; opacity: .6; }
-.opt b { font-size: 13px; font-weight: 600; } .opt b i { font-style: normal; font-weight: 400; font-size: 11px; color: var(--run); margin-left: 4px; }
-.opt span { font-size: 12px; color: var(--muted); } .opt.def { border-color: var(--run); } .oth-l { justify-self: start; padding: 2px 0; } .lnk[disabled] { color: var(--faint); cursor: not-allowed; }
-.oth { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: start; }
-.oth textarea { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--run); border-radius: 6px; background: var(--panel); color: var(--fg); resize: vertical; }
+.need { padding: 6px 0; min-width: 0; } .need + .need, .fold-h { border-top: 1px solid var(--line); }
+.nhead { display: flex; gap: 8px; align-items: baseline; } .nt { font-size: 13px; font-weight: 600; min-width: 0; }
+.nhead .age { margin-left: auto; color: var(--faint); font-size: 11px; white-space: nowrap; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px; }
+.pill { font: inherit; font-size: 12px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--fg); cursor: pointer; white-space: nowrap; }
+.pill:hover:not([disabled]) { border-color: var(--run); background: var(--row); } .pill.def { border-color: var(--run); color: var(--run); }
+.pill.sm { font-size: 11px; padding: 0 8px; color: var(--muted); } .pill[disabled], .oin[disabled] { cursor: not-allowed; opacity: .55; }
+.oin { font: inherit; font-size: 12px; flex: 1 1 120px; min-width: 90px; max-width: 220px; padding: 2px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); }
+.oin:focus { outline: none; border-bottom-color: var(--run); } .oin.sm { flex: 0 1 70px; min-width: 50px; font-size: 11px; }
+.ndet { font-size: 11px; color: var(--faint); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kd { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin-right: 6px; }
+.need.todo .nt, .need.note .nt { font-weight: 400; font-size: 12px; } .need.note .nt { color: var(--faint); }
+.need.todo .pills { margin-top: 2px; } .need.ans { font-size: 12px; } .need.ans .nt { font-weight: 400; color: var(--muted); }
+.fold-h { padding-top: 4px; } .fold-h .lnk { padding: 0; color: var(--faint); } .fold-h.has .lnk { color: var(--run); } .fold-b { padding-left: 10px; }
 .lnk { font: inherit; font-size: 12px; background: none; border: 0; color: var(--run); cursor: pointer; padding: 0 4px; }
-.need.done .nq { color: var(--muted); -webkit-line-clamp: 2; } .nans { font-size: 13px; color: var(--ok); }
 .nerr { color: var(--bad); font-size: 12px; } .nerr:empty { display: none; }
-.need.info { font-size: 12px; color: var(--faint); padding: 3px 0; }
 .blk { font-size: 12px; color: var(--warn); margin-top: 4px; } .stl { font-size: 12px; color: var(--warn); margin-top: 4px; }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
@@ -330,39 +339,77 @@ function planTable(p, win) {
   return '<div class="ptitle">' + esc(t.title) + '</div><table class="dt"><thead><tr>' + t.head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
 }
 
-// "Needs you" as questions: options are buttons; a click records the answer (POST /api/answer → the project's
-// .planning/prompts/USER-ANSWERS.md) for the supervisor / owner to act on. "Other…" takes free text.
-const openEd = {}; // need id → the "Other" box (or "change answer") is open
-function needCard(p, n) {
-  const k = p.code + ':' + n.id, a = n.answer, ed = openEd[k];
-  if (n.info) return '<div class="need info" title="' + esc(n.text) + '">ℹ ' + esc(short(n.text, 140)) + '</div>';
-  const q = '<div class="nq" title="' + esc(n.text) + '">' + esc(n.text) + (n.stale ? ' <span class="tag stale" title="status file older than 90 min: may already be done">may be stale</span>' : '') + '</div>';
-  if (a && !ed) return '<div class="need done">' + q + '<div class="nans">✓ <b>' + esc(a.choice) + '</b>' + (a.note ? ' · ' + esc(short(a.note, 80)) : '') + ' <span class="sub">' + esc(ago(a.at)) + ' ago · ' + (a.open ? 'waiting for the run to act' : esc(a.state)) + '</span> <button class="lnk" onclick="edit(\'' + k + '\')">change</button></div></div>';
-  const opts = n.options.length ? n.options : [{ label: 'Done', desc: 'I did it', def: false }];
-  const dis = STATIC ? ' disabled title="Open the live page to answer: ' + LIVE + '"' : '';
-  const btn = (o, i) => '<button class="opt' + (o.def ? ' def' : '') + '"' + dis + ' onclick="pick(\'' + k + '\',' + i + ')"><b>' + esc(o.label) + (o.def ? ' <i>default</i>' : '') + '</b>' + (o.desc ? '<span>' + esc(o.desc) + '</span>' : '') + '</button>';
-  const other = ed === 'other' ? '<div class="oth"><textarea rows="2" id="o-' + esc(k) + '" placeholder="Your answer…"></textarea><button class="opt def" onclick="sendOther(\'' + k + '\')">Send</button><button class="lnk" onclick="edit(\'' + k + '\', null)">cancel</button></div>'
-    : '<button class="lnk oth-l"' + dis + ' onclick="edit(\'' + k + '\', \'other\')">Other… (type an answer)</button>';
-  return '<div class="need">' + q + '<div class="opts">' + opts.map(btn).join('') + other + '</div>' + (STATIC ? '<div class="sub">read-only file · <a href="' + LIVE + '" target="_blank">answer on the live page ↗</a></div>' : '') + '<div class="nerr" id="e-' + esc(k) + '"></div></div>';
+// "Needs you". Decisions (items with options): title, option pills (★ = default), a small always-visible field for
+// another answer, one muted line with the options' details. To-dos (no options) and notes fold into one line; each
+// to-do gets small action pills, so it leaves the list as an action for the run (or the backlog, or nowhere).
+// A click → POST /api/answer → <project>/.planning/prompts/USER-ANSWERS.md; the owner (answers-watch.js) and the
+// supervisor (run-watch ANSWER) pick it up.
+const TODO_OPTS = [
+  { label: 'do it', desc: 'the run does it now' },
+  { label: "I'll do it", desc: 'I do it myself; the run waits for me' },
+  { label: 'later', desc: 'move it to the backlog' },
+  { label: 'drop', desc: 'cancel it, nobody does it' }
+];
+const reopen = {}; // "<code>:<id>" → the user clicked "change" on an answered item
+const unfold = {}; // project code → to-dos / notes list open
+const optsOf = (n) => (n.kind === 'decision' ? n.options : TODO_OPTS);
+function title(n, cls) {
+  return '<span class="' + cls + '" title="' + esc(n.text) + '">' + esc(n.title || short(n.text, 80)) + '</span>' +
+    (n.stale ? ' <span class="tag stale" title="status file older than 90 min: may already be done">stale?</span>' : '');
 }
-function findNeed(k) { const [c, id] = k.split(':'); const p = D.projects.find((x) => x.code === c); return { p, n: p && p.x.needs.find((x) => x.id === id) }; }
-function edit(k, mode) { openEd[k] = mode === undefined ? 'change' : mode; if (!openEd[k]) delete openEd[k]; render(); if (mode === 'other') { const t = document.getElementById('o-' + k); if (t) t.focus(); } }
-function pick(k, i) { const { p, n } = findNeed(k); const o = n.options.length ? n.options[i] : { label: 'Done' }; send(p, n, o.label, ''); }
+function answered(p, n) {
+  const a = n.answer, k = p.code + ':' + n.id;
+  const st = a.open ? 'sent to owner + supervisor' : esc(a.state);
+  return '<div class="need ans">' + title(n, 'nt') + ' <span class="ok">✓ <b>' + esc(a.choice === 'other' ? short(a.note, 60) : a.choice) + '</b></span> <span class="sub">' + esc(ago(a.at)) + ' ago · ' + st + '</span> <button class="lnk" onclick="change(\'' + k + '\')">change</button></div>';
+}
+function pills(p, n, small) {
+  const k = p.code + ':' + n.id, dis = STATIC ? ' disabled' : '';
+  return optsOf(n).map((o, i) => '<button class="pill' + (o.def ? ' def' : '') + (small ? ' sm' : '') + '"' + dis + ' title="' + esc(o.label + (o.desc ? ': ' + o.desc : '')) + '" onclick="pick(\'' + k + '\',' + i + ')">' + esc(o.label) + (o.def ? ' ★' : '') + '</button>').join('') +
+    '<input class="oin' + (small ? ' sm' : '') + '" id="o-' + esc(k) + '"' + dis + ' placeholder="' + (small ? 'or…' : 'or type an answer…') + '" onkeydown="if(event.key===\'Enter\')sendOther(\'' + k + '\')">';
+}
+function needCard(p, n) {
+  const k = p.code + ':' + n.id;
+  if (n.answer && !reopen[k]) return answered(p, n);
+  const err = '<div class="nerr" id="e-' + esc(k) + '"></div>';
+  if (n.kind === 'decision') {
+    const det = n.options.filter((o) => o.desc).map((o) => o.label + ': ' + o.desc).join(' · ');
+    return '<div class="need dec"><div class="nhead">' + title(n, 'nt') + '<span class="age">' + esc(n.since ? ago(n.since) : '') + '</span></div>' +
+      '<div class="pills">' + pills(p, n, false) + '</div>' + (det ? '<div class="ndet" title="' + esc(det) + '">' + esc(det) + '</div>' : '') + err + '</div>';
+  }
+  if (n.kind === 'todo') return '<div class="need todo"><span class="kd">to-do</span>' + title(n, 'nt') + '<div class="pills">' + pills(p, n, true) + '</div>' + err + '</div>';
+  return '<div class="need note"><span class="kd">note</span>' + title(n, 'nt') + '</div>';
+}
+function needsCell(p, open, bare) { // bare: needs only (the project view shows blockers / stale in their own boxes)
+  const k = (n) => p.code + ':' + n.id;
+  const dec = p.x.needs.filter((n) => n.kind === 'decision');
+  const rest = p.x.needs.filter((n) => n.kind !== 'decision');
+  const todo = rest.filter((n) => n.kind === 'todo' && (!n.answer || reopen[k(n)])), done = rest.filter((n) => n.kind === 'todo' && n.answer && !reopen[k(n)]), notes = rest.filter((n) => n.kind === 'note');
+  let html = dec.map((n) => needCard(p, n)).join('');
+  if (rest.length) {
+    const isOpen = open || unfold[p.code];
+    const parts = [todo.length ? todo.length + ' to-do' + (todo.length > 1 ? 's' : '') : '', done.length ? done.length + ' handled' : '', notes.length ? notes.length + ' note' + (notes.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · ');
+    html += '<div class="fold-h' + (todo.length ? ' has' : '') + '"><button class="lnk" onclick="toggleFold(\'' + p.code + '\')">' + (isOpen ? '▾ ' : '▸ ') + parts + '</button></div>';
+    if (isOpen) html += '<div class="fold-b">' + todo.map((n) => needCard(p, n)).join('') + done.map((n) => answered(p, n)).join('') + notes.map((n) => needCard(p, n)).join('') + '</div>';
+  }
+  if (STATIC && p.x.needs.some((n) => n.kind !== 'note')) html += '<div class="sub">read-only file · <a href="' + LIVE + '" target="_blank">answer on the live page ↗</a></div>';
+  const blk = p.x.blockers.map((b) => '<div class="blk">⛔ <b>' + esc(b.who) + '</b>: ' + esc(short(b.text, 120)) + '</div>').join('');
+  const st = p.x.stale.length ? '<div class="stl" title="' + esc(p.x.stale.join('\n')) + '">⚠ ' + p.x.stale.length + ' stale: ' + esc(short(p.x.stale[0], 70)) + '</div>' : '';
+  return (bare ? html : html + blk + st) || '<span class="empty">—</span>';
+}
+const pending = (p) => p.x.needs.filter((n) => n.kind !== 'note' && !n.answer).length; // decisions + to-dos not yet answered
+function findNeed(k) { const i = k.indexOf(':'), c = k.slice(0, i), id = k.slice(i + 1); const p = D.projects.find((x) => x.code === c); return { p, n: p && p.x.needs.find((x) => x.id === id) }; }
+function toggleFold(code) { unfold[code] = !unfold[code]; render(); }
+function change(k) { reopen[k] = true; const { p } = findNeed(k); if (p) unfold[p.code] = true; render(); }
+function pick(k, i) { const { p, n } = findNeed(k); send(p, n, optsOf(n)[i].label, ''); }
 function sendOther(k) { const { p, n } = findNeed(k); const t = (document.getElementById('o-' + k) || {}).value || ''; if (t.trim()) send(p, n, 'other', t.trim()); }
 async function send(p, n, choice, note) {
   const k = p.code + ':' + n.id, e = document.getElementById('e-' + k);
   try {
-    const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: p.code, id: n.id, q: n.text, choice, note }) });
+    const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: p.code, id: n.id, q: n.text, kind: n.kind, choice, note }) });
     const j = await r.json();
     if (!r.ok || j.error) throw new Error(j.error || r.status);
-    n.answer = { at: j.at, choice, note, open: true, state: 'open' }; delete openEd[k]; render(); load();
+    n.answer = { at: j.at, choice, note, open: true, state: 'open' }; delete reopen[k]; render(); load();
   } catch (x) { if (e) e.textContent = 'Not sent: ' + (x.message || x); }
-}
-function needsCell(p) {
-  const blk = p.x.blockers.map((b) => '<div class="blk">⛔ <b>' + esc(b.who) + '</b>: ' + esc(short(b.text, 120)) + '</div>').join('');
-  const st = p.x.stale.length ? '<div class="stl" title="' + esc(p.x.stale.join('\n')) + '">⚠ ' + p.x.stale.length + ' stale: ' + esc(short(p.x.stale[0], 70)) + '</div>' : '';
-  const nd = p.x.needs.map((n) => needCard(p, n)).join('');
-  return nd + blk + st || '<span class="empty">—</span>';
 }
 const first = (t, n) => short(String(t || '').split('·')[0].trim(), n);
 // One line per working or waiting session (dot · lane · what it does / waits on); idle ones grouped on one line.
@@ -411,12 +458,12 @@ function flags(p) {
   return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
 }
 function dash() {
-  const nN = D.projects.reduce((s, p) => s + p.x.needs.filter((n) => !n.answer && !n.info).length, 0);
+  const nN = D.projects.reduce((s, p) => s + pending(p), 0);
   return '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>⚠ Needs you' + (nN ? ' (' + nN + ')' : '') + '</th></tr></thead><tbody>' +
     D.projects.map((p) => '<tr class="p">' +
       '<td class="go" onclick="go(\'' + p.code + '\')"><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div><div class="sub gitl">commit ' + gitCell(p) + '</div>' + flags(p) + '</td>' +
       '<td class="go" onclick="go(\'' + p.code + '\')">' + planTable(p, 2) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
-      '<td class="nd' + (p.x.needs.some((n) => !n.answer && !n.info) ? ' has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
+      '<td class="nd' + (pending(p) ? ' has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
     '</tbody></table>' +
     '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project or its plan for the full view</span></div>';
 }
@@ -425,7 +472,7 @@ function project(code) {
   if (!p) return '<p>Unknown project ' + esc(code) + '</p>';
   const x = p.x, gsd = p.kind && p.kind.startsWith('gsd');
   const head = '<div class="ph"><button class="back" onclick="go(\'dash\')">← Dashboard</button><span class="code">' + p.code + '</span><span>' + esc(p.name) + '</span><span class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</span><span class="sub">' + esc(p.plan) + (p.run_state ? ' + run' : '') + '</span></div>';
-  const needs = '<div class="box needs' + (x.needs.some((n) => !n.answer && !n.info) ? ' has' : '') + '"><h2>⚠ Needs you</h2>' + (x.needs.map((n) => needCard(p, n)).join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
+  const needs = '<div class="box needs' + (pending(p) ? ' has' : '') + '"><h2>⚠ Needs you</h2>' + (x.needs.length ? needsCell(p, true, true) : '<div class="ok">Nothing ✓</div>') + '</div>';
   const blk = '<div class="box blocked' + (x.blockers.length ? ' has' : '') + '"><h2>Blockers</h2>' + (x.blockers.map((b) => '<div>• <b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</div>').join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
   const stale = x.stale.length ? '<div class="warnline">⚠ ' + x.stale.map(esc).join('<br>⚠ ') + '</div>' : '';
   const plan = '<div class="box">' + planTable(p, null) + (gsd ? '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(String(p.gsd_status || '').replace(/_/g, ' ')) + '</dd><dt>Last plan</dt><dd title="' + esc(p.next) + '">' + esc(short(p.next, 90)) + '</dd></dl>' : '') + '</div>';
@@ -441,7 +488,7 @@ function project(code) {
 }
 function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
-  const nNeeds = (p) => p.x.needs.filter((n) => !n.answer && !n.info).length + p.x.blockers.length;
+  const nNeeds = (p) => pending(p) + p.x.blockers.length;
   const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
   const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms' + (STATIC ? ' (' + esc(ago(D.snapshot_at) || 'now') + ' ago) · file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ' · every 5 s') + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + (STATIC ? ' · <a href="' + LIVE + '" target="_blank">live page (answers) ↗</a>' : ' · <a href="/v1">v1</a>') + '</span>';
   const y = window.scrollY;
