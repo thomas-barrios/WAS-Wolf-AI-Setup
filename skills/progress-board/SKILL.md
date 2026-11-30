@@ -10,9 +10,11 @@ It is a Data-type Artifact with three file datasets: `projects`, `phases`, `boar
 Tabs: Dashboard (all projects) and one tab per project, built from the data; adding a project needs no page change.
 The page never changes on a refresh; only the three files do.
 
-## Live local view (this PC, no tokens)
+## Local view (this PC, no tokens, no server)
 
-`pwsh -File ~/.claude/progress-serve.ps1` starts `hooks/progress-serve.js` detached (log `~/.claude/state/progress-serve.log`): http://127.0.0.1:7788, same tabs, read live through `collect()` of `progress-snapshot.js`, page polls every 5 s. `-Stop` stops it; running it twice is safe. The artifact below is the remote copy.
+`pwsh -File ~/.claude/progress-page.ps1 -Install` registers task `WAS-Progress-Page`: every 2 min `hooks/progress-page.js` writes ONE self-contained file, `~/.claude/state/progress.html` (v2 board: needs, blockers, roadmap, project tabs; data baked in). Open it from disk; it reloads itself every 60 s. Without `-Install` it writes once and opens. `-Uninstall` removes the task.
+
+Optional live server (old way): `pwsh -File ~/.claude/progress-serve.ps1` starts `hooks/progress-serve.js` detached (log `~/.claude/state/progress-serve.log`): http://127.0.0.1:7788, same tabs, read live through `collect()` of `progress-snapshot.js`, page polls every 5 s. `-Stop` stops it; running it twice is safe. The artifact below is the remote copy.
 
 ## Refresh the artifact (silent when nothing changed)
 

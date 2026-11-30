@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Shared WAS copy. Live local view of the Projects Progress board: http://127.0.0.1:7788
+// Shared WAS copy. OPTIONAL: the default local view is the single file from progress-page.js (no server).
+// Live local view of the Projects Progress board: http://127.0.0.1:7788
 // Same data as the artifact (progress-snapshot.js collect()), read live; the page polls every 5 s. No model, no upload.
 //   Start detached:  pwsh -File ~/.claude/progress-serve.ps1         (logs to ~/.claude/state/progress-serve.log)
 //   Direct:          node ~/.claude/hooks/progress-serve.js [--port 7788] [--config <file>]

@@ -66,6 +66,8 @@
 !/hooks/progress-serve.js
 !/hooks/progress-v2.js
 !/progress-serve.ps1
+!/hooks/progress-page.js
+!/progress-page.ps1
 !/PLAN.md
 # This repo's own lane names (was-lanes.ps1)
 !/.claude/

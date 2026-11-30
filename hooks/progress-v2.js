@@ -177,7 +177,9 @@ const parse = (s) => { const m = /(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/.
 const ago = (s) => { const d = parse(s); if (!d) return ''; const m = Math.round((Date.now() - d) / 60000); return m < 1 ? 'now' : m < 60 ? m + ' min' : m < 2880 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' d'; };
 const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
+const STATIC = !!window.PROGRESS_DATA; // single-file page written by progress-page.js: data baked in, no server
 async function load() {
+  if (STATIC) { D = window.PROGRESS_DATA; err = D.error || null; render(); return; }
   try { const r = await fetch('/api/v2', { cache: 'no-store' }); D = await r.json(); err = D.error || null; lastOk = new Date(); }
   catch (e) { err = String(e); }
   render();
@@ -277,12 +279,12 @@ function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
   const nNeeds = (p) => p.x.needs.length + p.x.blockers.length;
   const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
-  const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms · every 5 s' + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + ' · <a href="/">v1</a></span>';
+  const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms' + (STATIC ? ' (' + esc(ago(D.snapshot_at) || 'now') + ' ago) · file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ' · every 5 s') + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + (STATIC ? '' : ' · <a href="/">v1</a>') + '</span>';
   const y = window.scrollY;
   $('#app').innerHTML = '<header><h1>Projects progress</h1>' + meta + tabs + '</header>' + (view === 'dash' ? dash() : project(view));
   window.scrollTo(0, y);
 }
-load(); setInterval(load, 5000);
+load(); if (STATIC) setInterval(() => location.reload(), 60000); else setInterval(load, 5000);
 </script></body></html>`;
 
 module.exports = { enrich, PAGE };
