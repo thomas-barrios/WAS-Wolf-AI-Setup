@@ -39,4 +39,7 @@ const json = JSON.stringify(data).replace(/</g, String.fromCharCode(92) + 'u003c
 const html = v2.PAGE.replace('<script>', `<script>window.PROGRESS_DATA = ${json};</script>\n<script>`);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT + '.tmp', html); fs.renameSync(OUT + '.tmp', OUT); // atomic: a reload never sees half a file
-console.log(`${new Date().toISOString()} wrote ${OUT} (${(html.length / 1024).toFixed(0)} KB, ${data.took_ms} ms${data.error ? ', error: ' + data.error : ''})`);
+const line = `${new Date().toISOString()} wrote ${OUT} (${(html.length / 1024).toFixed(0)} KB, ${data.took_ms} ms${data.error ? ', error: ' + data.error : ''})`;
+console.log(line);
+const LOG = opt('--log', null); // the scheduled task logs here (no shell redirection under conhost --headless)
+if (LOG) { try { fs.appendFileSync(LOG, line + String.fromCharCode(10)); } catch { /* log is best effort */ } }

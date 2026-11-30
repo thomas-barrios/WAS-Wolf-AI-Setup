@@ -16,8 +16,7 @@ $node = (Get-Command node -ErrorAction Stop).Source
 
 if ($Install) {
     # conhost --headless: no console window flashes every run
-    $cmd = "`"$node`" `"$js`" --every $Minutes >> `"$log`" 2>&1"
-    $action = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument "--headless cmd.exe /d /c `"$cmd`""
+    $action = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument "--headless `"$node`" `"$js`" --every $Minutes --log `"$log`""
     $t1 = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes $Minutes)
     $t2 = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
     $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
