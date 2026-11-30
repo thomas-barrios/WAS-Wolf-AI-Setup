@@ -7,7 +7,8 @@
 //   node ~/.claude/hooks/progress-snapshot.js            -> writes files, prints {changed, files, board, oldAssets}
 //   node ~/.claude/hooks/progress-snapshot.js --pushed <projectsId> <phasesId> <boardId>
 //                                                        -> records what was uploaded (next run compares to it)
-//   options: --config <file>  --out <dir>  --force (report changed even if equal)
+//   options: --config <file>  --out <dir>  --force (report changed even if equal)  --no-fetch (skip git fetch)
+// A repo whose HEAD is behind its upstream (worked on another PC) is read from the upstream commit.
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -55,6 +56,32 @@ function git(dir, args) {
   catch { return ''; }
 }
 
+// A repo worked on another PC (e.g. SFL, GTM on DCS4) can be far behind its upstream here. When HEAD is behind
+// @{u}, every read below comes from the upstream commit instead of the working tree (fetchAll keeps it fresh).
+const REFS = new Map(); // root -> upstream sha, or null = read the working tree
+function pickRef(root) {
+  const behind = Number(git(root, ['rev-list', '--count', 'HEAD..@{u}']) || 0);
+  const ref = behind > 0 ? git(root, ['rev-parse', '@{u}']) || null : null;
+  REFS.set(root, ref);
+  return { ref, behind };
+}
+const tip = (root) => REFS.get(root) || 'HEAD';
+function rd(root, rel) {
+  const ref = REFS.get(root);
+  if (!ref) return read(path.join(root, rel));
+  return git(root, ['show', ref + ':' + rel]) || null;
+}
+// git fetch in every configured repo (remote refs only; working trees untouched). sync: for the CLI.
+function fetchAll(cfg, { sync = false } = {}) {
+  const { execFile } = require('child_process');
+  for (const p of cfg.projects) {
+    const root = path.isAbsolute(p.dir) ? p.dir : path.join(cfg.root || 'C:\Projects', p.dir);
+    if (!fs.existsSync(path.join(root, '.git'))) continue;
+    if (sync) { try { execFileSync('git', ['fetch', '-q'], { cwd: root, timeout: 30000, stdio: 'ignore' }); } catch { /* offline */ } }
+    else execFile('git', ['fetch', '-q'], { cwd: root, timeout: 60000 }, () => {});
+  }
+}
+
 function frontmatter(txt) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(txt || '');
   const out = {};
@@ -84,6 +111,21 @@ function roadmapPhases(txt) {
 }
 
 function phaseDirs(root) {
+  const ref = REFS.get(root);
+  if (ref) {
+    const map = new Map();
+    for (const l of git(root, ['ls-tree', '-r', '--name-only', ref, '--', '.planning/phases']).split('\n')) {
+      const m = /^\.planning\/phases\/((\d+(?:\.\d+)?)-[^/]+)\/([^/]+)$/.exec(l);
+      if (!m) continue;
+      const k = String(parseFloat(m[2]));
+      const d = map.get(k) || { dir: m[1], plans: 0, summaries: 0, verified: false };
+      if (/-PLAN\.md$/.test(m[3])) d.plans++;
+      if (/-SUMMARY\.md$/.test(m[3])) d.summaries++;
+      if (/-VERIFICATION\.md$/.test(m[3])) d.verified = true;
+      map.set(k, d);
+    }
+    return map;
+  }
   const dir = path.join(root, '.planning', 'phases');
   let names = [];
   try { names = fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name); } catch { return new Map(); }
@@ -104,7 +146,7 @@ function phaseDirs(root) {
 
 function phaseTimes(root) {
   // first / last commit time per .planning/phases/<dir>
-  const out = git(root, ['log', '--reverse', '--format=@%at', '--name-only', '--', '.planning/phases']);
+  const out = git(root, ['log', '--reverse', '--format=@%at', '--name-only', tip(root), '--', '.planning/phases']);
   const t = new Map();
   let at = 0;
   for (const l of out.split('\n')) {
@@ -134,7 +176,7 @@ function mdTables(txt) {
   return out;
 }
 function boardRows(root, code) {
-  const txt = read(path.join(root, '.planning', 'prompts', 'SUPERVISOR-STATUS.md'));
+  const txt = rd(root, '.planning/prompts/SUPERVISOR-STATUS.md');
   if (!txt) return [];
   const rows = [];
   for (const t of mdTables(txt)) {
@@ -161,7 +203,7 @@ function boardRows(root, code) {
 // plan-lite: root PLAN.md, first table with a Status column (todo / doing / blocked / done <date> <commit>).
 // Rows without a value in the first column (sub-rows) are not steps. Returns {fields, rows} or null.
 function planLite(root, code) {
-  const txt = read(path.join(root, 'PLAN.md'));
+  const txt = rd(root, 'PLAN.md');
   if (!txt) return null;
   const t = mdTables(txt).find((x) => x.cols.some((c) => /^status$/i.test(c)));
   if (!t) return null;
@@ -192,14 +234,14 @@ function planLite(root, code) {
 }
 
 function commitRows(root, code) {
-  return git(root, ['log', '-8', '--format=%at|%h|%s']).split(/\n/).filter(Boolean).map((l, i) => {
+  return git(root, ['log', '-8', '--format=%at|%h|%s', tip(root)]).split(/\n/).filter(Boolean).map((l, i) => {
     const [t, h, ...m] = l.split('|');
     return { id: `${code}-c${i + 1}`, project: code, section: 'commits', order: i + 1, name: m.join('|').slice(0, 140), lane: h, start: iso(new Date(+t * 1000)) };
   });
 }
 
 function board(root) {
-  const txt = read(path.join(root, '.planning', 'prompts', 'SUPERVISOR-STATUS.md'));
+  const txt = rd(root, '.planning/prompts/SUPERVISOR-STATUS.md');
   if (!txt) return {};
   const head = txt.split(/\r?\n/)[0] || '';
   const upd = /updated\s+([0-9-]+\s+[0-9:]+)/.exec(head);
@@ -228,22 +270,25 @@ cfg.projects.forEach((p, idx) => {
   const row = { code: p.code, name: p.name || p.code, order: idx + 1, kind: 'git', status: 'missing' };
   if (!fs.existsSync(root)) { projects.push(row); return; }
 
-  const last = git(root, ['log', '-1', '--format=%at|%s']);
+  const src = pickRef(root);
+  const last = git(root, ['log', '-1', '--format=%at|%s', tip(root)]);
   const [lt, ...ls] = last.split('|');
   const since = Math.floor(NOW / 1000) - 7 * 86400;
   Object.assign(row, {
     branch: git(root, ['rev-parse', '--abbrev-ref', 'HEAD']),
     last_commit: lt ? iso(new Date(+lt * 1000)) : null,
     last_commit_msg: ls.join('|').slice(0, 120),
-    commits_7d: Number(git(root, ['rev-list', '--count', `--since=${since}`, 'HEAD']) || 0),
+    commits_7d: Number(git(root, ['rev-list', '--count', `--since=${since}`, tip(root)]) || 0),
     dirty: git(root, ['status', '--porcelain']).split('\n').filter(Boolean).length,
+    // 'upstream' = this PC's clone is behind; everything shown is read from the upstream commit
+    source: src.ref ? 'upstream' : 'local', behind: src.behind,
   });
   const idleDays = row.last_commit ? (NOW - new Date(row.last_commit)) / 86400000 : 999;
   row.status = idleDays <= 2 ? 'active' : idleDays <= 14 ? 'quiet' : 'idle';
 
-  const stateTxt = read(path.join(root, '.planning', 'STATE.md'));
+  const stateTxt = rd(root, '.planning/STATE.md');
   const fm = frontmatter(stateTxt);
-  const rmPhases = roadmapPhases(read(path.join(root, '.planning', 'ROADMAP.md')));
+  const rmPhases = roadmapPhases(rd(root, '.planning/ROADMAP.md'));
   if (stateTxt || rmPhases.length) {
     row.kind = 'gsd';
     const pr = fm.progress || {};
@@ -309,11 +354,12 @@ const hash = crypto.createHash('sha256').update(JSON.stringify([
 return { projects, phases, board: boardOut, snapshot_at, hash };
 }
 
-module.exports = { collect, loadConfig, CONFIG };
+module.exports = { collect, loadConfig, fetchAll, CONFIG };
 
 if (require.main === module) {
 let cfg;
 try { cfg = loadConfig(); } catch (e) { console.error(e.message); process.exit(2); }
+if (!argv.includes('--no-fetch')) fetchAll(cfg, { sync: true });
 const { projects, phases, board: boardOut, snapshot_at, hash } = collect(cfg);
 const meta = [
   { label: 'Made by', value: 'node ~/.claude/hooks/progress-snapshot.js (WAS repo hooks/progress-snapshot.js)' },

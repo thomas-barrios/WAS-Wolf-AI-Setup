@@ -13,6 +13,9 @@ const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] :
 const PORT = Number(opt('--port', process.env.PROGRESS_PORT || 7788));
 const CONFIG = opt('--config', snap.CONFIG);
 const TTL = 4000; // one collect (~1 s of git calls) serves every request within 4 s
+// git fetch every repo now and every 5 min (async), so repos worked on another PC show their upstream state
+const fetchNow = () => { try { snap.fetchAll(snap.loadConfig(CONFIG)); } catch { /* bad config: page shows it */ } };
+fetchNow(); setInterval(fetchNow, 5 * 60 * 1000);
 
 let cache = null, cacheAt = 0, busy = null;
 async function data() {
