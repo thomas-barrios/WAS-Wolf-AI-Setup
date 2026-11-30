@@ -37,7 +37,7 @@ equals the session name (or the older bare <code>-<Name> or <code>). A lane with
 #>
 param([string]$Repo = (Get-Location).Path, [string[]]$Only, [string[]]$Exclude, [switch]$Grid, [string]$Window,
       [switch]$List, [switch]$All, [switch]$DryRun, [switch]$Relayout, [switch]$Force)
-$closing = @()
+$closing = @(); $restart = @()
 
 $ErrorActionPreference = 'Stop'
 $Registry = Join-Path $env:USERPROFILE '.claude\state\lanes-registry.json'
@@ -141,6 +141,7 @@ if ($Relayout) {
     $self = $term | Where-Object { $anc -contains [int]$_.pid }
     if ($self) { throw "run -Relayout from outside the lanes: it would close $($self.name), which is running this script" }
     $want = @($Lanes.Keys | Where-Object { $c = $_; $term | Where-Object { $_.name -ieq (Get-SessionName $c) } })
+    $restart = @($busy | ForEach-Object name)   # their background commands die with them: told to restart on reopen
     foreach ($t in $term) { if ($t.sessionId) { $latest[$t.name] = @{ Id = $t.sessionId; At = Get-Date } } }   # reopen exactly the session that was running
     if ($DryRun) {
         "would close: $(($term | ForEach-Object name) -join ', ')"
@@ -195,6 +196,10 @@ foreach ($code in $want) {
     $who = "You are session $name (lane $lane of project $Prj, $Repo). Message only this project's $Prj-* sessions, other projects only owner to owner."
     $first = if (Test-Path (Join-Path $Repo $handoff)) { "$who Read $brief and $handoff, then continue from the handoff's Next step." } else { "$who Read $brief and follow it. Then wait for the user." }
     $start = if ($s) { @('--resume', $s.Id) } else { @($first) }
+    if ($s -and $restart -contains $name) {
+        # No ";" here either (wt.exe). Sent as the resumed session's first prompt.
+        $start += "was-lanes -Relayout just closed and reopened this session, which stopped the background commands you had running (watches, waits, monitors). Detached processes started outside this session were not affected. Check what is still running, restart only the watches you need per your brief and handoff, never start a second copy of a job that is still running, then continue."
+    }
     $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name))
 }
 if ($List) { return }
