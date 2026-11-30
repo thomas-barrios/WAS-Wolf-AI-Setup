@@ -28,6 +28,14 @@
 
 - Anything over ~10 min (fetch, extract, classify, index, render): start detached with `Start-Process` (log to a file) or a scheduled task, never `run_in_background`, so closing VS Code or a session cannot kill it.
 
+## Commit and push
+
+- Commit and push on your own; never ask the user "push?". Report the commit hash in the status / handoff instead.
+- When: after each finished unit (a task or plan step whose check passed, a handoff, a status update worth keeping), and before stopping, a relayout or a machine move. Small commits, one subject each, session logs in their own commit.
+- How: `git pull --rebase` first, then push to the branch the team already works on. A conflict you can't settle by keeping both sides' information, a failing check, or a rejected push: stop and report; never force.
+- Never commit: secrets (`.env*`, keys, tokens, passwords, `sk-ant-`, `ANTHROPIC_API_KEY=`), files the project ignores, scratch or large generated data that is not already tracked, work outside your lane's scope.
+- Ask the user first only for: a new remote or repo, making anything public, history rewrites, force pushes, deleting tracked data, and the first commit of a new kind of personal data.
+
 ## Plans
 
 - Every project is GSD (`.planning/ROADMAP.md` / `STATE.md`) or else plan-lite (root `PLAN.md`, steps table with a `Status` column: `todo` / `doing` / `blocked` / `done <date> <commit>`). Re-read the plan before any major decision; whoever passes a step's "Done when" updates its Status (and sets the next step to `doing`).
