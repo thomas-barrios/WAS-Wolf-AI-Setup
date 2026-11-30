@@ -20,14 +20,14 @@ const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] :
 const CONFIG = opt('--config', [path.join(HOME, 'progress-projects.json'), path.join(__dirname, '..', 'progress-projects.json')].find((f) => fs.existsSync(f)));
 const STATE = path.join(HOME, 'state', 'progress-board.json');
 const OUT = opt('--out', path.join(HOME, 'state', 'progress-board'));
-const NOW = new Date();
+let NOW = new Date(); // reset by collect(), so a long-running server (progress-serve.js) gets fresh times
 
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
 const pad = (n) => String(n).padStart(2, '0');
 const iso = (d) => d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}` : null;
 
-if (argv[0] === '--pushed') {
+if (require.main === module && argv[0] === '--pushed') {
   const st = readJson(STATE, {});
   const cur = readJson(path.join(OUT, 'snapshot.json'), {});
   // accepts asset ids or /_blob/<id> urls (Git Bash rewrites a leading /_blob, so only the id is kept)
@@ -43,9 +43,12 @@ if (argv[0] === '--pushed') {
   process.exit(0);
 }
 
-if (!CONFIG) { console.error('No progress-projects.json in ~/.claude or the WAS repo'); process.exit(2); }
-const cfg = readJson(CONFIG, null);
-if (!cfg || !Array.isArray(cfg.projects)) { console.error(`Bad config ${CONFIG}`); process.exit(2); }
+function loadConfig(file = CONFIG) {
+  if (!file) throw new Error('No progress-projects.json in ~/.claude or the WAS repo');
+  const c = readJson(file, null);
+  if (!c || !Array.isArray(c.projects)) throw new Error(`Bad config ${file}`);
+  return c;
+}
 
 function git(dir, args) {
   try { return execFileSync('git', args, { cwd: dir, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }
@@ -181,6 +184,9 @@ function board(root) {
     run_last: clean(lastL).slice(0, 300), run_budget: clean(budget).slice(0, 200), needs: clean(needs) };
 }
 
+// Reads every project in cfg now. Returns {projects, phases, board, snapshot_at, hash} (rows of the 3 datasets).
+function collect(cfg) {
+NOW = new Date();
 const projects = [];
 const phases = [];
 const boardOut = [];
@@ -256,6 +262,15 @@ const hash = crypto.createHash('sha256').update(JSON.stringify([
   phases.map((r) => (r.state === 'running' ? { ...r, end: null } : r)),
   boardOut,
 ])).digest('hex').slice(0, 16);
+return { projects, phases, board: boardOut, snapshot_at, hash };
+}
+
+module.exports = { collect, loadConfig, CONFIG };
+
+if (require.main === module) {
+let cfg;
+try { cfg = loadConfig(); } catch (e) { console.error(e.message); process.exit(2); }
+const { projects, phases, board: boardOut, snapshot_at, hash } = collect(cfg);
 const meta = [
   { label: 'Made by', value: 'node ~/.claude/hooks/progress-snapshot.js (WAS repo hooks/progress-snapshot.js)' },
   { label: 'Inputs', value: 'Each repo: .planning/STATE.md, ROADMAP.md, phases/, prompts/SUPERVISOR-STATUS.md, git log/status' },
@@ -275,3 +290,4 @@ console.log(JSON.stringify({
   oldAssets: st.assetIds || [],
   projects: projects.map((r) => `${r.code}: ${r.status}${r.pct != null ? ` ${r.pct}%` : ''}${r.needs ? ' · needs: ' + r.needs : ''}`),
 }, null, 1));
+}

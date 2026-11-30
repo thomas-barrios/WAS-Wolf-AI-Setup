@@ -62,3 +62,5 @@
 !/progress-projects.json
 !/hooks/progress-snapshot.js
 !/skills/progress-board/
+!/hooks/progress-serve.js
+!/progress-serve.ps1
