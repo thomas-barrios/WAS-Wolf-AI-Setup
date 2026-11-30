@@ -5,7 +5,8 @@
 //                 GSD STATE status "blocked"
 //   x.stale[]     reasons the data may be out of date (status file > 90 min with an open run, GSD STATE
 //                 "executing" at 100 % or with no commits for 14 days, running lane heartbeat > 60 min)
-//   x.sessions[]  live Claude sessions named <PRJ>-* (~/.claude/sessions/<pid>.json): name, status, where
+//   x.sessions[]  live Claude sessions named <PRJ>-* (~/.claude/sessions/<pid>.json): name, status, where,
+//                 + lane, now (handoff "Now:" / handoff state / board lane state), now_src, wait, stale
 //   x.board_age_min  minutes since the status file's "updated" time
 // Reads only. No model, no upload.
 const fs = require('fs');
@@ -91,12 +92,37 @@ function enrich(cfg, data) {
       if (idle > 14) x.stale.push(`GSD STATE says executing, but no commits for ${Math.round(idle)} days`);
     }
     x.sessions = sessions.filter((s) => s.name.toUpperCase().startsWith(`${p.code.toUpperCase()}-`))
+      .map((s) => ({ ...s, ...sessionNow(s, p.code, root, rowsBy(p.code, 'lanes'), x.stale) }))
       .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
     p.x = x;
   }
   return data;
 }
 const rank = (n) => (/-owner-/i.test(n) ? 0 : /-supervisor-/i.test(n) ? 1 : 2);
+// What a session is doing / waiting on, for the Run · sessions column. Session <PRJ>-<code>-<Name> → lane <code>-<Name>.
+// Text, first hit wins: handoff "Now:" line → handoff "state:" (when more than one word) → the lane's state on the
+// supervisor board. lane = short name shown on the page; wait = the text says it cannot move; stale = heartbeat note.
+const WAIT = /^\s*(waiting|waits|awaiting|holds?|on hold|blocked|stopped|paused|parked)\b/i;
+function sessionNow(s, code, root, lanes, stale) {
+  const lane = s.name.replace(new RegExp(`^${code}-`, 'i'), '');
+  const out = { lane, now: '', now_src: '', wait: false, stale: '' };
+  if (!/^[a-z0-9]+-[A-Z][a-z]+$/.test(lane)) return out; // unnamed session (e.g. was-wolf-ai-setup-59): no lane
+  const ho = root ? read(path.join(root, '.planning', 'handoff', `${lane}.md`)) : null;
+  if (ho) {
+    const nm = /^Now:\s*(.+)$/m.exec(ho);
+    const sm = /^Updated:.*?·\s*state:\s*([^·\r\n]+)/m.exec(ho);
+    if (nm && !/^</.test(nm[1].trim())) { out.now = clean(nm[1]); out.now_src = 'handoff Now'; }
+    else if (sm && /\s/.test(sm[1].trim())) { out.now = clean(sm[1]); out.now_src = 'handoff state'; }
+  }
+  if (!out.now) {
+    const r = lanes.find((l) => (l.name || '').includes(s.name) || (l.name || '').trim().startsWith(lane));
+    if (r && r.state) { out.now = clean(String(r.state).split('·')[0]); out.now_src = 'supervisor board'; }
+  }
+  out.now = out.now.slice(0, 200);
+  out.wait = WAIT.test(out.now) || s.status === 'waiting';
+  out.stale = (stale.find((t) => t.startsWith(lane + ':')) || '').slice(lane.length + 1).trim();
+  return out;
+}
 const fmtAge = (m) => (m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`);
 
 const PAGE = String.raw`<!doctype html>
@@ -150,9 +176,13 @@ table { width: 100%; border-collapse: collapse; }
 .pct { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; margin-top: 4px; }
 .now { font-weight: 600; } .when { color: var(--muted); font-size: 12px; margin-top: 2px; }
 .flags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
-.sess { display: flex; gap: 3px; flex-wrap: wrap; } .sess span { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+.sess { display: flex; gap: 3px; flex-wrap: wrap; } .sess span { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
 .sess span.busy, .sess span.shell { background: var(--run); } .sess span.waiting { background: var(--warn); }
 .chips { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-bottom: 3px; } .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
+.slist { display: grid; gap: 2px; font-size: 12px; } .sl { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.sl .sess { align-self: center; } .sl b { font-weight: 600; white-space: nowrap; } .sl .sdo { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sl .sdo.w { color: var(--warn); } .sl.idle { color: var(--faint); } .sl.idle .sess span { background: var(--todo); }
+.git { font-variant-numeric: tabular-nums; white-space: nowrap; cursor: help; border-bottom: 1px dotted var(--faint); } .git.warn { color: var(--warn); }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
 .legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
@@ -206,16 +236,44 @@ function nowCell(p) {
   return '<span class="empty">—</span>';
 }
 const first = (t, n) => short(String(t || '').split('·')[0].trim(), n);
-function chips(p) {
+// One line per working or waiting session (dot · lane · what it does / waits on); idle ones grouped on one line.
+function chips(p, n) {
   const s = p.x.sessions;
   if (!s.length) return '';
-  const pre = new RegExp('^' + p.code + '-', 'i');
-  return '<div class="chips">' + s.map((z) => '<span class="chip" title="' + esc(z.name + ': ' + z.status + ' (' + z.where + ')') + '"><span class="sess"><span class="' + esc(z.status) + '"></span></span>' + esc(z.name.replace(pre, '').replace(/-[A-Z][a-z]+$/, '')) + '</span>').join('') + '</div>';
+  n = n || 44;
+  const tip = (z) => z.name + ': ' + z.status + ' (' + z.where + ')' + (z.now ? '\n' + z.now + ' [' + z.now_src + ']' : '') + (z.stale ? '\n⚠ ' + z.stale : '');
+  const act = s.filter((z) => z.wait || z.stale || (z.status && z.status !== 'idle'));
+  const idle = s.filter((z) => act.indexOf(z) < 0);
+  const word = { busy: 'working', shell: 'running a command', waiting: 'waiting for input' };
+  const label = (z) => /^[a-z0-9]+-[A-Z]/.test(z.lane) ? z.lane : 'session ' + z.lane.replace(/^.*-/, '');
+  const lines = act.map((z) => '<div class="sl" title="' + esc(tip(z)) + '"><span class="sess"><span class="' + (z.wait ? 'waiting' : esc(z.status)) + '"></span></span><b>' + esc(label(z)) + '</b>' +
+    (z.stale ? '<span class="tag stale">⚠ ' + esc((/\((\d+ min)/.exec(z.stale) || [, 'stale'])[1]) + '</span>' : '') +
+    '<span class="sdo' + (z.wait ? ' w' : '') + '">' + esc(short(z.now || word[z.status] || z.status, n)) + '</span></div>');
+  if (idle.length) {
+    const named = idle.filter((z) => /^[a-z0-9]+-[A-Z]/.test(z.lane)).map((z) => z.lane.replace(/-[A-Z][a-z]+$/, ''));
+    lines.push('<div class="sl idle" title="' + esc(idle.map(tip).join('\n\n')) + '"><span class="sess"><span></span></span>' + idle.length + ' idle' + (named.length ? ': ' + esc(named.join(', ')) : '') + '</div>');
+  }
+  return '<div class="slist">' + lines.join('') + '</div>';
 }
 function runCell(p) {
   const c = chips(p);
-  if (!p.run_state) return c || '<span class="empty">no run</span>';
-  return c + '<div class="sub" title="' + esc(p.run_state) + '">' + esc(short(p.run_title, 34)) + ' · ' + esc(first(p.run_state, 40)) + '</div>';
+  if (!p.run_state) return c || '<span class="empty">no live sessions</span>';
+  return '<div class="sub" title="' + esc(p.run_state) + '">' + esc(short(p.run_title, 34)) + ' · ' + esc(first(p.run_state, 40)) + '</div>' + (c || '<span class="empty">no live sessions</span>');
+}
+// Git cell: last commit time only (HH:MM today, MM-DD older); ⚠ when much is uncommitted or the clone is behind.
+// Everything else goes into a plain-language tooltip.
+function gitCell(p) {
+  const d = parse(p.last_commit), today = d && d.toDateString() === new Date().toDateString();
+  const t = !d ? '—' : today ? p.last_commit.slice(11, 16) : p.last_commit.slice(5, 10);
+  const warn = (p.dirty || 0) >= 20 || p.source === 'upstream';
+  const note = [
+    d ? 'Last commit ' + (today ? 'today ' : '') + p.last_commit.replace('T', ' ') + ' (' + ago(p.last_commit) + ' ago) on ' + p.branch + ':' : 'No commits found.',
+    p.last_commit_msg ? '"' + p.last_commit_msg + '"' : '',
+    (p.commits_7d || 0) + ' commits in the last 7 days.',
+    p.dirty ? p.dirty + ' file' + (p.dirty > 1 ? 's' : '') + ' changed but not committed' + (p.dirty >= 20 ? ': check before a machine move.' : '.') : 'Nothing uncommitted.',
+    p.source === 'upstream' ? 'The clone on this PC is ' + p.behind + ' commits behind: shown from GitHub.' : ''
+  ].filter(Boolean).join('\n');
+  return '<span class="git' + (warn ? ' warn' : '') + '" title="' + esc(note) + '">' + esc(t) + (warn ? ' ⚠' : '') + '</span>';
 }
 function flags(p) {
   const f = p.x.stale.map((s) => '<span class="tag stale" title="' + esc(s) + '">⚠ stale</span>');
@@ -238,11 +296,11 @@ function dash() {
     '<div class="box blocked' + (blk.length ? ' has' : '') + '"><h2>⛔ Blocked (' + blk.length + ')</h2>' + (blk.join('') || '<div class="ok">Nothing blocked ✓</div>') + '</div>' +
     '</section>' +
     (stale.length ? '<div class="warnline">⚠ Possibly stale: ' + stale.map(esc).join(' · ') + '</div>' : '') +
-    '<table class="ptable"><thead><tr><th style="width:150px">Project</th><th style="width:330px">Roadmap / plan</th><th>Now</th><th class="hide-s" style="width:250px">Run · sessions</th><th class="hide-s" style="width:170px">Git</th></tr></thead><tbody>' +
+    '<table class="ptable"><thead><tr><th style="width:150px">Project</th><th style="width:330px">Roadmap / plan</th><th>Now</th><th class="hide-s" style="width:340px">Run · sessions</th><th style="width:64px">Git</th></tr></thead><tbody>' +
     D.projects.map((p) => '<tr class="p" onclick="go(\'' + p.code + '\')">' +
       '<td><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div>' + flags(p) + '</td>' +
       '<td>' + steps(p) + '</td><td>' + nowCell(p) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
-      '<td class="hide-s"><div>' + esc(ago(p.last_commit)) + ' ago</div><div class="sub" title="' + esc(p.last_commit_msg) + '">' + esc(short(p.last_commit_msg, 46)) + '</div><div class="sub">' + (p.commits_7d || 0) + ' / 7 d' + (p.dirty ? ' · ' + p.dirty + ' uncommitted' : '') + '</div></td></tr>').join('') +
+      '<td>' + gitCell(p) + '</td></tr>').join('') +
     '</tbody></table>' +
     '<div class="legend"><span><span class="s done"><i></i></span>done</span><span><span class="s doing"><i></i></span>doing / running</span><span><span class="s"><i></i></span>todo</span><span><span class="s blocked"><i></i></span>blocked</span><span><span class="s deferred"><i></i></span>deferred</span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a row for the project</span></div>';
 }
@@ -267,7 +325,7 @@ function project(code) {
   }
   const lanes = D.board.filter((r) => r.project === code && r.section === 'lanes');
   const run = '<div class="box"><h2>Run' + (p.run_title ? ' · ' + esc(p.run_title) : '') + (p.board_updated ? ' · status ' + esc(p.board_updated.slice(11) || p.board_updated) + ' (' + esc(ago(p.board_updated)) + ' ago)' : '') + '</h2>' +
-    (chips(p) || '<div class="empty">no live sessions</div>') +
+    (chips(p, 90) || '<div class="empty">no live sessions</div>') +
     (p.run_state ? '<dl class="kv" style="margin-top:6px"><dt>State</dt><dd title="' + esc(p.run_state) + '">' + esc(first(p.run_state, 80)) + '</dd>' + (p.run_budget ? '<dt>Budget</dt><dd title="' + esc(p.run_budget) + '">' + esc(first(p.run_budget, 60)) + '</dd>' : '') + '</dl>' : '<div class="empty">No supervisor status file.</div>') +
     (lanes.length ? '<table class="dt" style="margin-top:8px"><thead><tr><th>Lane</th><th>State</th><th>Beat</th></tr></thead><tbody>' + lanes.map((r) => '<tr><td title="' + esc(r.name) + '">' + esc(short(r.name.split('·')[0].replace(/\(.*?\)/g, '').trim(), 22)) + '</td><td title="' + esc(r.state + (r.detail ? '\n' + r.detail : '')) + '">' + esc(first(r.state, 60)) + '</td><td class="sub">' + esc(r.heartbeat) + '</td></tr>').join('') + '</tbody></table>' : '') + '</div>';
   const commits = D.board.filter((r) => r.project === code && r.section === 'commits');
