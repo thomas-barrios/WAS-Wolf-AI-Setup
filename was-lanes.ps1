@@ -18,7 +18,8 @@ are skipped, so a lane never gets two clients.
                                                            # project's running lanes, VS Code ones (owner) included,
                                                            # (all idle, else refuses; -Force cuts them off) and reopen
                                                            # them as an even -Grid, each resuming the same session.
-                                                           # Run it from outside those lanes. -Only/-Exclude narrow it.
+                                                           # Run it from outside those lanes. -Exclude keeps lanes open;
+                                                           # -Only = which lanes reopen (-Only owner,supervisor shrinks the team).
 Grid order: owner, supervisor, then workers in lanes.json order; at most 5 columns, so a full team
 (owner + supervisor + 8 workers) is 2 rows of 5.
   pwsh -File ~/.claude/was-lanes.ps1 -List                 # print lane -> session id, open nothing
@@ -127,10 +128,13 @@ if ($Relayout) {
     if (-not $PSBoundParameters.ContainsKey('Window')) { $Window = "$Prj-Team" }
     # The whole team moves into the grid, the owner too: lanes running in VS Code are closed there as well
     # (close their VS Code tab afterwards). The session running this script is never closed (checked below).
+    # Closes: every running lane of the project except -Exclude. Reopens: -Only if given (running or not, so
+    # "-Only owner,supervisor" shrinks the team to those two), else the lanes it closed.
+    $keep = @(if ($Exclude) { Resolve-Lanes $Exclude })
     $term = @($live | Where-Object { $_.name } | Where-Object {
         $n = $_.name; $c = $Lanes.Keys | Where-Object { (Get-SessionName $_) -ieq $n } | Select-Object -First 1
-        $c -and $want -contains $c })
-    if (-not $term.Count) { "no $Prj lanes running in Windows Terminal; nothing to relayout"; return }
+        $c -and $keep -notcontains $c })
+    if (-not $term.Count -and -not $Only) { "no $Prj lanes running; nothing to relayout"; return }
     $busy = @($term | Where-Object { $_.status -ne 'idle' })
     if ($busy.Count -and -not $Force) {
         # 'shell' = a background command started by that session; it dies with the session
@@ -140,7 +144,7 @@ if ($Relayout) {
     for ($i = 0; $i -lt 12 -and $p; $i++) { $anc += [int]$p; $p = (Get-CimInstance Win32_Process -Filter "ProcessId=$p" -ErrorAction SilentlyContinue).ParentProcessId }
     $self = $term | Where-Object { $anc -contains [int]$_.pid }
     if ($self) { throw "run -Relayout from outside the lanes: it would close $($self.name), which is running this script" }
-    $want = @($Lanes.Keys | Where-Object { $c = $_; $term | Where-Object { $_.name -ieq (Get-SessionName $c) } })
+    $want = if ($Only) { @(Resolve-Lanes $Only | Where-Object { $keep -notcontains $_ }) } else { @($Lanes.Keys | Where-Object { $c = $_; $term | Where-Object { $_.name -ieq (Get-SessionName $c) } }) }
     $restart = @($busy | ForEach-Object name)   # their background commands die with them: told to restart on reopen
     foreach ($t in $term) { if ($t.sessionId) { $latest[$t.name] = @{ Id = $t.sessionId; At = Get-Date } } }   # reopen exactly the session that was running
     if ($DryRun) {
@@ -148,7 +152,9 @@ if ($Relayout) {
         $closing = @($term | ForEach-Object name)
     } else {
         $term | ForEach-Object { Stop-Process -Id ([int]$_.pid) -Force -ErrorAction SilentlyContinue }
-        foreach ($t in $term) { Wait-Process -Id ([int]$t.pid) -Timeout 15 -ErrorAction SilentlyContinue }
+        # wait until every closed lane is really gone (up to 30 s), or it would count as still running below
+        $until = (Get-Date).AddSeconds(30)
+        while ((Get-Date) -lt $until -and ($term | Where-Object { Get-Process -Id ([int]$_.pid) -ErrorAction SilentlyContinue })) { Start-Sleep -Milliseconds 500 }
         # Close the now-dead windows: a Windows Terminal window's title is its focused pane's title (the lane name)
         Add-Type -Namespace WasLanes -Name Win -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc f, IntPtr l);
