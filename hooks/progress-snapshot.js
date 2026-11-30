@@ -48,6 +48,16 @@ function loadConfig(file = CONFIG) {
   if (!file) throw new Error('No progress-projects.json in ~/.claude or the WAS repo');
   const c = readJson(file, null);
   if (!c || !Array.isArray(c.projects)) throw new Error(`Bad config ${file}`);
+  // Machines keep repos in different places (Note5 C:\Projects, DCS4 D:\Projects): first root that exists wins,
+  // and each relative dir (or one of its "alt" names) is resolved to an absolute path that has a .git.
+  const roots = [c.root, ...(c.roots || []), 'C:\\Projects', 'D:\\Projects'].filter(Boolean);
+  c.root = roots.find((r) => fs.existsSync(r)) || c.root;
+  for (const p of c.projects) {
+    if (!p.dir || path.isAbsolute(p.dir)) continue;
+    const hit = roots.flatMap((r) => [p.dir, ...(p.alt || [])].map((d) => path.join(r, d)))
+      .find((d) => fs.existsSync(path.join(d, '.git')));
+    if (hit) p.dir = hit;
+  }
   return c;
 }
 

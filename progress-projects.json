@@ -4,7 +4,7 @@
   "projects": [
     { "code": "WAS", "name": "Wolf AI Setup", "dir": "WAS-Wolf-AI-Setup" },
     { "code": "GTM", "name": "GTM Strategy & Execution", "dir": "GTM-Strategy-Execution" },
-    { "code": "SFL", "name": "SFL Apex", "dir": "SFL-Apex" },
+    { "code": "SFL", "name": "SFL Apex", "dir": "SFL-Apex", "alt": ["SLF-Apex"] },
     { "code": "KAS", "name": "Knowledge Assimilation", "dir": "KAS-Knowledge-Assimilation" },
     { "code": "ROI", "name": "ROI Investments", "dir": "ROI-Investments" }
   ]
