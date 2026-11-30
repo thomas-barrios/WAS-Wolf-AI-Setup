@@ -70,3 +70,10 @@
 !/.claude/
 /.claude/*
 !/.claude/lanes.json
+# WAS team lanes: briefs and handoffs travel with the repo (teams run on DCS4, Note5 is the interface)
+!/.planning/
+/.planning/*
+!/.planning/prompts/
+/.planning/prompts/*
+!/.planning/prompts/*-brief.md
+!/.planning/handoff/
