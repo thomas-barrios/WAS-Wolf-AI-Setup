@@ -11,7 +11,7 @@ are skipped, so a lane never gets two clients.
   pwsh -File ~/.claude/was-lanes.ps1 -Repo D:\Projects\X   # another project
   pwsh -File ~/.claude/was-lanes.ps1 -Only bb,Diana        # some lanes (code, name, code-Name or PRJ-code-Name)
   pwsh -File ~/.claude/was-lanes.ps1 -Exclude board,sup    # leave lanes out (e.g. the ones that live in VS Code)
-  pwsh -File ~/.claude/was-lanes.ps1 -Grid                 # ONE window named after the project (-Window to override),
+  pwsh -File ~/.claude/was-lanes.ps1 -Grid                 # ONE window named <PRJ>-Team (-Window to override),
                                                            # lanes as evenly tiled panes (8 -> 4x2, 9 -> 3x3); if this
                                                            # project's lanes already run there, missing ones are added
   pwsh -File ~/.claude/was-lanes.ps1 -Relayout             # one terminal for the whole team, equal panes: close this
@@ -94,7 +94,7 @@ if (-not $DryRun) {
     New-Item -ItemType Directory -Force (Split-Path $Registry) | Out-Null
     $reg | ConvertTo-Json -Depth 5 | Set-Content $Registry -Encoding utf8
 }
-if (-not $Window) { $Window = if ($Grid) { $Prj } else { 'new' } }
+if (-not $Window) { $Window = if ($Grid) { "$Prj-Team" } else { 'new' } }
 
 # Transcript folder: the project path with ':', '\', '/', '.' turned into '-' (matched case-insensitively).
 $slug = $Repo -replace '[:\\/\.]', '-'
@@ -124,7 +124,7 @@ if ($Relayout) {
     # Windows Terminal cannot equalize or resize panes from outside, so: close this project's terminal lanes
     # and reopen them as an even grid. Each lane resumes its own transcript. VS Code lanes are not touched.
     $Grid = $true
-    if (-not $PSBoundParameters.ContainsKey('Window')) { $Window = $Prj }
+    if (-not $PSBoundParameters.ContainsKey('Window')) { $Window = "$Prj-Team" }
     # The whole team moves into the grid, the owner too: lanes running in VS Code are closed there as well
     # (close their VS Code tab afterwards). The session running this script is never closed (checked below).
     $term = @($live | Where-Object { $_.name } | Where-Object {
