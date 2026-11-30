@@ -205,6 +205,21 @@ foreach ($code in $want) {
 if ($List) { return }
 if (-not $panes.Count) { 'all lanes running'; return }
 
+# Workspace trust: a lane opened in a folder Claude Code has not been told to trust stops at the
+# "Is this a project you trust?" screen, so nothing would start. This script never answers that check for you:
+# it refuses to launch until the folder is trusted (key = the exact -d path, drive-letter case included).
+$trustKey = $Repo -replace '\\', '/'
+$trusted = $false
+try {
+    $cj = Get-Content (Join-Path $env:USERPROFILE '.claude.json') -Raw | ConvertFrom-Json -AsHashtable   # keys differ only by drive-letter case
+    $k = @($cj.projects.Keys) | Where-Object { $_ -ceq $trustKey } | Select-Object -First 1
+    $trusted = [bool]($k -and $cj.projects[$k].hasTrustDialogAccepted)
+} catch { }
+if (-not $trusted -and -not $DryRun) {
+    throw "Claude Code does not trust '$Repo' yet, so every lane would stop at the trust screen. Once, in a terminal: cd '$Repo'; claude   -> answer 'Yes, I trust this folder', type /exit, then run was-lanes again."
+}
+if (-not $trusted) { Write-Warning "'$Repo' is not trusted yet: a real launch would refuse (see the message without -DryRun)" }
+
 function Get-Frac($a, $b) { ([double]$a / $b).ToString('0.####', [Globalization.CultureInfo]::InvariantCulture) }
 $args_ = @('-w', $Window)
 $mode = 'tabs'
