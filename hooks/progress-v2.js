@@ -209,7 +209,7 @@ function runCell(p) {
 }
 function flags(p) {
   const f = p.x.stale.map((s) => '<span class="tag stale" title="' + esc(s) + '">⚠ stale</span>');
-  if (p.source === 'upstream') f.push('<span class="tag" title="This PC's clone is ' + p.behind + ' commits behind: shown from GitHub (origin), fetched every 5 min">from GitHub</span>');
+  if (p.source === 'upstream') f.push('<span class="tag" title="The clone on this PC is ' + p.behind + ' commits behind: shown from GitHub (origin), fetched every 5 min">from GitHub</span>');
   if (p.plan === 'no plan') f.push('<span class="tag stale">no plan</span>');
   return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
 }
