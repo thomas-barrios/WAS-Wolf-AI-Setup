@@ -153,6 +153,7 @@ table { width: 100%; border-collapse: collapse; }
 .sess { display: flex; gap: 3px; flex-wrap: wrap; } .sess span { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
 .sess span.busy, .sess span.shell { background: var(--run); } .sess span.waiting { background: var(--warn); }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+.sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
 .legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
 /* project view */
 .ph { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
@@ -234,7 +235,7 @@ function dash() {
       '<td>' + steps(p) + '</td><td>' + nowCell(p) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
       '<td class="hide-s"><div>' + esc(ago(p.last_commit)) + ' ago</div><div class="sub" title="' + esc(p.last_commit_msg) + '">' + esc(short(p.last_commit_msg, 46)) + '</div><div class="sub">' + (p.commits_7d || 0) + ' / 7 d' + (p.dirty ? ' · ' + p.dirty + ' uncommitted' : '') + '</div></td></tr>').join('') +
     '</tbody></table>' +
-    '<div class="legend"><span><span class="s done"><i></i></span>done</span><span><span class="s doing"><i></i></span>doing / running</span><span><span class="s"><i></i></span>todo</span><span><span class="s blocked"><i></i></span>blocked</span><span><span class="s deferred"><i></i></span>deferred</span><span>● sessions: green idle · blue working · amber waiting</span><span>click a row for the project</span></div>';
+    '<div class="legend"><span><span class="s done"><i></i></span>done</span><span><span class="s doing"><i></i></span>doing / running</span><span><span class="s"><i></i></span>todo</span><span><span class="s blocked"><i></i></span>blocked</span><span><span class="s deferred"><i></i></span>deferred</span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a row for the project</span></div>';
 }
 function project(code) {
   const p = D.projects.find((x) => x.code === code);
