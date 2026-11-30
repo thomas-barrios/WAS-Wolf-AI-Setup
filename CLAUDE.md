@@ -28,6 +28,10 @@
 
 - Anything over ~10 min (fetch, extract, classify, index, render): start detached with `Start-Process` (log to a file) or a scheduled task, never `run_in_background`, so closing VS Code or a session cannot kill it.
 
+## Plans
+
+- Every project is GSD (`.planning/ROADMAP.md` / `STATE.md`) or else plan-lite (root `PLAN.md`, steps table with a `Status` column: `todo` / `doing` / `blocked` / `done <date> <commit>`). Re-read the plan before any major decision; whoever passes a step's "Done when" updates its Status (and sets the next step to `doing`).
+
 ## Project conventions (opt-in)
 
 - **Session export**: a project with a `data/sessions/` folder gets its transcripts, subagents, background-task output and auto-memory exported there as Markdown by the global Stop hook (`~/.claude/hooks/export-sessions.js`). Create the folder to turn it on. Messages containing a line of `data/sessions/.redact` are left out.

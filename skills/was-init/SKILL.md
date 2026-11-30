@@ -49,11 +49,7 @@ Do not create `.planning/prompts/` or `.planning/handoff/` files; they come with
 | 1 | **<Short name>.** <What to do.> | <Checkable condition> | todo |
 ```
 
-  `Status` is `todo`, `doing`, `blocked` or `done <YYYY-MM-DD> <commit>`. Rows with an empty `#` are sub-rows, not steps. Optional: `NOTES.md` for findings (or the `write-analysis` skill), and a short `- [ ]` next-actions list under the current step for small items between runs. CLAUDE.md bullet:
-
-```
-*   **Plan**: `PLAN.md`. Re-read it before any major decision. Whoever passes a step's "Done when" sets its Status to `done <YYYY-MM-DD> <commit>` and the next step to `doing`.
-```
+  `Status` is `todo`, `doing`, `blocked` or `done <YYYY-MM-DD> <commit>`. Rows with an empty `#` are sub-rows, not steps. Optional: `NOTES.md` for findings (or the `write-analysis` skill), and a short `- [ ]` next-actions list under the current step for small items between runs. No project `CLAUDE.md` line is needed: the rule (re-read the plan, update Status when "Done when" passes) is in the global `~/.claude/CLAUDE.md` § Plans.
 
 Then add the project to `progress-projects.json` in the WAS repo (`{code, name, dir}`) so it shows on the progress board.
 
