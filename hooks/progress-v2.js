@@ -1,7 +1,7 @@
 // Shared WAS copy. Projects Progress v2 (local): served by progress-serve.js at /v2, data at /api/v2.
 // enrich(cfg, data) adds, per project, what the v2 page needs on top of progress-snapshot.js collect():
 //   x.needs[]     every item under "## Needs the user" in .planning/prompts/SUPERVISOR-STATUS.md
-//   x.blockers[]  lanes whose state says blocked, a non-empty "Blocker" column, PLAN.md steps marked blocked,
+//   x.blockers[]  lanes whose state starts with blocked / waiting on, a non-empty "Blocker" column, PLAN.md steps marked blocked,
 //                 GSD STATE status "blocked"
 //   x.stale[]     reasons the data may be out of date (status file > 90 min with an open run, GSD STATE
 //                 "executing" at 100 % or with no commits for 14 days, running lane heartbeat > 60 min)
@@ -70,10 +70,10 @@ function enrich(cfg, data) {
       const who = (r.name || '').split('·')[0].replace(/\(.*?\)/g, '').trim();
       const bm = /Blocker[^:]*:\s*([^·]+)/i.exec(r.detail || '');
       if (bm && !EMPTY.test(bm[1].trim()) && !/^none\b/i.test(bm[1].trim())) x.blockers.push({ who, text: clean(bm[1]).slice(0, 200) });
-      else if (/\bblock(ed|er|s)?\b/i.test(r.state || '')) {
-        const s = r.state; const i = s.search(/\bblock/i);
-        const a = Math.max(0, s.lastIndexOf('·', i) + 1); let b = s.indexOf('·', i); if (b < 0) b = s.length;
-        x.blockers.push({ who, text: clean(s.slice(a, b)).slice(0, 200) });
+      // Only a lane whose state IS blocked counts; "blocked" mentioned inside a done lane's notes (a test
+      // deferred to the final audit, a tester's summary) is not a blocker.
+      else if (/^\s*(blocked|stuck|waiting on|waits for)\b/i.test(r.state || '')) {
+        x.blockers.push({ who, text: clean(r.state).slice(0, 200) });
       }
       const hb = hhmmToday(r.heartbeat, now);
       if (hb && /\b(running|doing|working|in progress|transcrib|queue)\b/i.test(r.state || '') && !/^(done|closed)\b/i.test(r.state || '') && now - hb > 60 * 60e3) {
