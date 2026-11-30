@@ -62,7 +62,11 @@ function enrich(cfg, data) {
     for (const r of rowsBy(p.code, 'lanes')) {
       const who = (r.name || '').split('·')[0].replace(/\(.*?\)/g, '').trim();
       const bm = /Blocker[^:]*:\s*([^·]+)/i.exec(r.detail || '');
-      if (bm && !EMPTY.test(bm[1].trim()) && !/^none\b/i.test(bm[1].trim())) x.blockers.push({ who, text: clean(bm[1]).slice(0, 200) });
+      // "Blocker → who, next step" columns: only the part before "→" is the blocker ("— → next step" = none),
+      // and a done / closed / idle lane's column holds notes, not blockers.
+      const btxt = bm ? bm[1].split('→')[0].trim() : '';
+      const laneDone = /^\s*(done|closed|idle)\b/i.test(r.state || '');
+      if (bm && btxt && !EMPTY.test(btxt) && !/^none\b/i.test(btxt) && !laneDone) x.blockers.push({ who, text: clean(bm[1]).slice(0, 200) });
       // Only a lane whose state IS blocked counts; "blocked" mentioned inside a done lane's notes (a test
       // deferred to the final audit, a tester's summary) is not a blocker.
       else if (/^\s*(blocked|stuck|waiting on|waits for)\b/i.test(r.state || '')) {
