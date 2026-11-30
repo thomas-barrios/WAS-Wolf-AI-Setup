@@ -314,7 +314,7 @@ a.code { color: var(--fg); text-decoration: none; } a.code:hover { text-decorati
 .msgbox textarea { font: inherit; font-size: 13px; flex: 1 1 280px; min-height: 30px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); resize: vertical; }
 .msgbox textarea:focus { outline: none; border-color: var(--run); } .msgbox .lastr { flex-basis: 100%; }
 .thread { display: grid; gap: 3px; margin-bottom: 8px; font-size: 13px; } .tm.owner { color: var(--run); }
-.legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+.legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; text-align: center; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
 .legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
 /* project view */
