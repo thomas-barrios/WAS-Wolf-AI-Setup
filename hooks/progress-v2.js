@@ -50,7 +50,7 @@ function enrich(cfg, data) {
   for (const p of data.projects) {
     const cp = cfg.projects.find((x) => x.code === p.code) || {};
     const root = cp.dir ? (path.isAbsolute(cp.dir) ? cp.dir : path.join(cfg.root || 'C:\\Projects', cp.dir)) : null;
-    const x = { needs: [], blockers: [], stale: [], sessions: [], board_age_min: null };
+    const x = { needs: [], blockers: [], stale: [], sessions: [], msgs: [], replies: [], board_age_min: null };
     const txt = root ? read(path.join(root, '.planning', 'prompts', 'SUPERVISOR-STATUS.md')) : null;
     const upd = parseLocal(p.board_updated);
     if (upd) x.board_age_min = Math.round((now - upd) / 60000);
@@ -59,6 +59,9 @@ function enrich(cfg, data) {
     if (txt) x.needs = parseNeeds(txt, p.board_updated || '');
     const answers = root ? readAnswers(root) : [];
     for (const n of x.needs) n.answer = answers.filter((a) => a.id === n.id).pop() || null; // the latest answer wins
+    // messages the user wrote to the owner (USER-ANSWERS id MSG) and the owner's replies (OWNER-REPLIES.md)
+    x.msgs = answers.filter((a) => a.id === 'MSG').slice(-10).map((a) => ({ at: a.at, text: a.note }));
+    x.replies = root ? readReplies(root).slice(-10) : [];
     // The snapshot sets status "needs you" when the section has ANY text (notes, answered items too). The Project
     // column shows activity only; needs / blocked live in their own column. Recompute activity here.
     if (p.status === 'needs you') {
@@ -158,6 +161,12 @@ function readAnswers(root) {
   return t.split(/\r?\n/).map((l) => /^- (\d{4}-\d\d-\d\d \d\d:\d\d) · ([\w.-]+) · (.*?) · (open|done[^·]*?)(?: · q: (.*?))?(?: · note: (.*))?$/.exec(l))
     .filter(Boolean).map((m) => ({ at: m[1], id: m[2], choice: m[3], open: m[4] === 'open', state: m[4].trim(), note: m[6] || '' }));
 }
+// .planning/prompts/OWNER-REPLIES.md: the owner's answers to board messages, append-only, "- YYYY-MM-DD HH:MM · <text>"
+function readReplies(root) {
+  const t = read(path.join(root, '.planning', 'prompts', 'OWNER-REPLIES.md'));
+  if (!t) return [];
+  return t.split(/\r?\n/).map((l) => /^- (\d{4}-\d\d-\d\d \d\d:\d\d) · (.+)$/.exec(l)).filter(Boolean).map((m) => ({ at: m[1], text: clean(m[2]).slice(0, 500) }));
+}
 function answer(cfg, a) {
   const one = (s, n) => String(s || '').replace(/[\r\n]+/g, ' ').replace(/·/g, ',').trim().slice(0, n);
   const cp = (cfg.projects || []).find((x) => x.code === a.code);
@@ -175,7 +184,7 @@ function answer(cfg, a) {
     head = '# User answers from the progress board\n\nAppend-only. One line per click: time · item id · answer · open|done · q: question · note: free text.\n' +
       'The supervisor (or owner, with no run) acts on each open line, then replaces "open" with "done <sha or HH:MM>" and updates ## Needs the user.\n\n';
   }
-  const line = `- ${at} · ${a.id} · ${choice} · open · q: ${one(a.q, 140)}${a.note ? ' · note: ' + one(a.note, 600) : ''}\n`;
+  const line = `- ${at} · ${a.id} · ${choice} · open · q: ${one(a.q, 140)}${a.note ? ' · note: ' + one(a.note, a.id === 'MSG' ? 2000 : 600) : ''}\n`;
   fs.appendFileSync(f, head + line);
   return { at, file: f };
 }
@@ -286,6 +295,22 @@ table { width: 100%; border-collapse: collapse; }
 .lnk { font: inherit; font-size: 12px; background: none; border: 0; color: var(--run); cursor: pointer; padding: 0 4px; }
 .nerr { color: var(--bad); font-size: 12px; } .nerr:empty { display: none; }
 .blk { font-size: 12px; color: var(--warn); margin-top: 4px; } .stl { font-size: 12px; color: var(--warn); margin-top: 4px; }
+.toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.segs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg { font: inherit; font-size: 12px; padding: 3px 10px; border: 0; background: var(--panel); color: var(--muted); cursor: pointer; } .seg + .seg { border-left: 1px solid var(--line); }
+.seg.on { background: var(--fg); color: var(--bg); }
+.fchips { display: flex; gap: 4px; flex-wrap: wrap; }
+.fchip { font: inherit; font-size: 12px; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.fchip.on { border-color: var(--fg); color: var(--fg); font-weight: 600; } .fchip.t-needsyou { color: var(--bad); } .fchip.t-blocked { color: var(--warn); }
+.tscroll { overflow-x: auto; } .ptable.tt { table-layout: fixed; max-width: none; } .ptable.tt td { overflow: hidden; } .ptable.tt th.rh { width: 110px; vertical-align: top; padding-top: 10px; border-top: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; } .card.has { border-color: var(--bad); } .card.blk-has { border-color: var(--warn); }
+.csec { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; } .csec.nd.has, .csec.nd.blk-has { box-shadow: none; }
+.msgbox { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.msgbox select { font: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); }
+.msgbox textarea { font: inherit; font-size: 13px; flex: 1 1 280px; min-height: 30px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); resize: vertical; }
+.msgbox textarea:focus { outline: none; border-color: var(--run); } .msgbox .lastr { flex-basis: 100%; }
+.thread { display: grid; gap: 3px; margin-bottom: 8px; font-size: 13px; } .tm.owner { color: var(--run); }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
 .legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
@@ -313,7 +338,7 @@ const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, 
 const STATIC = !!window.PROGRESS_DATA; // single-file page written by progress-page.js: data baked in, no server
 const TOKEN = window.ANSWER_TOKEN || ''; // set by progress-serve.js; answers can only be sent from the served page
 const LIVE = 'http://127.0.0.1:7788/';
-const typing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest('.need') && /INPUT|TEXTAREA/.test(a.tagName) && a.value); };
+const typing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest('.need, .msgbox') && /INPUT|TEXTAREA/.test(a.tagName) && a.value); };
 async function load() {
   if (STATIC) { D = window.PROGRESS_DATA; err = D.error || null; render(); return; }
   try { const r = await fetch('/api/v2', { cache: 'no-store' }); D = await r.json(); err = D.error || null; lastOk = new Date(); }
@@ -470,15 +495,76 @@ function flags(p) {
   if (p.plan === 'no plan') f.push('<span class="tag stale">no plan</span>');
   return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
 }
+// Dashboard layouts (Table · Transposed · Cards) and a status filter; both remembered per browser (localStorage).
+const pref = (k, d) => { try { return localStorage.getItem('pb.' + k) || d; } catch { return d; } };
+const setPref = (k, v) => { try { localStorage.setItem('pb.' + k, v); } catch { /* private window: not remembered */ } };
+let layout = pref('layout', 'table');
+let filt = new Set(pref('filter', '').split(',').filter(Boolean));
+const tagsOf = (p) => [p.status.replace(/\s.*/, ''), pending(p) ? 'needs you' : '', p.x.blockers.length ? 'blocked' : ''].filter(Boolean);
+const shown = () => D.projects.filter((p) => !filt.size || tagsOf(p).some((t) => filt.has(t)));
+function setLayout(l) { layout = l; setPref('layout', l); render(); }
+function toggleFilt(t) { if (t === '*') filt.clear(); else if (filt.has(t)) filt.delete(t); else filt.add(t); setPref('filter', [...filt].join(',')); render(); }
+function toolbar() {
+  const all = ['needs you', 'blocked', 'running', 'active', 'quiet', 'idle'];
+  const count = (t) => D.projects.filter((p) => tagsOf(p).includes(t)).length;
+  const lay = [['table', 'Table'], ['transposed', 'Transposed'], ['cards', 'Cards']].map(([k, l]) => '<button class="seg' + (layout === k ? ' on' : '') + '" onclick="setLayout(\'' + k + '\')">' + l + '</button>').join('');
+  const chips = '<button class="fchip' + (!filt.size ? ' on' : '') + '" onclick="toggleFilt(\'*\')">all ' + D.projects.length + '</button>' +
+    all.filter((t) => count(t) || filt.has(t)).map((t) => '<button class="fchip' + (filt.has(t) ? ' on' : '') + ' t-' + t.replace(' ', '') + '" onclick="toggleFilt(\'' + t + '\')">' + t + ' ' + count(t) + '</button>').join('');
+  return '<div class="toolbar"><div class="segs">' + lay + '</div><div class="fchips">' + chips + '</div></div>';
+}
+// the four blocks every layout is made of
+const cProject = (p) => '<div class="go" onclick="go(\'' + p.code + '\')"><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div><div class="sub gitl">commit ' + gitCell(p) + '</div>' + flags(p) + '</div>';
+const cPlan = (p) => '<div class="go" onclick="go(\'' + p.code + '\')">' + planTable(p, 2) + '</div>';
+const ndCls = (p) => (pending(p) ? ' has' : p.x.blockers.length ? ' blk-has' : '');
+const NDH = '⚠ Needs you · ⛔ Blocked';
 function dash() {
-  const nN = D.projects.reduce((s, p) => s + pending(p), 0), nB = D.projects.reduce((s, p) => s + p.x.blockers.length, 0);
-  return '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>⚠ Needs you · ⛔ Blocked' + (nN || nB ? ' (' + nN + ' · ' + nB + ')' : '') + '</th></tr></thead><tbody>' +
-    D.projects.map((p) => '<tr class="p">' +
-      '<td class="go" onclick="go(\'' + p.code + '\')"><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div><div class="sub gitl">commit ' + gitCell(p) + '</div>' + flags(p) + '</td>' +
-      '<td class="go" onclick="go(\'' + p.code + '\')">' + planTable(p, 2) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
-      '<td class="nd' + (pending(p) ? ' has' : p.x.blockers.length ? ' blk-has' : '') + '">' + needsCell(p) + '</td></tr>').join('') +
-    '</tbody></table>' +
+  const ps = shown();
+  const nN = ps.reduce((s, p) => s + pending(p), 0), nB = ps.reduce((s, p) => s + p.x.blockers.length, 0);
+  const ndh = NDH + (nN || nB ? ' (' + nN + ' · ' + nB + ')' : '');
+  let body;
+  if (!ps.length) body = '<div class="box empty">No project matches the filter.</div>';
+  else if (layout === 'transposed') {
+    const row = (label, f, cls) => '<tr><th class="rh">' + label + '</th>' + ps.map((p) => '<td class="' + (cls ? cls(p) : '') + '">' + f(p) + '</td>').join('') + '</tr>';
+    body = '<div class="tscroll"><table class="ptable tt" style="width:' + (120 + ps.length * 380) + 'px"><colgroup><col style="width:120px">' + ps.map(() => '<col style="width:380px">').join('') + '</colgroup><tbody>' + row('Project', cProject) + row('Roadmap / plan', cPlan) + row('Run · sessions', runCell) + row(ndh, (p) => needsCell(p), (p) => 'nd' + ndCls(p)) + '</tbody></table></div>';
+  } else if (layout === 'cards') {
+    body = '<div class="cards">' + ps.map((p) => '<div class="card' + ndCls(p) + '">' + cProject(p) +
+      ((pending(p) || p.x.blockers.length || p.x.needs.length) ? '<div class="csec nd' + ndCls(p) + '"><div class="ptitle">' + NDH + '</div>' + needsCell(p) + '</div>' : '') +
+      '<div class="csec">' + cPlan(p) + '</div><div class="csec"><div class="ptitle">Run · sessions</div>' + runCell(p) + '</div></div>').join('') + '</div>';
+  } else {
+    body = '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>' + ndh + '</th></tr></thead><tbody>' +
+      ps.map((p) => '<tr class="p"><td>' + cProject(p) + '</td><td>' + cPlan(p) + '</td><td class="hide-s">' + runCell(p) + '</td><td class="nd' + ndCls(p) + '">' + needsCell(p) + '</td></tr>').join('') + '</tbody></table>';
+  }
+  return toolbar() + composer(null) + body +
     '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project or its plan for the full view</span></div>';
+}
+// Messages to owners: one line in the project's USER-ANSWERS.md (id MSG); the owner's answers-watch wakes it, it
+// answers in .planning/prompts/OWNER-REPLIES.md, shown here. code null = the dashboard composer (pick a project or all).
+let msgTo = pref('msgTo', '*');
+function thread(p, n) {
+  const t = [...p.x.msgs.map((m) => ({ at: m.at, who: 'you', text: m.text })), ...p.x.replies.map((r) => ({ at: r.at, who: 'owner', text: r.text }))]
+    .sort((a, b) => (a.at < b.at ? -1 : 1)).slice(-n);
+  return t.length ? '<div class="thread">' + t.map((m) => '<div class="tm ' + m.who + '"><span class="sub">' + esc(m.at.slice(5)) + ' ' + m.who + '</span> ' + esc(m.text) + '</div>').join('') + '</div>' : '';
+}
+function composer(code) {
+  const dis = STATIC ? ' disabled' : '';
+  const sel = code ? '' : '<select id="msg-to" onchange="msgTo=this.value;setPref(\'msgTo\',this.value)"' + dis + '><option value="*"' + (msgTo === '*' ? ' selected' : '') + '>all owners</option>' + D.projects.map((p) => '<option value="' + p.code + '"' + (msgTo === p.code ? ' selected' : '') + '>' + p.code + ' owner</option>').join('') + '</select>';
+  const last = !code ? D.projects.map((p) => (p.x.replies.length ? { p, r: p.x.replies[p.x.replies.length - 1] } : null)).filter(Boolean).sort((a, b) => (a.r.at < b.r.at ? 1 : -1))[0] : null;
+  return '<div class="msgbox">' + sel + '<textarea id="msg-' + (code || 'all') + '" rows="1"' + dis + ' placeholder="Message to ' + (code ? code + ' owner' : 'the owner(s)') + '… (Ctrl+Enter sends)" onkeydown="if(event.key===\'Enter\'&&(event.ctrlKey||event.metaKey))sendMsg(' + (code ? '\'' + code + '\'' : 'null') + ')"></textarea><button class="pill def"' + dis + ' onclick="sendMsg(' + (code ? '\'' + code + '\'' : 'null') + ')">Send</button>' +
+    '<span class="nerr" id="msg-e-' + (code || 'all') + '"></span>' + (last ? '<span class="sub lastr" title="' + esc(last.r.text) + '">last reply: ' + last.p.code + ' owner ' + esc(ago(last.r.at)) + ' ago: ' + esc(short(last.r.text, 70)) + '</span>' : '') + '</div>';
+}
+async function sendMsg(code) {
+  const box = document.getElementById('msg-' + (code || 'all')), e = document.getElementById('msg-e-' + (code || 'all'));
+  const text = (box && box.value || '').trim();
+  if (!text) return;
+  const to = code ? [code] : msgTo === '*' ? D.projects.map((p) => p.code) : [msgTo];
+  try {
+    for (const c of to) {
+      const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: c, id: 'MSG', q: 'message to the owner', kind: 'message', choice: 'message', note: text }) });
+      const j = await r.json();
+      if (!r.ok || j.error) throw new Error(c + ': ' + (j.error || r.status));
+    }
+    box.value = ''; if (e) e.textContent = ''; load();
+  } catch (x) { if (e) e.textContent = 'Not sent: ' + (x.message || x); }
 }
 function project(code) {
   const p = D.projects.find((x) => x.code === code);
@@ -495,7 +581,8 @@ function project(code) {
   const commits = D.board.filter((r) => r.project === code && r.section === 'commits');
   const gitb = '<div class="box"><h2>Git · ' + esc(p.branch) + ' · ' + (p.commits_7d || 0) + ' commits / 7 d · ' + (p.dirty || 0) + ' uncommitted</h2><table class="dt"><tbody>' +
     commits.slice(0, 6).map((c) => '<tr><td class="n">' + esc((c.start || '').slice(5).replace('T', ' ')) + '</td><td class="sub" style="white-space:nowrap">' + esc(c.lane) + '</td><td title="' + esc(c.name) + '">' + esc(short(c.name, 70)) + '</td></tr>').join('') + '</tbody></table></div>';
-  return head + needs + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
+  const owner = '<div class="box"><h2>Owner</h2>' + (thread(p, 8) || '<div class="empty">No messages yet.</div>') + composer(p.code) + '</div>';
+  return head + needs + owner + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
 }
 function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }

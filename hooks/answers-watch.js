@@ -6,6 +6,7 @@
 // Re-arm it when it expires (every 30 min). Output per answer:
 //   ANSWER KAS-D1: 14b — q: Fact check model for step 5 …
 //   ANSWER KAS-A2: do it — q: Note5: remove gpu.lock …          (to-do actions: do it · I'll do it · later · drop)
+//   MESSAGE to the owner: "…" — reply in .planning/prompts/OWNER-REPLIES.md   (the user wrote in the board's message box)
 //   [--project <dir>] (default: cwd)   [--every <s>] (default 3)   [--from-start] (also print lines already there)
 const fs = require('fs');
 const path = require('path');
@@ -32,6 +33,10 @@ function check() {
   for (const l of text.slice(0, cut).split(/\r?\n/)) {
     const m = LINE.exec(l);
     if (!m || m[4] !== 'open') continue;
+    if (m[2] === 'MSG') { // the user wrote to the owner from the board
+      console.log(`MESSAGE to the owner: "${m[6] || ''}" — reply in .planning/prompts/OWNER-REPLIES.md [${m[1]}, ${path.basename(ROOT)}]`);
+      continue;
+    }
     const ans = m[3] === 'other' ? `other: "${m[6] || ''}"` : m[3] + (m[6] ? ` (note: ${m[6]})` : '');
     console.log(`ANSWER ${m[2]}: ${ans} — q: ${(m[5] || '').slice(0, 120)} [${m[1]}, ${path.basename(ROOT)}]`);
   }
