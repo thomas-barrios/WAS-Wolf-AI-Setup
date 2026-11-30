@@ -34,7 +34,7 @@ function check() {
     const m = LINE.exec(l);
     if (!m || m[4] !== 'open') continue;
     if (m[2] === 'MSG') { // the user wrote to the owner from the board
-      console.log(`MESSAGE to the owner: "${m[6] || ''}" — reply in .planning/prompts/OWNER-REPLIES.md [${m[1]}, ${path.basename(ROOT)}]`);
+      console.log(`MESSAGE to the owner: "${m[6] || ''}" — reply in ONE line in .planning/prompts/OWNER-REPLIES.md [${m[1]}, ${path.basename(ROOT)}]`);
       continue;
     }
     const ans = m[3] === 'other' ? `other: "${m[6] || ''}"` : m[3] + (m[6] ? ` (note: ${m[6]})` : '');

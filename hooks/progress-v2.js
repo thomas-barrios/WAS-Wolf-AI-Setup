@@ -226,7 +226,7 @@ const PAGE = String.raw`<!doctype html>
   --ok:#5fb37f; --bad:#ef6b62; --warn:#e7a33b; --run:#7ea4f0; --todo:#4a4844; --badbg:#3a2422; --warnbg:#3a3020; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
-.wrap { max-width: 1600px; margin: 0 auto; padding: 12px 20px 20px; display: grid; gap: 12px; }
+.wrap { margin: 0; padding: 12px 20px 20px; display: grid; gap: 12px; }
 header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 h1 { font: 400 22px Georgia, serif; margin: 0; }
 .meta { color: var(--muted); font-size: 12px; } .meta a { color: inherit; }
@@ -302,8 +302,11 @@ table { width: 100%; border-collapse: collapse; }
 .fchips { display: flex; gap: 4px; flex-wrap: wrap; }
 .fchip { font: inherit; font-size: 12px; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
 .fchip.on { border-color: var(--fg); color: var(--fg); font-weight: 600; } .fchip.t-needsyou { color: var(--bad); } .fchip.t-blocked { color: var(--warn); }
-.tscroll { overflow-x: auto; } .ptable.tt { table-layout: fixed; max-width: none; } .ptable.tt td { overflow: hidden; } .ptable.tt th.rh { width: 110px; vertical-align: top; padding-top: 10px; border-top: 1px solid var(--line); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: start; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; align-items: stretch; }
+.card { display: flex; flex-direction: column; } .card .cmsg { margin-top: auto; }
+a.code { color: var(--fg); text-decoration: none; } a.code:hover { text-decoration: underline; } .pline { font-size: 12px; margin-top: 2px; } .ptl { margin-top: 2px; }
+.dt tr.fold a { color: var(--faint); } .talk { margin-top: 6px; display: grid; gap: 1px; } .tl { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tl.owner { color: var(--run); }
+.msgbox.sm textarea { flex-basis: 160px; font-size: 12px; min-height: 26px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; } .card.has { border-color: var(--bad); } .card.blk-has { border-color: var(--warn); }
 .csec { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; } .csec.nd.has, .csec.nd.blk-has { box-shadow: none; }
 .msgbox { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -356,25 +359,24 @@ function planRows(p) {
     const rows = ph.map((r) => ({ num: r.num, name: r.name, state: r.state, mark: r.state, tip: (r.start || '').slice(0, 10) + (r.end ? ' → ' + r.end.slice(0, 10) : ''), last: r.plans ? r.plans_done + '/' + r.plans : '' }));
     if (p.phase && !ph.some((r) => String(r.num) === String(p.phase))) // ROADMAP rows the collector missed: show the current phase anyway
       rows.push({ num: p.phase, name: p.phase_name || '', state: 'running', mark: String(p.gsd_status || 'current').replace(/_/g, ' '), tip: 'not in the parsed roadmap rows', last: '' });
-    return { rows, head: ['#', 'Phase', 'Status', 'Plans'], title: 'Roadmap · ' + (p.milestone || 'GSD') + ' · phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + (p.plans_total ? ' · plans ' + p.plans_done + '/' + p.plans_total + ' (' + p.pct + ' %)' : '') };
+    return { rows, head: ['#', 'Phase', 'Status', 'Plans'], short: (p.milestone || 'GSD').replace(/\s*milestone$/i, '') + ' · phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + (p.plans_total ? ' · plans ' + p.plans_done + '/' + p.plans_total + ' (' + p.pct + ' %)' : ''), title: 'Roadmap · ' + (p.milestone || 'GSD') + ' · phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + (p.plans_total ? ' · plans ' + p.plans_done + '/' + p.plans_total + ' (' + p.pct + ' %)' : '') };
   }
   const st = D.board.filter((x) => x.project === p.code && x.section === 'plan');
   return { rows: st.map((r) => ({ num: r.num, name: r.name, state: r.state, mark: r.state === 'done' ? '✓ ' + (r.start || '').slice(5) : r.state, tip: r.lane || '', last: r.end || '', lastTip: r.end })),
-    head: ['#', 'Step', 'Status', 'Done when'], title: 'Plan · PLAN.md · ' + (st.length ? p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)' : 'no Status table') };
+    head: ['#', 'Step', 'Status', 'Done when'], short: st.length ? 'plan ' + p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)' : 'no plan Status', title: 'Plan · PLAN.md · ' + (st.length ? p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)' : 'no Status table') };
 }
-function planTable(p, win) {
+function planTable(p, win, noTitle) {
   const t = planRows(p), rows = t.rows;
-  if (!rows.length) return '<div class="ptitle">' + esc(t.title) + '</div><div class="empty">' + (p.kind && p.kind.startsWith('gsd') ? 'No roadmap rows.' : 'Add a Status column to PLAN.md (plan-lite).') + '</div>';
+  if (!rows.length) return (noTitle ? '' : '<div class="ptitle">' + esc(t.title) + '</div>') + '<div class="empty">' + (p.kind && p.kind.startsWith('gsd') ? 'No roadmap rows.' : 'Add a Status column to PLAN.md (plan-lite).') + '</div>';
   let cur = rows.findIndex((r) => /^(doing|running|active|blocked)$/.test(r.state));
   if (cur < 0) cur = rows.findIndex((r) => r.state !== 'done' && r.state !== 'deferred');
   if (cur < 0) cur = rows.length - 1;
   const lo = win == null ? 0 : Math.max(0, cur - win), hi = win == null ? rows.length - 1 : Math.min(rows.length - 1, cur + win);
-  const fold = (rs, word) => { const n = rs.length, d = rs.filter((r) => r.state === 'done').length; return '<tr class="fold"><td class="n">…</td><td colspan="3">' + n + ' ' + (word === 'before' && d === n ? 'done' : word === 'before' ? 'earlier (' + d + ' done)' : 'more') + '</td></tr>'; };
-  const lastW = win == null ? 70 : 44;
+  const fold = (rs, word) => { const n = rs.length, d = rs.filter((r) => r.state === 'done').length; const lbl = n + ' ' + (word === 'before' && d === n ? 'done' : word === 'before' ? 'earlier (' + d + ' done)' : 'more'); return '<tr class="fold"><td class="n">…</td><td colspan="2">' + (win == null ? lbl : '<a href="#' + p.code + '">' + lbl + '</a>') + '</td></tr>'; };
   const body = (lo > 0 ? fold(rows.slice(0, lo), 'before') : '') +
-    rows.slice(lo, hi + 1).map((r, i) => '<tr' + (lo + i === cur ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + esc(r.state) + '" title="' + esc(r.tip) + '">' + esc(r.mark) + '</span></td><td class="sub" title="' + esc(r.lastTip || '') + '">' + esc(short(r.last, lastW)) + '</td></tr>').join('') +
+    rows.slice(lo, hi + 1).map((r, i) => '<tr' + (lo + i === cur ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td title="' + esc(r.lastTip ? 'done when: ' + r.lastTip : r.last ? 'plans ' + r.last : '') + '">' + esc(r.name) + (r.lastTip || !r.last ? '' : ' <span class="sub">' + esc(r.last) + '</span>') + '</td><td><span class="mark ' + esc(r.state) + '" title="' + esc(r.tip) + '">' + esc(r.mark) + '</span></td></tr>').join('') +
     (hi < rows.length - 1 ? fold(rows.slice(hi + 1), 'after') : '');
-  return '<div class="ptitle">' + esc(t.title) + '</div><table class="dt"><thead><tr>' + t.head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
+  return (noTitle ? '' : '<div class="ptitle">' + esc(t.title) + '</div>') + '<table class="dt"><thead><tr>' + t.head.slice(0, 3).map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
 }
 
 // "Needs you". Decisions (items with options): title, option pills (★ = default), a small always-visible field for
@@ -471,8 +473,9 @@ function chips(p, n) {
 }
 function runCell(p) {
   const c = chips(p);
-  if (!p.run_state) return c || '<span class="empty">no live sessions</span>';
-  return '<div class="sub" title="' + esc(p.run_state) + '">' + esc(short(p.run_title, 34)) + ' · ' + esc(first(p.run_state, 40)) + '</div>' + (c || '<span class="empty">no live sessions</span>');
+  const rs = first(String(p.run_state || '').replace(/\(.*?\)/g, '').split(/[,;]/)[0], 28);
+  if (!rs) return c || '<span class="empty">no sessions</span>';
+  return '<div class="sub" title="' + esc((p.run_title ? p.run_title + ': ' : '') + p.run_state) + '">run: ' + esc(rs) + '</div>' + c;
 }
 // Git cell: last commit time only (HH:MM today, MM-DD older); ⚠ when much is uncommitted or the clone is behind.
 // Everything else goes into a plain-language tooltip.
@@ -495,71 +498,82 @@ function flags(p) {
   if (p.plan === 'no plan') f.push('<span class="tag stale">no plan</span>');
   return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
 }
-// Dashboard layouts (Table · Transposed · Cards) and a status filter; both remembered per browser (localStorage).
-const pref = (k, d) => { try { return localStorage.getItem('pb.' + k) || d; } catch { return d; } };
+// Dashboard: Table or Cards, a status filter and a project picker; all remembered per browser (localStorage).
+const pref = (k, d) => { try { const v = localStorage.getItem('pb.' + k); return v == null ? d : v; } catch { return d; } };
 const setPref = (k, v) => { try { localStorage.setItem('pb.' + k, v); } catch { /* private window: not remembered */ } };
-let layout = pref('layout', 'table');
+let layout = pref('layout', 'table'); if (layout !== 'cards') layout = 'table';
 let filt = new Set(pref('filter', '').split(',').filter(Boolean));
+let hidden = new Set(pref('hide', '').split(',').filter(Boolean)); // project codes the user switched off
 const tagsOf = (p) => [p.status.replace(/\s.*/, ''), pending(p) ? 'needs you' : '', p.x.blockers.length ? 'blocked' : ''].filter(Boolean);
-const shown = () => D.projects.filter((p) => !filt.size || tagsOf(p).some((t) => filt.has(t)));
+const shown = () => D.projects.filter((p) => !hidden.has(p.code) && (!filt.size || tagsOf(p).some((t) => filt.has(t))));
 function setLayout(l) { layout = l; setPref('layout', l); render(); }
 function toggleFilt(t) { if (t === '*') filt.clear(); else if (filt.has(t)) filt.delete(t); else filt.add(t); setPref('filter', [...filt].join(',')); render(); }
+function toggleProj(c) { if (c === '*') hidden.clear(); else if (hidden.has(c)) hidden.delete(c); else hidden.add(c); setPref('hide', [...hidden].join(',')); render(); }
 function toolbar() {
   const all = ['needs you', 'blocked', 'running', 'active', 'quiet', 'idle'];
-  const count = (t) => D.projects.filter((p) => tagsOf(p).includes(t)).length;
-  const lay = [['table', 'Table'], ['transposed', 'Transposed'], ['cards', 'Cards']].map(([k, l]) => '<button class="seg' + (layout === k ? ' on' : '') + '" onclick="setLayout(\'' + k + '\')">' + l + '</button>').join('');
-  const chips = '<button class="fchip' + (!filt.size ? ' on' : '') + '" onclick="toggleFilt(\'*\')">all ' + D.projects.length + '</button>' +
+  const count = (t) => D.projects.filter((p) => !hidden.has(p.code) && tagsOf(p).includes(t)).length;
+  const lay = [['table', 'Table'], ['cards', 'Cards']].map(([k, l]) => '<button class="seg' + (layout === k ? ' on' : '') + '" onclick="setLayout(\'' + k + '\')">' + l + '</button>').join('');
+  const chips = '<button class="fchip' + (!filt.size ? ' on' : '') + '" onclick="toggleFilt(\'*\')">any status</button>' +
     all.filter((t) => count(t) || filt.has(t)).map((t) => '<button class="fchip' + (filt.has(t) ? ' on' : '') + ' t-' + t.replace(' ', '') + '" onclick="toggleFilt(\'' + t + '\')">' + t + ' ' + count(t) + '</button>').join('');
-  return '<div class="toolbar"><div class="segs">' + lay + '</div><div class="fchips">' + chips + '</div></div>';
+  const projs = D.projects.map((p) => '<button class="fchip pj' + (hidden.has(p.code) ? '' : ' on') + '" title="' + esc(p.name) + ': click to ' + (hidden.has(p.code) ? 'show' : 'hide') + '" onclick="toggleProj(\'' + p.code + '\')">' + p.code + '</button>').join('') +
+    (hidden.size ? '<button class="lnk" onclick="toggleProj(\'*\')">show all</button>' : '');
+  return '<div class="toolbar"><div class="segs">' + lay + '</div><div class="fchips">' + projs + '</div><div class="fchips">' + chips + '</div></div>';
 }
-// the four blocks every layout is made of
-const cProject = (p) => '<div class="go" onclick="go(\'' + p.code + '\')"><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div><div class="sub gitl">commit ' + gitCell(p) + '</div>' + flags(p) + '</div>';
-const cPlan = (p) => '<div class="go" onclick="go(\'' + p.code + '\')">' + planTable(p, 2) + '</div>';
+// blocks shared by both layouts
+const link = (p) => '<a class="code" href="#' + p.code + '" title="open ' + esc(p.name) + '">' + p.code + '</a>';
+const cProject = (p) => '<div>' + link(p) + ' <span class="sub">' + esc(p.name) + '</span></div><div class="pline"><span class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</span> · commit ' + gitCell(p) + '</div>' +
+  '<div class="sub ptl" title="' + esc(planRows(p).title) + '">' + esc(planRows(p).short) + '</div>' + flags(p);
+const cPlan = (p) => planTable(p, 2, true);
 const ndCls = (p) => (pending(p) ? ' has' : p.x.blockers.length ? ' blk-has' : '');
 const NDH = '⚠ Needs you · ⛔ Blocked';
+// last message / reply with the owner, one line each
+function lastTalk(p) {
+  const m = p.x.msgs[p.x.msgs.length - 1], r = p.x.replies[p.x.replies.length - 1];
+  if (!m && !r) return '';
+  const ln = (who, x, cls) => '<div class="tl ' + cls + '" title="' + esc(x.at + ' ' + who + ': ' + x.text) + '"><span class="sub">' + who + ' ' + esc(ago(x.at)) + '</span> ' + esc(x.text) + '</div>';
+  const waiting = m && (!r || r.at < m.at);
+  return '<div class="talk">' + (m ? ln('you', m, 'you') : '') + (r && (!m || r.at >= m.at) ? ln('owner', r, 'owner') : waiting ? '<div class="tl sub">owner: no reply yet</div>' : '') + '</div>';
+}
 function dash() {
   const ps = shown();
   const nN = ps.reduce((s, p) => s + pending(p), 0), nB = ps.reduce((s, p) => s + p.x.blockers.length, 0);
   const ndh = NDH + (nN || nB ? ' (' + nN + ' · ' + nB + ')' : '');
   let body;
-  if (!ps.length) body = '<div class="box empty">No project matches the filter.</div>';
-  else if (layout === 'transposed') {
-    const row = (label, f, cls) => '<tr><th class="rh">' + label + '</th>' + ps.map((p) => '<td class="' + (cls ? cls(p) : '') + '">' + f(p) + '</td>').join('') + '</tr>';
-    body = '<div class="tscroll"><table class="ptable tt" style="width:' + (120 + ps.length * 380) + 'px"><colgroup><col style="width:120px">' + ps.map(() => '<col style="width:380px">').join('') + '</colgroup><tbody>' + row('Project', cProject) + row('Roadmap / plan', cPlan) + row('Run · sessions', runCell) + row(ndh, (p) => needsCell(p), (p) => 'nd' + ndCls(p)) + '</tbody></table></div>';
-  } else if (layout === 'cards') {
+  if (!ps.length) body = '<div class="box empty">No project matches. <button class="lnk" onclick="toggleProj(\'*\');toggleFilt(\'*\')">show all</button></div>';
+  else if (layout === 'cards') {
     body = '<div class="cards">' + ps.map((p) => '<div class="card' + ndCls(p) + '">' + cProject(p) +
       ((pending(p) || p.x.blockers.length || p.x.needs.length) ? '<div class="csec nd' + ndCls(p) + '"><div class="ptitle">' + NDH + '</div>' + needsCell(p) + '</div>' : '') +
-      '<div class="csec">' + cPlan(p) + '</div><div class="csec"><div class="ptitle">Run · sessions</div>' + runCell(p) + '</div></div>').join('') + '</div>';
+      '<div class="csec">' + cPlan(p) + '</div><div class="csec"><div class="ptitle">Run · sessions</div>' + runCell(p) + '</div>' +
+      '<div class="csec cmsg"><div class="ptitle">Owner</div>' + lastTalk(p) + composer(p.code, true) + '</div></div>').join('') + '</div>';
   } else {
-    body = '<table class="ptable"><thead><tr><th style="width:170px">Project</th><th style="width:34%">Roadmap / plan</th><th class="hide-s" style="width:22%">Run · sessions</th><th>' + ndh + '</th></tr></thead><tbody>' +
-      ps.map((p) => '<tr class="p"><td>' + cProject(p) + '</td><td>' + cPlan(p) + '</td><td class="hide-s">' + runCell(p) + '</td><td class="nd' + ndCls(p) + '">' + needsCell(p) + '</td></tr>').join('') + '</tbody></table>';
+    body = '<table class="ptable"><thead><tr><th style="width:200px">Project</th><th style="width:30%">Roadmap / plan</th><th class="hide-s" style="width:24%">Run · sessions · owner</th><th>' + ndh + '</th></tr></thead><tbody>' +
+      ps.map((p) => '<tr class="p"><td>' + cProject(p) + '</td><td>' + cPlan(p) + '</td><td class="hide-s">' + runCell(p) + lastTalk(p) + '</td><td class="nd' + ndCls(p) + '">' + needsCell(p) + '</td></tr>').join('') + '</tbody></table>';
   }
   return toolbar() + composer(null) + body +
-    '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project or its plan for the full view</span></div>';
+    '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project code for its page</span></div>';
 }
-// Messages to owners: one line in the project's USER-ANSWERS.md (id MSG); the owner's answers-watch wakes it, it
-// answers in .planning/prompts/OWNER-REPLIES.md, shown here. code null = the dashboard composer (pick a project or all).
+// Messages to owners: one line in the project's USER-ANSWERS.md (id MSG); the owner's answers-watch wakes it and it
+// replies in ONE line in .planning/prompts/OWNER-REPLIES.md, shown here. code null = the dashboard box (one or all).
 let msgTo = pref('msgTo', '*');
 function thread(p, n) {
   const t = [...p.x.msgs.map((m) => ({ at: m.at, who: 'you', text: m.text })), ...p.x.replies.map((r) => ({ at: r.at, who: 'owner', text: r.text }))]
     .sort((a, b) => (a.at < b.at ? -1 : 1)).slice(-n);
   return t.length ? '<div class="thread">' + t.map((m) => '<div class="tm ' + m.who + '"><span class="sub">' + esc(m.at.slice(5)) + ' ' + m.who + '</span> ' + esc(m.text) + '</div>').join('') + '</div>' : '';
 }
-function composer(code) {
-  const dis = STATIC ? ' disabled' : '';
+function composer(code, small) {
+  const dis = STATIC ? ' disabled' : '', id = code || 'all', arg = code ? '\'' + code + '\'' : 'null';
   const sel = code ? '' : '<select id="msg-to" onchange="msgTo=this.value;setPref(\'msgTo\',this.value)"' + dis + '><option value="*"' + (msgTo === '*' ? ' selected' : '') + '>all owners</option>' + D.projects.map((p) => '<option value="' + p.code + '"' + (msgTo === p.code ? ' selected' : '') + '>' + p.code + ' owner</option>').join('') + '</select>';
-  const last = !code ? D.projects.map((p) => (p.x.replies.length ? { p, r: p.x.replies[p.x.replies.length - 1] } : null)).filter(Boolean).sort((a, b) => (a.r.at < b.r.at ? 1 : -1))[0] : null;
-  return '<div class="msgbox">' + sel + '<textarea id="msg-' + (code || 'all') + '" rows="1"' + dis + ' placeholder="Message to ' + (code ? code + ' owner' : 'the owner(s)') + '… (Ctrl+Enter sends)" onkeydown="if(event.key===\'Enter\'&&(event.ctrlKey||event.metaKey))sendMsg(' + (code ? '\'' + code + '\'' : 'null') + ')"></textarea><button class="pill def"' + dis + ' onclick="sendMsg(' + (code ? '\'' + code + '\'' : 'null') + ')">Send</button>' +
-    '<span class="nerr" id="msg-e-' + (code || 'all') + '"></span>' + (last ? '<span class="sub lastr" title="' + esc(last.r.text) + '">last reply: ' + last.p.code + ' owner ' + esc(ago(last.r.at)) + ' ago: ' + esc(short(last.r.text, 70)) + '</span>' : '') + '</div>';
+  return '<div class="msgbox' + (small ? ' sm' : '') + '">' + sel + '<textarea id="msg-' + id + '" rows="1"' + dis + ' placeholder="' + (code ? 'Message to ' + code + ' owner' : 'Message to the owner(s)') + '… (Ctrl+Enter)" onkeydown="if(event.key===\'Enter\'&&(event.ctrlKey||event.metaKey))sendMsg(' + arg + ')"></textarea><button class="pill def"' + dis + ' onclick="sendMsg(' + arg + ')">Send</button>' +
+    '<span class="nerr" id="msg-e-' + id + '"></span></div>';
 }
 async function sendMsg(code) {
-  const box = document.getElementById('msg-' + (code || 'all')), e = document.getElementById('msg-e-' + (code || 'all'));
+  const id = code || 'all', box = document.getElementById('msg-' + id), e = document.getElementById('msg-e-' + id);
   const text = (box && box.value || '').trim();
   if (!text) return;
-  const to = code ? [code] : msgTo === '*' ? D.projects.map((p) => p.code) : [msgTo];
+  const to = code ? [code] : msgTo === '*' ? D.projects.filter((p) => !hidden.has(p.code)).map((p) => p.code) : [msgTo];
   try {
     for (const c of to) {
-      const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: c, id: 'MSG', q: 'message to the owner', kind: 'message', choice: 'message', note: text }) });
+      const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: c, id: 'MSG', q: 'message to the owner, reply in ONE line', kind: 'message', choice: 'message', note: text }) });
       const j = await r.json();
       if (!r.ok || j.error) throw new Error(c + ': ' + (j.error || r.status));
     }
@@ -588,7 +602,8 @@ function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
   const nNeeds = (p) => pending(p) + p.x.blockers.length;
   const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
-  const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms' + (STATIC ? ' (' + esc(ago(D.snapshot_at) || 'now') + ' ago) · file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ' · every 5 s') + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + (STATIC ? ' · <a href="' + LIVE + '" target="_blank">live page (answers) ↗</a>' : ' · <a href="/v1">v1</a>') + '</span>';
+  const metaTip = 'read ' + (D.snapshot_at || '').slice(11) + ' in ' + D.took_ms + ' ms' + (STATIC ? ', file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ', refresh every 5 s');
+  const meta = '<span class="meta" title="' + esc(metaTip) + '"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + esc((D.snapshot_at || '').slice(11)) + (STATIC ? ' · <a href="' + LIVE + '" target="_blank">live ↗</a>' : '') + '</span>';
   const y = window.scrollY;
   $('#app').innerHTML = '<header><h1>Projects progress</h1>' + meta + tabs + '</header>' + (view === 'dash' ? dash() : project(view));
   window.scrollTo(0, y);
