@@ -3,9 +3,10 @@
 // Same data as the artifact (progress-snapshot.js collect()), read live; the page polls every 5 s. No model, no upload.
 //   Start detached:  pwsh -File ~/.claude/progress-serve.ps1         (logs to ~/.claude/state/progress-serve.log)
 //   Direct:          node ~/.claude/hooks/progress-serve.js [--port 7788] [--config <file>]
-//   Endpoints:       /  (page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
+//   Endpoints:       /v2 (redesign: needs, blockers, roadmap, project tabs)  /  (page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
 const http = require('http');
 const snap = require('./progress-snapshot.js');
+const v2 = require('./progress-v2.js'); // /v2 page + /api/v2 (needs, blockers, stale flags, live sessions)
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
@@ -37,6 +38,17 @@ const server = http.createServer(async (req, res) => {
       const d = await data();
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify(d));
+    }
+    if (url === '/api/v2') {
+      const d = await data();
+      const cfg = snap.loadConfig(CONFIG);
+      const out = v2.enrich(cfg, JSON.parse(JSON.stringify(d)));
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+      return res.end(JSON.stringify(out));
+    }
+    if (url === '/v2') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+      return res.end(v2.PAGE);
     }
     if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
     if (url === '/' || url === '/index.html') {

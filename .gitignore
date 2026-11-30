@@ -63,6 +63,7 @@
 !/hooks/progress-snapshot.js
 !/skills/progress-board/
 !/hooks/progress-serve.js
+!/hooks/progress-v2.js
 !/progress-serve.ps1
 !/PLAN.md
 # This repo's own lane names (was-lanes.ps1)

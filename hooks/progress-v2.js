@@ -1,0 +1,279 @@
+// Shared WAS copy. Projects Progress v2 (local): served by progress-serve.js at /v2, data at /api/v2.
+// enrich(cfg, data) adds, per project, what the v2 page needs on top of progress-snapshot.js collect():
+//   x.needs[]     every item under "## Needs the user" in .planning/prompts/SUPERVISOR-STATUS.md
+//   x.blockers[]  lanes whose state says blocked, a non-empty "Blocker" column, PLAN.md steps marked blocked,
+//                 GSD STATE status "blocked"
+//   x.stale[]     reasons the data may be out of date (status file > 90 min with an open run, GSD STATE
+//                 "executing" at 100 % or with no commits for 14 days, running lane heartbeat > 60 min)
+//   x.sessions[]  live Claude sessions named <PRJ>-* (~/.claude/sessions/<pid>.json): name, status, where
+//   x.board_age_min  minutes since the status file's "updated" time
+// Reads only. No model, no upload.
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+
+const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
+const clean = (t) => String(t || '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '').trim();
+const EMPTY = /^(nothing|none|n\/a|—|-|–)?\.?$/i;
+
+function parseLocal(s) { // "2026-11-30 15:20" or "2026-11-30T15:20" → Date (local)
+  const m = /(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/.exec(s || '');
+  return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null;
+}
+function hhmmToday(s, now) { // "14:53" → Date today (yesterday if that would be > 1 h in the future)
+  const m = /^(\d{1,2}):(\d{2})$/.exec((s || '').trim());
+  if (!m) return null;
+  const d = new Date(now); d.setHours(+m[1], +m[2], 0, 0);
+  if (d - now > 3600e3) d.setDate(d.getDate() - 1);
+  return d;
+}
+
+function liveSessions() {
+  const dir = path.join(os.homedir(), '.claude', 'sessions');
+  let files = [];
+  try { files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')); } catch { return []; }
+  const out = [];
+  for (const f of files) {
+    let s; try { s = JSON.parse(read(path.join(dir, f))); } catch { continue; }
+    if (!s || !s.pid || !s.name) continue;
+    try { process.kill(s.pid, 0); } catch (e) { if (e.code !== 'EPERM') continue; }
+    out.push({ name: s.name, status: s.status || '', where: s.entrypoint === 'cli' ? 'terminal' : /vscode/.test(s.entrypoint || '') ? 'VS Code' : (s.entrypoint || ''), cwd: s.cwd || '' });
+  }
+  return out;
+}
+
+function enrich(cfg, data) {
+  const now = new Date();
+  const sessions = liveSessions();
+  const rowsBy = (code, section) => data.board.filter((r) => r.project === code && r.section === section);
+  for (const p of data.projects) {
+    const cp = cfg.projects.find((x) => x.code === p.code) || {};
+    const root = cp.dir ? (path.isAbsolute(cp.dir) ? cp.dir : path.join(cfg.root || 'C:\\Projects', cp.dir)) : null;
+    const x = { needs: [], blockers: [], stale: [], sessions: [], board_age_min: null };
+    const txt = root ? read(path.join(root, '.planning', 'prompts', 'SUPERVISOR-STATUS.md')) : null;
+    const upd = parseLocal(p.board_updated);
+    if (upd) x.board_age_min = Math.round((now - upd) / 60000);
+    const runOpen = p.run_state && !/\b(done|closed|finished|complete[d]?)\b/i.test(p.run_state);
+
+    if (txt) {
+      const sec = /^## Needs the user\s*\r?\n([\s\S]*?)(?:\r?\n## |$)/m.exec(txt);
+      if (sec) {
+        for (const l of sec[1].split(/\r?\n/)) {
+          if (!/^\s*([-*]|\d+\.)\s+/.test(l)) continue;
+          const t = clean(l.replace(/^\s*([-*]|\d+\.)\s+/, ''));
+          if (!t || EMPTY.test(t) || /^(nothing|none)\b/i.test(t)) continue;
+          x.needs.push({ text: t.slice(0, 300), since: p.board_updated || '' });
+        }
+      }
+    }
+    for (const r of rowsBy(p.code, 'lanes')) {
+      const who = (r.name || '').split('·')[0].replace(/\(.*?\)/g, '').trim();
+      const bm = /Blocker[^:]*:\s*([^·]+)/i.exec(r.detail || '');
+      if (bm && !EMPTY.test(bm[1].trim()) && !/^none\b/i.test(bm[1].trim())) x.blockers.push({ who, text: clean(bm[1]).slice(0, 200) });
+      else if (/\bblock(ed|er|s)?\b/i.test(r.state || '')) {
+        const s = r.state; const i = s.search(/\bblock/i);
+        const a = Math.max(0, s.lastIndexOf('·', i) + 1); let b = s.indexOf('·', i); if (b < 0) b = s.length;
+        x.blockers.push({ who, text: clean(s.slice(a, b)).slice(0, 200) });
+      }
+      const hb = hhmmToday(r.heartbeat, now);
+      if (hb && /\b(running|doing|working|in progress|transcrib|queue)\b/i.test(r.state || '') && !/^(done|closed)\b/i.test(r.state || '') && now - hb > 60 * 60e3) {
+        x.stale.push(`${who}: heartbeat ${r.heartbeat} (${Math.round((now - hb) / 60000)} min ago) while running`);
+      }
+    }
+    for (const s of rowsBy(p.code, 'plan')) if (s.state === 'blocked') x.blockers.push({ who: `step ${s.num}`, text: s.name });
+    if (/block/i.test(p.gsd_status || '')) x.blockers.push({ who: 'GSD', text: p.next || 'STATE status: blocked' });
+
+    if (upd && runOpen && x.board_age_min > 90) x.stale.push(`status file updated ${p.board_updated} (${fmtAge(x.board_age_min)} ago) while the run is open`);
+    if (upd && x.needs.length && x.board_age_min > 90) x.needs.forEach((n) => { n.stale = true; });
+    if (p.kind && p.kind.startsWith('gsd') && /exec/i.test(p.gsd_status || '')) {
+      if (p.pct === 100) x.stale.push('GSD STATE says executing at 100 %: close the phase or milestone');
+      const idle = p.last_commit ? (now - parseLocal(p.last_commit)) / 86400e3 : 999;
+      if (idle > 14) x.stale.push(`GSD STATE says executing, but no commits for ${Math.round(idle)} days`);
+    }
+    x.sessions = sessions.filter((s) => s.name.toUpperCase().startsWith(`${p.code.toUpperCase()}-`))
+      .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+    p.x = x;
+  }
+  return data;
+}
+const rank = (n) => (/-owner-/i.test(n) ? 0 : /-supervisor-/i.test(n) ? 1 : 2);
+const fmtAge = (m) => (m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`);
+
+const PAGE = String.raw`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects Progress v2</title>
+<style>
+:root { --bg:#f6f5f1; --panel:#fff; --fg:#1f1e1d; --muted:#6b6a66; --faint:#9a978f; --line:#e3e0d8; --row:#faf9f6;
+  --ok:#2f7d4f; --bad:#b3261e; --warn:#a86a00; --run:#3b6fd4; --todo:#c9c6be; --badbg:#fbeceb; --warnbg:#fbf3e2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1c1b1a; --panel:#252422; --fg:#ecebe7; --muted:#a3a19b; --faint:#77746e; --line:#3a3835; --row:#2a2927;
+  --ok:#5fb37f; --bad:#ef6b62; --warn:#e7a33b; --run:#7ea4f0; --todo:#4a4844; --badbg:#3a2422; --warnbg:#3a3020; } }
+:root[data-theme="dark"] { --bg:#1c1b1a; --panel:#252422; --fg:#ecebe7; --muted:#a3a19b; --faint:#77746e; --line:#3a3835; --row:#2a2927;
+  --ok:#5fb37f; --bad:#ef6b62; --warn:#e7a33b; --run:#7ea4f0; --todo:#4a4844; --badbg:#3a2422; --warnbg:#3a3020; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 12px 20px 20px; display: grid; gap: 12px; }
+header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+h1 { font: 400 22px Georgia, serif; margin: 0; }
+.meta { color: var(--muted); font-size: 12px; } .meta a { color: inherit; }
+.live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 5px; }
+.live.err { background: var(--bad); }
+nav { display: flex; gap: 2px; margin-left: auto; flex-wrap: wrap; }
+nav button { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 4px 10px; color: var(--muted); cursor: pointer; }
+nav button.on { color: var(--fg); border-bottom-color: var(--fg); font-weight: 600; }
+nav .n { display: inline-block; min-width: 16px; padding: 0 4px; margin-left: 4px; border-radius: 8px; background: var(--bad); color: #fff; font-size: 11px; line-height: 16px; text-align: center; }
+.alerts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.box h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+.box.needs.has { border-color: var(--bad); } .box.needs.has h2 { color: var(--bad); }
+.box.blocked.has { border-color: var(--warn); } .box.blocked.has h2 { color: var(--warn); }
+.item { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer; }
+.item:first-of-type { border-top: 0; } .item:hover .txt { text-decoration: underline; }
+.item .prj { font-weight: 600; } .item .txt { overflow-wrap: anywhere; } .item .age { color: var(--faint); font-size: 12px; white-space: nowrap; }
+.ok { color: var(--ok); }
+.tag { font-size: 11px; padding: 0 6px; border-radius: 8px; border: 1px solid currentColor; white-space: nowrap; }
+.tag.stale { color: var(--warn); }
+table { width: 100%; border-collapse: collapse; }
+.ptable { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.ptable th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.ptable td { padding: 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.ptable tr.p { cursor: pointer; } .ptable tr.p:hover td { background: var(--row); }
+.code { font: 400 20px Georgia, serif; line-height: 1; } .sub { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.st { font-size: 12px; white-space: nowrap; } .st::before { content: '●'; margin-right: 4px; }
+.st.running, .st.active { color: var(--run); } .st.needs { color: var(--bad); } .st.quiet, .st.idle, .st.missing { color: var(--faint); }
+.steps { display: flex; gap: 3px; flex-wrap: wrap; align-items: flex-end; }
+.s { display: grid; justify-items: center; gap: 2px; min-width: 18px; }
+.s i { display: block; width: 16px; height: 16px; border-radius: 4px; background: var(--todo); }
+.s.done i { background: var(--ok); } .s.doing i, .s.running i { background: var(--run); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--run); }
+.s.blocked i { background: var(--bad); } .s.deferred i, .s.backlog i { background: transparent; border: 1px dashed var(--todo); }
+.s b { font-size: 10px; font-weight: 400; color: var(--faint); max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.steps.many .s { min-width: 12px; } .steps.many .s i { width: 10px; height: 14px; border-radius: 2px; }
+.pct { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.now { font-weight: 600; } .when { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.flags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.sess { display: flex; gap: 3px; flex-wrap: wrap; } .sess span { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+.sess span.busy, .sess span.shell { background: var(--run); } .sess span.waiting { background: var(--warn); }
+.legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+.legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
+/* project view */
+.ph { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.ph .code { font-size: 28px; } .back { font: inherit; background: none; border: 0; color: var(--run); cursor: pointer; padding: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dt { width: 100%; } .dt th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+.dt td { padding: 5px 8px 5px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.dt tr.cur td { background: var(--row); } .dt td.n { color: var(--faint); width: 34px; white-space: nowrap; }
+.mark { font-weight: 600; white-space: nowrap; } .mark.done { color: var(--ok); } .mark.doing, .mark.running { color: var(--run); } .mark.blocked { color: var(--bad); } .mark.todo, .mark.planned { color: var(--faint); }
+.kv { display: grid; grid-template-columns: 90px 1fr; gap: 3px 10px; font-size: 13px; } .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+.empty { color: var(--faint); }
+.warnline { background: var(--warnbg); color: var(--warn); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+@media (max-width: 900px) { .alerts, .cols { grid-template-columns: 1fr; } .ptable .hide-s { display: none; } }
+</style></head><body><div class="wrap" id="app">Loading…</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let D = null, view = (location.hash || '#').slice(1) || 'dash', err = null, lastOk = null;
+const parse = (s) => { const m = /(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null; };
+const ago = (s) => { const d = parse(s); if (!d) return ''; const m = Math.round((Date.now() - d) / 60000); return m < 1 ? 'now' : m < 60 ? m + ' min' : m < 2880 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' d'; };
+const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+async function load() {
+  try { const r = await fetch('/api/v2', { cache: 'no-store' }); D = await r.json(); err = D.error || null; lastOk = new Date(); }
+  catch (e) { err = String(e); }
+  render();
+}
+window.addEventListener('hashchange', () => { view = (location.hash || '#').slice(1) || 'dash'; render(); });
+function go(v) { location.hash = v === 'dash' ? '' : v; }
+
+function steps(p) {
+  if (p.kind && p.kind.startsWith('gsd')) {
+    const ph = D.phases.filter((x) => x.project === p.code && x.state !== 'backlog');
+    const many = ph.length > 8;
+    return '<div class="steps' + (many ? ' many' : '') + '">' + ph.map((x) =>
+      '<span class="s ' + x.state + '" title="Phase ' + esc(x.num) + ': ' + esc(x.name) + ' (' + x.state + (x.plans ? ', ' + x.plans_done + '/' + x.plans + ' plans' : '') + ')"><i></i>' + (many ? '' : '<b>' + esc(short(x.name, 10)) + '</b>') + '</span>').join('') + '</div>' +
+      '<div class="pct">phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + (p.plans_total ? ' · plans ' + p.plans_done + '/' + p.plans_total + ' (' + p.pct + ' %)' : '') + '</div>';
+  }
+  const st = D.board.filter((x) => x.project === p.code && x.section === 'plan');
+  if (!st.length) return '<span class="tag stale">no plan</span>';
+  return '<div class="steps">' + st.map((x) => '<span class="s ' + x.state + '" title="' + esc(x.num + ' ' + x.name + ' (' + x.state + ')') + '"><i></i><b>' + esc(short(x.name.split(/\s+/)[0], 9)) + '</b></span>').join('') + '</div>' +
+    '<div class="pct">' + p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)</div>';
+}
+function nowCell(p) {
+  if (p.kind && p.kind.startsWith('gsd')) return '<div class="now">Phase ' + esc(p.phase) + ' ' + esc(p.phase_name) + '</div><div class="when">' + esc(p.gsd_status) + (p.next ? ' · ' + esc(short(p.next, 110)) : '') + '</div>';
+  if (p.plan_step) return '<div class="now">' + esc(p.plan_step) + ' <span class="mark ' + p.plan_step_state + '">' + esc(p.plan_step_state) + '</span></div>' + (p.plan_done_when ? '<div class="when">done when: ' + esc(short(p.plan_done_when, 110)) + '</div>' : '');
+  return '<span class="empty">—</span>';
+}
+function runCell(p) {
+  const s = p.x.sessions;
+  const dots = s.length ? '<div class="sess" title="' + esc(s.map((z) => z.name + ': ' + z.status + ' (' + z.where + ')').join('\n')) + '">' + s.map((z) => '<span class="' + esc(z.status) + '"></span>').join('') + '</div>' : '';
+  if (!p.run_state) return (dots ? dots + '<div class="sub">' + s.length + ' session' + (s.length > 1 ? 's' : '') + '</div>' : '<span class="empty">no run</span>');
+  return dots + '<div class="sub" title="' + esc(p.run_state) + '">' + esc(short(p.run_title, 40)) + '</div><div class="sub">' + esc(short(p.run_state, 70)) + '</div>';
+}
+function flags(p) {
+  const f = p.x.stale.map((s) => '<span class="tag stale" title="' + esc(s) + '">⚠ stale</span>');
+  if (p.plan === 'no plan') f.push('<span class="tag stale">no plan</span>');
+  return f.length ? '<div class="flags">' + f.join('') + '</div>' : '';
+}
+function alertItems(kind) {
+  const out = [];
+  for (const p of D.projects) {
+    if (kind === 'needs') p.x.needs.forEach((n) => out.push('<div class="item" onclick="go(\'' + p.code + '\')"><span class="prj">' + p.code + '</span><span class="txt">' + esc(n.text) + (n.stale ? ' <span class="tag stale" title="status file older than 90 min: may already be done">may be stale</span>' : '') + '</span><span class="age">' + esc(n.since ? ago(n.since) : '') + '</span></div>'));
+    if (kind === 'blocked') p.x.blockers.forEach((b) => out.push('<div class="item" onclick="go(\'' + p.code + '\')"><span class="prj">' + p.code + '</span><span class="txt"><b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</span><span class="age"></span></div>'));
+  }
+  return out;
+}
+function dash() {
+  const needs = alertItems('needs'), blk = alertItems('blocked'), stale = D.projects.flatMap((p) => p.x.stale.map((s) => p.code + ': ' + s));
+  return '<section class="alerts">' +
+    '<div class="box needs' + (needs.length ? ' has' : '') + '"><h2>⚠ Needs you (' + needs.length + ')</h2>' + (needs.join('') || '<div class="ok">Nothing needs you ✓</div>') + '</div>' +
+    '<div class="box blocked' + (blk.length ? ' has' : '') + '"><h2>⛔ Blocked (' + blk.length + ')</h2>' + (blk.join('') || '<div class="ok">Nothing blocked ✓</div>') + '</div>' +
+    '</section>' +
+    (stale.length ? '<div class="warnline">⚠ Possibly stale: ' + stale.map(esc).join(' · ') + '</div>' : '') +
+    '<table class="ptable"><thead><tr><th style="width:150px">Project</th><th style="width:330px">Roadmap / plan</th><th>Now</th><th class="hide-s" style="width:250px">Run · sessions</th><th class="hide-s" style="width:170px">Git</th></tr></thead><tbody>' +
+    D.projects.map((p) => '<tr class="p" onclick="go(\'' + p.code + '\')">' +
+      '<td><div class="code">' + p.code + '</div><div class="sub">' + esc(p.name) + '</div><div class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</div>' + flags(p) + '</td>' +
+      '<td>' + steps(p) + '</td><td>' + nowCell(p) + '</td><td class="hide-s">' + runCell(p) + '</td>' +
+      '<td class="hide-s"><div>' + esc(ago(p.last_commit)) + ' ago</div><div class="sub" title="' + esc(p.last_commit_msg) + '">' + esc(short(p.last_commit_msg, 46)) + '</div><div class="sub">' + (p.commits_7d || 0) + ' / 7 d' + (p.dirty ? ' · ' + p.dirty + ' uncommitted' : '') + '</div></td></tr>').join('') +
+    '</tbody></table>' +
+    '<div class="legend"><span><span class="s done"><i></i></span>done</span><span><span class="s doing"><i></i></span>doing / running</span><span><span class="s"><i></i></span>todo</span><span><span class="s blocked"><i></i></span>blocked</span><span><span class="s deferred"><i></i></span>deferred</span><span>● sessions: green idle · blue working · amber waiting</span><span>click a row for the project</span></div>';
+}
+function project(code) {
+  const p = D.projects.find((x) => x.code === code);
+  if (!p) return '<p>Unknown project ' + esc(code) + '</p>';
+  const x = p.x, gsd = p.kind && p.kind.startsWith('gsd');
+  const head = '<div class="ph"><button class="back" onclick="go(\'dash\')">← Dashboard</button><span class="code">' + p.code + '</span><span>' + esc(p.name) + '</span><span class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</span><span class="sub">' + esc(p.plan) + (p.run_state ? ' + run' : '') + '</span></div>';
+  const needs = '<div class="box needs' + (x.needs.length ? ' has' : '') + '"><h2>Needs you</h2>' + (x.needs.map((n) => '<div>• ' + esc(n.text) + (n.stale ? ' <span class="tag stale">may be stale</span>' : '') + '</div>').join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
+  const blk = '<div class="box blocked' + (x.blockers.length ? ' has' : '') + '"><h2>Blockers</h2>' + (x.blockers.map((b) => '<div>• <b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</div>').join('') || '<div class="ok">Nothing ✓</div>') + '</div>';
+  const stale = x.stale.length ? '<div class="warnline">⚠ ' + x.stale.map(esc).join('<br>⚠ ') + '</div>' : '';
+  let plan;
+  if (gsd) {
+    const ph = D.phases.filter((r) => r.project === code);
+    plan = '<div class="box"><h2>Roadmap · ' + esc(p.milestone || '') + ' · phase ' + (p.phases_done || 0) + '/' + (p.phases_total || 0) + '</h2><table class="dt"><thead><tr><th>#</th><th>Phase</th><th>Status</th><th>Plans</th><th>Dates</th></tr></thead><tbody>' +
+      ph.map((r) => '<tr' + (r.state === 'running' ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + r.state + '">' + esc(r.state) + '</span></td><td>' + (r.plans ? r.plans_done + '/' + r.plans : '') + '</td><td class="sub">' + esc((r.start || '').slice(0, 10)) + (r.end ? ' → ' + esc(r.end.slice(0, 10)) : '') + '</td></tr>').join('') + '</tbody></table>' +
+      '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(p.gsd_status) + '</dd><dt>Stopped at</dt><dd>' + esc(p.next) + '</dd></dl></div>';
+  } else {
+    const st = D.board.filter((r) => r.project === code && r.section === 'plan');
+    plan = '<div class="box"><h2>Plan · PLAN.md · ' + (st.length ? p.plan_steps_done + '/' + p.plan_steps_total + ' steps (' + p.plan_pct + ' %)' : 'no Status table') + '</h2>' + (st.length ? '<table class="dt"><thead><tr><th>#</th><th>Step</th><th>Status</th><th>Done when</th></tr></thead><tbody>' +
+      st.map((r) => '<tr' + (p.plan_step && p.plan_step.startsWith(r.num + ' ') ? ' class="cur"' : '') + '><td class="n">' + esc(r.num) + '</td><td>' + esc(r.name) + '</td><td><span class="mark ' + r.state + '">' + (r.state === 'done' ? '✓ ' : '') + esc(r.state) + '</span>' + (r.start ? '<div class="sub">' + esc(r.start) + ' ' + esc(r.lane) + '</div>' : '') + '</td><td class="sub">' + esc(r.end) + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">Add a Status column to PLAN.md (plan-lite).</div>') + '</div>';
+  }
+  const lanes = D.board.filter((r) => r.project === code && r.section === 'lanes');
+  const run = '<div class="box"><h2>Run' + (p.run_title ? ' · ' + esc(p.run_title) : '') + (p.board_updated ? ' · status ' + esc(p.board_updated.slice(11) || p.board_updated) + ' (' + esc(ago(p.board_updated)) + ' ago)' : '') + '</h2>' +
+    (p.run_state ? '<dl class="kv"><dt>State</dt><dd>' + esc(p.run_state) + '</dd>' + (p.run_last ? '<dt>Last</dt><dd>' + esc(p.run_last) + '</dd>' : '') + (p.run_budget ? '<dt>Budget</dt><dd>' + esc(p.run_budget) + '</dd>' : '') + '</dl>' : '<div class="empty">No supervisor status file.</div>') +
+    (lanes.length ? '<table class="dt" style="margin-top:8px"><thead><tr><th>Lane</th><th>State</th><th>Beat</th></tr></thead><tbody>' + lanes.map((r) => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.state) + (r.detail ? '<div class="sub">' + esc(r.detail) + '</div>' : '') + '</td><td class="sub">' + esc(r.heartbeat) + '</td></tr>').join('') + '</tbody></table>' : '') +
+    '<h2 style="margin-top:10px">Live sessions</h2>' + (x.sessions.length ? '<table class="dt"><tbody>' + x.sessions.map((s) => '<tr><td>' + esc(s.name) + '</td><td><span class="mark ' + (s.status === 'idle' ? 'done' : s.status === 'waiting' ? 'blocked' : 'doing') + '">' + esc(s.status) + '</span></td><td class="sub">' + esc(s.where) + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">none running</div>') + '</div>';
+  const commits = D.board.filter((r) => r.project === code && r.section === 'commits');
+  const gitb = '<div class="box"><h2>Git · ' + esc(p.branch) + ' · ' + (p.commits_7d || 0) + ' commits / 7 d · ' + (p.dirty || 0) + ' uncommitted</h2><table class="dt"><tbody>' +
+    commits.map((c) => '<tr><td class="n">' + esc((c.start || '').slice(5).replace('T', ' ')) + '</td><td class="sub" style="white-space:nowrap">' + esc(c.lane) + '</td><td>' + esc(c.name) + '</td></tr>').join('') + '</tbody></table></div>';
+  return head + '<section class="alerts">' + needs + blk + '</section>' + stale + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
+}
+function render() {
+  if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
+  const nNeeds = (p) => p.x.needs.length + p.x.blockers.length;
+  const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
+  const meta = '<span class="meta"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + 'read ' + esc((D.snapshot_at || '').slice(11)) + ' in ' + D.took_ms + ' ms · every 5 s' + (D.board_url ? ' · <a href="' + esc(D.board_url) + '" target="_blank">remote copy ↗</a>' : '') + ' · <a href="/">v1</a></span>';
+  const y = window.scrollY;
+  $('#app').innerHTML = '<header><h1>Projects progress</h1>' + meta + tabs + '</header>' + (view === 'dash' ? dash() : project(view));
+  window.scrollTo(0, y);
+}
+load(); setInterval(load, 5000);
+</script></body></html>`;
+
+module.exports = { enrich, PAGE };
