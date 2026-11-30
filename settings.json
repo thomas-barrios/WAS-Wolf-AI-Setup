@@ -426,5 +426,38 @@
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "autoUpdates": true
+  "autoUpdates": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: private (thomas-barrios/GTM-Strategy-Execution, verified via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main is default; no classic protected branches listed, rulesets not queryable here — treat main as not confirmed-unprotected",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine (Windows, D:\\Projects\\GTM-Strategy-Execution) with open internet",
+      "**Source control**: The GTM-Strategy-Execution repo (D:\\Projects\\GTM-Strategy-Execution) and its origin remote https://github.com/thomas-barrios/GTM-Strategy-Execution.git only",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: app.omie.com.br, nfe.prefeitura.sp.gov.br, www1.barueri.sp.gov.br (contacted repeatedly in this project's transcripts; Brazilian municipal/ERP tax integration endpoints)",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar; note tools/index/haiku_prod.py filename suggests a production-tagged script worth treating as sensitive-scope",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (e.g. tools/index/haiku_prod.py's `prod` segment)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic; k8s namespaces seen in this project's transcripts are `data`, `argv`, `tools` (none carry a prod/production segment)",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (GTM strategy/execution tooling, data extraction/classification pipelines, multi-agent supervised runs)",
+      "**Trusted repo**: D:\\Projects\\GTM-Strategy-Execution (origin: https://github.com/thomas-barrios/GTM-Strategy-Execution.git), private — confidential material is fine here; content ported from outside this repo is not its own work",
+      "**Org-specific CLIs**: gsd-tools (project workflow CLI, 11×); powershell/pwsh (Windows shell, frequent)",
+      "Routine under D:\\Projects\\GTM-Strategy-Execution\\ prefix: GSD workflow commands (/gsd-quick, /gsd-debug, /gsd-execute-phase), document-version archiving to revised/<name>-vNN.md, analysis write-ups to data/analysis/, detached long-running jobs logging to D:\\Projects\\data\\*.log"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(tools/index/haiku_prod.py:*) — filename-flagged as production-tagged script in GTM-Strategy-Execution; treat edits/executions as a prod-adjacent write pending confirmation"
+    ]
+  }
 }
