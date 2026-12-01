@@ -1,0 +1,13 @@
+{
+  "_about": "Model per session role (WAS-Decision12, user: 'restart on correct models, make this permanent and persistent on session starting'). Order: was-lanes -Model, then the project's .claude/lanes.json \"_models\", then roles here, then default. The top model only for lanes doing planning, root cause or design: set them in that project's \"_models\". Read by was-lanes.ps1 and hooks/model-check.js.",
+  "default": "sonnet",
+  "roles": {
+    "SPOC": "sonnet",
+    "owner": "sonnet",
+    "supervisor": "sonnet",
+    "monitor": "sonnet",
+    "executor": "sonnet",
+    "tester": "sonnet",
+    "asst": "sonnet"
+  }
+}

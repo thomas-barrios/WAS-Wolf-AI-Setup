@@ -163,6 +163,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/model-check.js\" start",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -362,6 +371,15 @@
           {
             "type": "command",
             "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/approvals.js\" record",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/model-check.js\" stop",
             "timeout": 10
           }
         ]

@@ -6,6 +6,8 @@
 !/README.md
 !/was-sync.ps1
 !/was-install-task.ps1
+!/was-restart.ps1
+!/models.json
 !/CLAUDE.md
 
 # Own hooks only (GSD hooks are managed by the GSD installer on each machine)
@@ -15,6 +17,7 @@
 !/hooks/rate-limit-guard.js
 !/hooks/usage-check.js
 !/hooks/usage-ledger.js
+!/hooks/model-check.js
 !/hooks/statusline-ratelimit.js
 !/hooks/glyph-catalog.txt
 !/hooks/prefix-cloud-message-timestamp.js

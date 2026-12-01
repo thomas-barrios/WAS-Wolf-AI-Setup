@@ -25,8 +25,10 @@ Grid order: owner, supervisor, then workers in lanes.json order; at most 5 colum
   pwsh -File ~/.claude/was-lanes.ps1 -List                 # print lane -> session id, open nothing
   pwsh -File ~/.claude/was-lanes.ps1 -List -All            # every registered project: lanes, running or not, repo
   pwsh -File ~/.claude/was-lanes.ps1 -DryRun               # print what would open and the wt.exe command
+  pwsh -File ~/.claude/was-lanes.ps1 -Fresh -Only owner     # start from brief + handoff instead of resuming the transcript
   pwsh -File ~/.claude/was-lanes.ps1 -Model opus -Only planner   # model for the lanes opened (default: "_models" in
-                                                           # lanes.json, else sonnet; resuming a lane switches it too)
+                                                           # lanes.json, then ~/.claude/models.json roles, else sonnet;
+                                                           # resuming a lane switches it too)
 
 Lanes come from <repo>/.claude/lanes.json, an ordered object of code -> female first name:
   { "_project": "KAS", "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }
@@ -39,7 +41,7 @@ equals the session name (or the older bare <code>-<Name> or <code>). A lane with
 .planning/prompts/<lane>-brief.md if it exists, else it is skipped and reported.
 #>
 param([string]$Repo = (Get-Location).Path, [string[]]$Only, [string[]]$Exclude, [switch]$Grid, [string]$Window, [string]$Model,
-      [switch]$List, [switch]$All, [switch]$DryRun, [switch]$Relayout, [switch]$Force)
+      [switch]$List, [switch]$All, [switch]$DryRun, [switch]$Relayout, [switch]$Force, [switch]$Fresh)
 $closing = @(); $restart = @()
 
 $ErrorActionPreference = 'Stop'
@@ -80,7 +82,13 @@ $Prj = (Split-Path $Repo -Leaf) -replace '-.*$', ''
 }
 # Model per lane (WAS-Decision12-sonnet-for-run-roles): -Model wins, then "_models" in lanes.json, else sonnet.
 # The top model only for planning, root cause and design lanes: "_models": { "planner": "opus" }.
-function Get-LaneModel([string]$code) { if ($Model) { $Model } elseif ($Models[$code]) { $Models[$code] } else { 'sonnet' } }
+# Then ~/.claude/models.json roles (one place for every project), then its default (sonnet).
+$Global = try { Get-Content (Join-Path $env:USERPROFILE '.claude\models.json') -Raw | ConvertFrom-Json } catch { $null }
+function Get-LaneModel([string]$code) {
+    if ($Model) { return $Model }; if ($Models[$code]) { return $Models[$code] }
+    $r = if ($Global -and $Global.roles) { $Global.roles.PSObject.Properties | Where-Object { $_.Name -ieq $code } | Select-Object -First 1 }
+    if ($r) { [string]$r.Value } elseif ($Global -and $Global.default) { [string]$Global.default } else { 'sonnet' }
+}
 if ($Prj -notmatch '^[A-Za-z0-9]+$') { throw "project code '$Prj' must be letters and digits; set ""_project"" in $cfg" }
 $dupe = $Lanes.Values | Group-Object | Where-Object Count -gt 1
 if ($dupe) { throw "names used twice in ${cfg}: $($dupe.Name -join ', ')" }
@@ -197,6 +205,7 @@ foreach ($code in $want) {
     $name = Get-SessionName $code        # machine-wide: --name, --remote-control, tab title
     # Older sessions carry the bare lane or code as tab title; take whichever transcript is newest.
     $s = @($latest[$name], $latest[$lane], $latest[$code]) | Where-Object { $_ } | Sort-Object { $_.At } -Descending | Select-Object -First 1
+    if ($Fresh) { $s = $null }   # -Fresh: start from brief + handoff, never resume (small context, right repo)
     $brief = ".planning/prompts/$lane-brief.md"
     if (-not $s -and -not (Test-Path (Join-Path $Repo $brief))) { Write-Warning "lane '$name': no transcript with that tab title and no $brief, skipped"; continue }
     if ($List) { if ($s) { '{0,-28} {1}  last {2:yyyy-MM-dd HH:mm}' -f $name, $s.Id, $s.At } else { '{0,-28} new, from {1}' -f $name, $brief }; continue }
