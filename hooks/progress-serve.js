@@ -67,13 +67,17 @@ function answer(req, res) {
 // LAN access: open to anyone on the LAN at http://<this PC>:7788 (no passcode, by the user's choice).
 // Only Host names of this PC are served, so a web page elsewhere cannot reach the board through DNS rebinding.
 const os = require('os');
-const HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', os.hostname().toLowerCase(),
-  ...Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4').map((i) => i.address)]);
+// Read per request: IPs change (Wi-Fi/DHCP after start), and LAN names come as dcs4, dcs4.local or dcs4.<dns suffix>.
+const okHost = (host) => {
+  const me = os.hostname().toLowerCase();
+  if (['localhost', '127.0.0.1', '[::1]', me].includes(host) || host.startsWith(me + '.')) return true;
+  return Object.values(os.networkInterfaces()).flat().some((i) => i && i.family === 'IPv4' && i.address === host);
+};
 
 const server = http.createServer(async (req, res) => {
   const url = (req.url || '/').split('?')[0];
   const host = String(req.headers.host || '').toLowerCase().replace(/:\d+$/, '');
-  if (!HOSTS.has(host)) { res.writeHead(421, { 'content-type': 'text/plain' }); return res.end('unknown host'); }
+  if (!okHost(host)) { res.writeHead(421, { 'content-type': 'text/plain' }); return res.end('unknown host'); }
   if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
   try {
     if (url === '/api/data') {
