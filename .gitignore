@@ -8,6 +8,8 @@
 !/was-install-task.ps1
 !/was-restart.ps1
 !/models.json
+!/hub/
+/hub/data/
 !/CLAUDE.md
 
 # Own hooks only (GSD hooks are managed by the GSD installer on each machine)
