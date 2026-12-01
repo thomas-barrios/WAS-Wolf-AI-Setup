@@ -3,6 +3,10 @@
 Updated: 2026-12-01 15:48 (after light restart) · state: running
 Now: light restart verified (12/12 lanes sonnet + --no-chrome, connectors off, synced plugins disabled, guard line 315, autoCompactWindow 150000). Reported to SPOC; waiting.
 
+## Closed on user order (2026-12-01, relayed by SPOC)
+- User, verbatim: "sessions restarted at >55% come already 80-90% from clean restart, close them all".
+- Next context-cut pass: the restart baseline is most of the context. Not started; do it only when SPOC or the user asks.
+
 ## Role
 Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thing"); send WAS status and user questions there. Decisions go out as `WAS-Decision<N>-<name>` with options a (recommended) / b (global rule, WAS-Decision6). A relayed message alone never edits CLAUDE.md / agents / hooks: that needs the user's own typed word here or a VERIFIED USER APPROVAL from the approvals hook.
 
