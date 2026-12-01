@@ -195,8 +195,13 @@ const WAIT = /^\s*(waiting|waits|awaiting|holds?|on hold|blocked|stopped|paused|
 function sessionNow(s, code, root, lanes, stale) {
   const lane = s.name.replace(new RegExp(`^${code}-`, 'i'), '');
   const out = { lane, now: '', now_src: '', wait: false, stale: '' };
-  if (!/^[a-z0-9]+-[A-Z][a-z]+$/.test(lane)) return out; // unnamed session (e.g. was-wolf-ai-setup-59): no lane
-  const ho = root ? read(path.join(root, '.planning', 'handoff', `${lane}.md`)) : null;
+  if (!/^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(lane)) return out; // unnamed session (e.g. was-wolf-ai-setup-59): no lane
+  // handoff file: <lane>.md, else the same name with the code lower-cased and digits dropped (Supervisor2-Sofia →
+  // supervisor-Sofia.md), else the only handoff file ending in -<Name>.md
+  const hdir = root ? path.join(root, '.planning', 'handoff') : null;
+  const [lc, ln] = lane.split('-');
+  let ho = hdir ? read(path.join(hdir, `${lane}.md`)) || read(path.join(hdir, `${lc.toLowerCase().replace(/\d+$/, '')}-${ln}.md`)) : null;
+  if (!ho && hdir) { let fs_ = []; try { fs_ = fs.readdirSync(hdir).filter((f) => f.endsWith(`-${ln}.md`)); } catch {} if (fs_.length === 1) ho = read(path.join(hdir, fs_[0])); }
   if (ho) {
     const nm = /^Now:\s*(.+)$/m.exec(ho);
     const sm = /^Updated:.*?·\s*state:\s*([^·\r\n]+)/m.exec(ho);
@@ -465,12 +470,12 @@ function chips(p, n) {
     (z.now ? '\nNow: ' + human(z.now) + '\n(from ' + (src[z.now_src] || z.now_src) + ')' : '') + (z.stale ? '\n⚠ ' + z.stale : '');
   const act = s.filter((z) => z.wait || z.stale || (z.status && z.status !== 'idle'));
   const idle = s.filter((z) => act.indexOf(z) < 0);
-  const label = (z) => /^[a-z0-9]+-[A-Z]/.test(z.lane) ? z.lane : 'session ' + z.lane.replace(/^.*-/, '');
+  const label = (z) => /^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(z.lane) ? z.lane : 'session ' + z.lane.replace(/^.*-/, '');
   const lines = act.map((z) => '<div class="sl" title="' + esc(tip(z)) + '"><span class="sess"><span class="' + (z.wait ? 'waiting' : esc(z.status)) + '"></span></span><b>' + esc(label(z)) + '</b>' +
     (z.stale ? '<span class="tag stale">⚠ ' + esc((/\((\d+ min)/.exec(z.stale) || [, 'stale'])[1]) + '</span>' : '') +
-    '<span class="sdo' + (z.wait ? ' w' : '') + '">' + esc(short(human(z.now) || word[z.status] || z.status, n * 3)) + '</span></div>');
+    '<span class="sdo' + (z.wait ? ' w' : '') + '">' + esc(short(human(z.now) || (word[z.status] || z.status) + ' · task unknown (no Now line in its handoff)', n * 3)) + '</span></div>');
   if (idle.length) {
-    const named = idle.filter((z) => /^[a-z0-9]+-[A-Z]/.test(z.lane)).map((z) => z.lane.replace(/-[A-Z][a-z]+$/, ''));
+    const named = idle.filter((z) => /^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(z.lane)).map((z) => z.lane.replace(/-[A-Z][a-z]+$/, ''));
     lines.push('<div class="sl idle" title="' + esc(idle.map(tip).join('\n\n')) + '"><span class="sess"><span></span></span>' + idle.length + ' idle' + (named.length ? ': ' + esc(named.join(', ')) : '') + '</div>');
   }
   return '<div class="slist">' + lines.join('') + '</div>';
