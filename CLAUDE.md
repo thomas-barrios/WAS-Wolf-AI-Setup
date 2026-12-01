@@ -15,6 +15,7 @@
 - Several projects run at once: the machine-wide session name is `<PRJ>-<code>-<FemaleName>` (`KAS-owner-Anny`). `PRJ` = `"_project"` in `lanes.json`, else the repo folder name up to its first `-`; unique on the machine. Briefs and handoffs keep `<code>-<FemaleName>`.
 - Start lanes with `pwsh -File ~/.claude/was-lanes.ps1` (sets `--name` and `--remote-control` to the session name, clean env, records the project in `~/.claude/state/lanes-registry.json`; `-List -All` shows every project). Briefs for new lanes: `.planning/prompts/<code>-<Name>-brief.md`.
 - Each project is self-contained: sessions message only their own `<PRJ>-*` sessions. Between projects only owners talk, owner to owner. One `monitor` per machine (usage is per account).
+- Reuse before you open: before starting a new lane, reuse an idle lane of the project (fresh handoff, then `/clear`) or close the idle ones (handoff committed, then exit). Never leave idle lanes behind a new one.
 - Never launch lane sessions from inside a Claude session without that script: they inherit `CLAUDE_*` env and lose transcripts and messaging.
 
 ## Multi-session runs
