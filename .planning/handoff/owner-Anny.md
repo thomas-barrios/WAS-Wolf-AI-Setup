@@ -40,3 +40,4 @@ Approvals spent: Ac1e627, Adc652c (user typed all four items in SPOC 18:27). No 
 
 ## STOPPED by user order (A92080a, spent): "stop work close all sessions but you" (you = SPOC)
 Replaces the restart sequence above (A2bb9d3, A387e47 unspent). WAS-Decision17..20 PENDING: approved, NOT applied; light-restart actions NOT done; was-restart.ps1 unchanged (it would still RESUME SPOC's old history). Now closing every session but SPOC, self last.
+Closed all sessions but SPOC (self last). Left running: KAS GPU queue 18564/31136, Ollama 26208, GTM-6-deep-describe chain 30756, KAS browse.py. No reboot. GPU held until a restarted KAS-gpu-Gaia does the end steps.
