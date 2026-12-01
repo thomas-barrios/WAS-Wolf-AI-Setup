@@ -22,3 +22,11 @@ Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thin
 - SPOC team (A3fda0e spent): hub/ lanes SPOC-asst-Ada (replaces WAS-asst-Fiona) and SPOC-watch-Iris (machine monitor, replaces KAS-monitor-Nina; cost/context tables + savings proposals to SPOC). One terminal window per lane is now the default. Commits 4566ccf, 014c0ea, cecf561.
 - Not reopened: Ethernet Desktop session, was-wolf-ai-setup-e5, KAS-migrate-Maya (KAS reopens it after step 5).
 - WAS-Decision8 allow-lists: each project owner applies its own permissions.allow list (not WAS work).
+
+## In progress: context cuts (WAS-Decision17..20, all option a)
+Approvals spent: Ac1e627, Adc652c (user typed all four items in SPOC 18:27). No file changed yet. Report to SPOC when done (changes, hashes, what can't be done).
+- 17-duplicate-claude-md: claudeMdExcludes "**/WAS-Wolf-AI-Setup/CLAUDE.md" in .claude/settings.json and hub/.claude/settings.json.
+- 18-connectors: lanes only; ~/.claude/was-lanes.ps1 (launch line 226, env cleanup 290) and was-restart.ps1 (line 29). Candidates ENABLE_CLAUDEAI_MCP_SERVERS=false, --no-chrome.
+- 19-plugins: desktop-commander@synced, design@synced, data@synced (claude 2.1.333, `claude plugin disable`; check synced ones stay off).
+- 20-gsd: GSD repos: GTM-Strategy-Execution, MFW-My-Family-Wealth, SLF-Apex, WPC-Wolf-Pilot-Cinematics. Mechanism not chosen; avoid moving files that GSD updates rewrite.
+- Verify with one haiku run per state: `claude -p ok --model haiku --output-format stream-json --verbose` (init lists mcp_servers, plugins, agents, skills; usage = startup tokens).
