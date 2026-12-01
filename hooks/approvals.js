@@ -82,7 +82,10 @@ function live() {
   });
 }
 
-function projectCode(cwd) {
+// Project code: the machine-wide session name first (`GTM-owner-Anny` → GTM, WAS-Decision10), then lanes.json / the folder of cwd.
+function projectCode(cwd, name) {
+  const m = /^([A-Z][A-Z0-9]{1,9})-/.exec(name || '');
+  if (m) return m[1];
   const j = readJson(path.join(cwd || process.cwd(), '.claude', 'lanes.json'));
   return (j && j._project) || path.basename(cwd || process.cwd()).split('-')[0];
 }
@@ -90,9 +93,11 @@ function projectCode(cwd) {
 function inject(input) {
   const p = String(input.prompt || '');
   if (!p.includes('<cross-session-message')) return;
-  if (sessionName(input.session_id).toLowerCase() === hubName().toLowerCase()) return;
-  const code = projectCode(input.cwd);
-  const mine = live().filter((e) => e.src === 'board' ? e.code === code : (e.words + ' ' + e.re).toUpperCase().includes(code.toUpperCase()));
+  const name = sessionName(input.session_id);
+  if (name.toLowerCase() === hubName().toLowerCase()) return;
+  const code = projectCode(input.cwd, name);
+  // SPOC entries count for a project only when they name one of its items: `<CODE>-` in its original case (never the word "was").
+  const mine = live().filter((e) => e.src === 'board' ? e.code === code : (e.words + ' ' + e.re).includes(code + '-'));
   if (!mine.length) return;
   const rows = mine.slice(-MAX_SHOW).map((e) => `- [${e.id}] ${e.t.slice(0, 16).replace('T', ' ')} · ${e.src === 'spoc' ? 'typed in SPOC' : 'board click on ' + e.item}: "${e.words.replace(/\s+/g, ' ').slice(0, 400)}"` +
     `\n  answering: "${e.re.replace(/\s+/g, ' ').slice(-600)}"`);
@@ -105,9 +110,17 @@ function inject(input) {
 // No model may write the ledger, this script, the hooks config entries for it, or read the board token.
 const PROTECTED = /approvals\.jsonl|hooks[\\/]+approvals\.js|progress-token|appro[*?]/i;
 const ALLOWED_CMD = /^\s*node\s+("?)[^\s"]*approvals\.js\1\s+(use\s+A[0-9a-f]{6}|list)\s*$/i;
+// Tools that only carry text to a person or a session: they cannot write a file, so quoting a protected name there is harmless.
+const TEXT_ONLY = new Set(['SendMessage', 'CrossSessionMessage', 'Agent', 'Task', 'AskUserQuestion', 'PushNotification', 'SendToProject', 'SendToProjectContext']);
+// File tools: only the path matters (the content may quote a protected name).
+const FILE_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 function guard(input) {
+  const tool = input.tool_name || '';
+  // In the hub only: log the user's typed turns before a message leaves, so the approval travels with the relay (WAS-Decision10).
+  if (tool === 'SendMessage' || tool === 'CrossSessionMessage') { try { record(input); } catch (err) { process.stderr.write('approvals record: ' + err.message + '\n'); } }
+  if (TEXT_ONLY.has(tool)) return;
   const ti = input.tool_input || {};
-  const blob = JSON.stringify(ti);
+  const blob = FILE_TOOLS.has(tool) ? String(ti.file_path || '') + ' ' + String(ti.notebook_path || '') : JSON.stringify(ti);
   if (!PROTECTED.test(blob)) return;
   const cmd = ti.command;
   if ((input.tool_name === 'Bash' || input.tool_name === 'PowerShell') && typeof cmd === 'string' && ALLOWED_CMD.test(cmd)) return;
@@ -127,7 +140,7 @@ function list() {
   for (const e of live()) console.log(`${e.id} ${e.t.slice(0, 16)} ${e.src}${e.item ? ':' + e.code + '/' + e.item : ''} "${e.words.replace(/\s+/g, ' ').slice(0, 120)}"`);
 }
 
-module.exports = { addBoard, live, humanTurns };
+module.exports = { addBoard, live, humanTurns, projectCode };
 
 if (require.main === module) {
   const mode = process.argv[2];
