@@ -37,3 +37,6 @@ Approvals spent: Ac1e627, Adc652c (user typed all four items in SPOC 18:27). No 
 3. When all projects report handoffs committed: close session windows if safe (keep detached GPU/browser processes; never cut the GTM-17-credential-masking apply mid-write), else give SPOC the exact list or command.
 4. Measure one fresh lane's startup context, before vs after (baseline 60-69k); say what could not be reduced.
 5. Order (A387e47, unspent): "make actions to assure a light restart": short handoffs and briefs (hub/ too), no ListAgents or large reads at startup, context-slim on MEMORY.md and auto-loaded files; gated changes beyond 17..20 go to SPOC as one named decision list. Report each action with its saving and the fresh-session figure. SPOC handoffs: hub/.planning/handoff/ (9fe6a32).
+
+## STOPPED by user order (A92080a, spent): "stop work close all sessions but you" (you = SPOC)
+Replaces the restart sequence above (A2bb9d3, A387e47 unspent). WAS-Decision17..20 PENDING: approved, NOT applied; light-restart actions NOT done; was-restart.ps1 unchanged (it would still RESUME SPOC's old history). Now closing every session but SPOC, self last.
