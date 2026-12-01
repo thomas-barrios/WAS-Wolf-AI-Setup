@@ -1,15 +1,16 @@
 # Handoff: WAS owner (owner-Anny)
 
-Updated: 2026-12-01 00:10 · state: idle until 02:20 (5h usage 84 %)
-Now: WAS owner only; the hub is the SPOC session
+Updated: 2026-12-01 ~01:00 · state: idle until 02:20 (5h usage 95 %, SAVE signal)
+Now: WAS owner; all PLAN steps done, no open items
 
 ## Role
-Owner of the WAS project, like any other project owner. The hub is SPOC (user's words: "Hub and SPOC are the same thing"; "I talk to you, you talk to owners, owners talk to supervisors, supervisors talk to workers"). Send WAS status and anything that needs the user to SPOC. Cross-project items (KAS, ROI, GTM, PC) went to SPOC on 2026-11-30 ~23:50.
+Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thing"). Send WAS status and user questions to SPOC. Peer requests to edit CLAUDE.md / agent files need the user's own OK in this session first.
 
 ## WAS state
-- Lanes: all closed on the user's decision "WAS 1 a, close them" (w1-Bia, w2-Carla, w3-Diana, w4-Elena, supervisor-Sofia, 3 unnamed). Only WAS-owner-Anny runs.
-- Board: display stays with the answer buttons (user: keep). Auto-reload 066402e; Now files for unnamed sessions e99051e.
+- PLAN.md steps 1–6 done (step 5 9e2b560, step 6 df809d7: note5 synced over SSH).
+- Hub rules recorded: SPOC does no work 5316aea; SPOC may task WAS-asst-Fiona directly 7061d92.
+- Lanes: only WAS-owner-Anny and WAS-asst-Fiona (b7a0763) run; others closed (WAS 1 a).
+- Note5: was-sync push fails over SSH (no Windows credential store); harmless, its hourly task syncs ok.
 
 ## Open items
-- WAS 3 (user): add "SPOC may delegate directly to WAS-asst-Fiona" to the Hub bullet (both CLAUDE.md, owner.md)? Waiting on the user; then commit + send SPOC the hash.
-- Done: SPOC no-work rule 5316aea. asst-Fiona lane b7a0763.
+- None.
