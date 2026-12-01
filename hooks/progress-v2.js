@@ -186,6 +186,7 @@ function answer(cfg, a) {
   }
   const line = `- ${at} · ${a.id} · ${choice} · open · q: ${one(a.q, 140)}${a.note ? ' · note: ' + one(a.note, a.id === 'MSG' ? 2000 : 600) : ''}\n`;
   fs.appendFileSync(f, head + line);
+  try { require("./approvals.js").addBoard(a); } catch { /* the click still lands in USER-ANSWERS.md */ }
   return { at, file: f };
 }
 // What a session is doing / waiting on, for the Run · sessions column. Session <PRJ>-<code>-<Name> → lane <code>-<Name>.

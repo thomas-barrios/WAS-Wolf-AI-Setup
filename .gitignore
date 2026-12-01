@@ -18,6 +18,7 @@
 !/hooks/statusline-ratelimit.js
 !/hooks/glyph-catalog.txt
 !/hooks/prefix-cloud-message-timestamp.js
+!/hooks/approvals.js
 
 # Shared settings (both PCs on GSD 1.20.1)
 !/settings.json
