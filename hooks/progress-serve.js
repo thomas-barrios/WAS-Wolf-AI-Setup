@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Shared WAS copy. OPTIONAL: the default local view is the single file from progress-page.js (no server).
 // Live view of the Projects Progress board: http://127.0.0.1:7788 on this PC, http://<this PC>:7788 on the LAN (no passcode;
-// see LAN access below). The only view where "Needs you" can be answered.
+// see LAN access below). Display only: the page reads, nothing can be sent back.
 // Same data as the artifact (progress-snapshot.js collect()), read live; the page polls every 5 s. No model, no upload.
 //   Start detached:  pwsh -File ~/.claude/progress-serve.ps1         (logs to ~/.claude/state/progress-serve.log)
 //   Direct:          node ~/.claude/hooks/progress-serve.js [--port 7788] [--host 0.0.0.0] [--config <file>]
-//   Endpoints:       / and /v2 (board; POST /api/answer records a click)  /v1 (old page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
+//   Endpoints:       / and /v2 (board)  /v1 (old page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
 const http = require('http');
 const snap = require('./progress-snapshot.js');
 const v2 = require('./progress-v2.js'); // /v2 page + /api/v2 (needs, blockers, stale flags, live sessions)
@@ -36,34 +36,6 @@ async function data() {
   return busy;
 }
 
-// POST /api/answer {code, id, q, choice, note}: a click on a "Needs you" option. Appends one line to
-// <project>/.planning/prompts/USER-ANSWERS.md (progress-v2.js answer()). Only from this server's own page:
-// same-origin Origin header + the token baked into the served page, so another site cannot post.
-// The token is kept in ~/.claude/state/progress-token so a server restart does not break pages already open.
-const crypto = require('crypto');
-const TOKEN = (() => {
-  const f = require('path').join(require('os').homedir(), '.claude', 'state', 'progress-token');
-  try { const t = require('fs').readFileSync(f, 'utf8').trim(); if (/^[0-9a-f]{32}$/.test(t)) return t; } catch {}
-  const t = crypto.randomBytes(16).toString('hex');
-  try { require('fs').mkdirSync(require('path').dirname(f), { recursive: true }); require('fs').writeFileSync(f, t); } catch {}
-  return t;
-})();
-function answer(req, res) {
-  const out = (code, o) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
-  if (req.method !== 'POST') return out(405, { error: 'POST only' });
-  if ((req.headers.origin || '') !== 'http://' + req.headers.host || req.headers['x-answer-token'] !== TOKEN) return out(403, { error: 'reload the page (token or origin mismatch)' });
-  let body = '';
-  req.on('data', (c) => { body += c; if (body.length > 8192) req.destroy(); });
-  req.on('end', () => {
-    try {
-      const a = JSON.parse(body);
-      const r = v2.answer(snap.loadConfig(CONFIG), a);
-      console.log(`${new Date().toISOString()} answer ${a.code} ${a.id}: ${String(a.choice).slice(0, 60)} -> ${r.file}`);
-      out(200, { ok: true, at: r.at });
-    } catch (e) { out(400, { error: String(e.message || e) }); }
-  });
-}
-
 // LAN access: open to anyone on the LAN at http://<this PC>:7788 (no passcode, by the user's choice).
 // Only Host names of this PC are served, so a web page elsewhere cannot reach the board through DNS rebinding.
 const os = require('os');
@@ -92,10 +64,9 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify(out));
     }
-    if (url === '/api/answer') return answer(req, res);
     if (url === '/' || url === '/index.html' || url === '/v2') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-      return res.end(v2.PAGE.replace('<script>', `<script>window.ANSWER_TOKEN = ${JSON.stringify(TOKEN)};</script>\n<script>`));
+      return res.end(v2.PAGE);
     }
     if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
     if (url === '/v1') {
