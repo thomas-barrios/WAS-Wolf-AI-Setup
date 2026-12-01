@@ -297,6 +297,16 @@
             "timeout": 120
           }
         ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/approvals.js\" guard",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SubagentStop": [
@@ -346,6 +356,15 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/approvals.js\" record",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreCompact": [
@@ -386,6 +405,15 @@
           {
             "type": "command",
             "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/usage-ledger.js\" rate",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/approvals.js\" inject",
             "timeout": 10
           }
         ]
