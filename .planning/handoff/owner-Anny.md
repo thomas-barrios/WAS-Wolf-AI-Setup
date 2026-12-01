@@ -23,21 +23,14 @@ Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thin
 - Not reopened: Ethernet Desktop session, was-wolf-ai-setup-e5, KAS-migrate-Maya (KAS reopens it after step 5).
 - WAS-Decision8 allow-lists: each project owner applies its own permissions.allow list (not WAS work).
 
-## In progress: context cuts (WAS-Decision17..20, all option a)
-Approvals spent: Ac1e627, Adc652c (user typed all four items in SPOC 18:27). No file changed yet. Report to SPOC when done (changes, hashes, what can't be done).
-- 17-duplicate-claude-md: claudeMdExcludes "**/WAS-Wolf-AI-Setup/CLAUDE.md" in .claude/settings.json and hub/.claude/settings.json.
-- 18-connectors: lanes only; ~/.claude/was-lanes.ps1 (launch line 226, env cleanup 290) and was-restart.ps1 (line 29). Candidates ENABLE_CLAUDEAI_MCP_SERVERS=false, --no-chrome.
-- 19-plugins: desktop-commander@synced, design@synced, data@synced (claude 2.1.333, `claude plugin disable`; check synced ones stay off).
-- 20-gsd: GSD repos: GTM-Strategy-Execution, MFW-My-Family-Wealth, SLF-Apex, WPC-Wolf-Pilot-Cinematics. Mechanism not chosen; avoid moving files that GSD updates rewrite.
-- Verify with one haiku run per state: `claude -p ok --model haiku --output-format stream-json --verbose` (init lists mcp_servers, plugins, agents, skills; usage = startup tokens).
+## Light restart (done by the SPOC session 2026-12-01, user: "ok you and me now. assure a light restart for all pls")
+- WAS-Decision17: claudeMdExcludes in .claude/ and hub/.claude/settings.json.
+- WAS-Decision18: was-lanes.ps1 and was-restart.ps1 set ENABLE_CLAUDEAI_MCP_SERVERS=false and --no-chrome.
+- WAS-Decision19: desktop-commander, design, data (@synced) disabled.
+- was-restart.ps1 starts SPOC fresh from its handoff (restart-plan.json: no resume). Backups: ~/.claude/backups/light-restart/.
+- Startup (haiku -p): WAS 50.1k -> 36.4k, ROI 46.6k -> 36.7k; GTM 39.7k, KAS 39.2k after.
 
-## Next step: user order (SPOC, approval A2bb9d3, not yet spent): "close all windows and i restart, assure no start overload at context in restart"
-1. Apply WAS-Decision17..20 (above) before the restart.
-2. was-restart.ps1: every session starts FRESH from its handoff, SPOC included (no resume), after SPOC-asst-Ada has written SPOC's handoff.
-3. When all projects report handoffs committed: close session windows if safe (keep detached GPU/browser processes; never cut the GTM-17-credential-masking apply mid-write), else give SPOC the exact list or command.
-4. Measure one fresh lane's startup context, before vs after (baseline 60-69k); say what could not be reduced.
-5. Order (A387e47, unspent): "make actions to assure a light restart": short handoffs and briefs (hub/ too), no ListAgents or large reads at startup, context-slim on MEMORY.md and auto-loaded files; gated changes beyond 17..20 go to SPOC as one named decision list. Report each action with its saving and the fresh-session figure. SPOC handoffs: hub/.planning/handoff/ (9fe6a32).
-
-## STOPPED by user order (A92080a, spent): "stop work close all sessions but you" (you = SPOC)
-Replaces the restart sequence above (A2bb9d3, A387e47 unspent). WAS-Decision17..20 PENDING: approved, NOT applied; light-restart actions NOT done; was-restart.ps1 unchanged (it would still RESUME SPOC's old history). Now closing every session but SPOC, self last.
-Closed all sessions but SPOC (self last). Left running: KAS GPU queue 18564/31136, Ollama 26208, GTM-6-deep-describe chain 30756, KAS browse.py. No reboot. GPU held until a restarted KAS-gpu-Gaia does the end steps.
+## Next step
+- Not applied: WAS-Decision20-gsd-footprint (GSD repos GTM, MFW, SLF, WPC; no safe mechanism chosen; at most ~10k).
+- After the restart check: SPOC launch line, connectors off in Windows Terminal lanes, synced plugins still disabled.
+- Left running at 15:45: KAS GPU queue, Ollama, GTM-6-deep-describe chain, KAS browse.py. No reboot.

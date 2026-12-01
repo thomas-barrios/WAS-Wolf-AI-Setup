@@ -1,0 +1,5 @@
+{
+  "claudeMdExcludes": [
+    "**/WAS-Wolf-AI-Setup/CLAUDE.md"
+  ]
+}
