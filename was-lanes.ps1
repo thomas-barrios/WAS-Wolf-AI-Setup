@@ -25,6 +25,8 @@ Grid order: owner, supervisor, then workers in lanes.json order; at most 5 colum
   pwsh -File ~/.claude/was-lanes.ps1 -List                 # print lane -> session id, open nothing
   pwsh -File ~/.claude/was-lanes.ps1 -List -All            # every registered project: lanes, running or not, repo
   pwsh -File ~/.claude/was-lanes.ps1 -DryRun               # print what would open and the wt.exe command
+  pwsh -File ~/.claude/was-lanes.ps1 -Model opus -Only planner   # model for the lanes opened (default: "_models" in
+                                                           # lanes.json, else sonnet; resuming a lane switches it too)
 
 Lanes come from <repo>/.claude/lanes.json, an ordered object of code -> female first name:
   { "_project": "KAS", "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }
@@ -36,7 +38,7 @@ Session ids are looked up at run time: for each lane, the newest transcript whos
 equals the session name (or the older bare <code>-<Name> or <code>). A lane with no transcript starts fresh from
 .planning/prompts/<lane>-brief.md if it exists, else it is skipped and reported.
 #>
-param([string]$Repo = (Get-Location).Path, [string[]]$Only, [string[]]$Exclude, [switch]$Grid, [string]$Window,
+param([string]$Repo = (Get-Location).Path, [string[]]$Only, [string[]]$Exclude, [switch]$Grid, [string]$Window, [string]$Model,
       [switch]$List, [switch]$All, [switch]$DryRun, [switch]$Relayout, [switch]$Force)
 $closing = @(); $restart = @()
 
@@ -69,10 +71,16 @@ $Repo = (Resolve-Path $Repo).Path
 $cfg = Join-Path $Repo '.claude\lanes.json'
 if (-not (Test-Path $cfg)) { throw "no $cfg; create it as { ""<code>"": ""<FemaleName>"", ... }" }
 $Lanes = [ordered]@{}
+$Models = @{}
 $Prj = (Split-Path $Repo -Leaf) -replace '-.*$', ''
 (Get-Content $cfg -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object {
-    if ($_.Name -eq '_project') { $Prj = [string]$_.Value } elseif ($_.Name -notlike '_*') { $Lanes[$_.Name] = $_.Value }
+    if ($_.Name -eq '_project') { $Prj = [string]$_.Value }
+    elseif ($_.Name -eq '_models') { $_.Value.PSObject.Properties | ForEach-Object { $Models[$_.Name] = [string]$_.Value } }
+    elseif ($_.Name -notlike '_*') { $Lanes[$_.Name] = $_.Value }
 }
+# Model per lane (WAS-Decision12-sonnet-for-run-roles): -Model wins, then "_models" in lanes.json, else sonnet.
+# The top model only for planning, root cause and design lanes: "_models": { "planner": "opus" }.
+function Get-LaneModel([string]$code) { if ($Model) { $Model } elseif ($Models[$code]) { $Models[$code] } else { 'sonnet' } }
 if ($Prj -notmatch '^[A-Za-z0-9]+$') { throw "project code '$Prj' must be letters and digits; set ""_project"" in $cfg" }
 $dupe = $Lanes.Values | Group-Object | Where-Object Count -gt 1
 if ($dupe) { throw "names used twice in ${cfg}: $($dupe.Name -join ', ')" }
@@ -206,7 +214,7 @@ foreach ($code in $want) {
         # No ";" here either (wt.exe). Sent as the resumed session's first prompt.
         $start += "was-lanes -Relayout just closed and reopened this session, which stopped the background commands you had running (watches, waits, monitors). Detached processes started outside this session were not affected. Check what is still running, restart only the watches you need per your brief and handoff, never start a second copy of a job that is still running, then continue."
     }
-    $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name))
+    $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name, '--model', (Get-LaneModel $code)))
 }
 if ($List) { return }
 if (-not $panes.Count) { 'all lanes running'; return }

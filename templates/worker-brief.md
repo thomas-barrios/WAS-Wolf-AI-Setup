@@ -56,3 +56,6 @@ none
 
 `.planning/handoff/<code>-<Name>.md` (format: `~/.claude/templates/handoff.md`). Update it at the end of every
 plan, before any pause, and when the usage watch asks you to save.
+<!-- Usage (WAS-Decision11/12/13): the lane runs on sonnet unless "_models" in lanes.json says otherwise; it
+     auto-compacts at 150k context, so the handoff must hold everything needed to resume; on a "Context watch"
+     message, commit and update the handoff before the next step. -->

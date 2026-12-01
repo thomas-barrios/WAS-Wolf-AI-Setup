@@ -39,7 +39,7 @@
       "D:\\Users\\Wolf\\Saved Games\\DCS\\Scripts\\Hooks"
     ]
   },
-  "model": "opus[1m]",
+  "model": "sonnet",
   "skillOverrides": {
     "gsd-add-tests": "off",
     "gsd-ai-integration-phase": "off",
@@ -451,6 +451,7 @@
   "tui": "fullscreen",
   "theme": "dark",
   "autoCompactEnabled": true,
+  "autoCompactWindow": 150000,
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,

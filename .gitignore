@@ -40,6 +40,7 @@
 !/was-lanes.ps1
 !/was-launch.ps1
 !/hooks/usage-watch.js
+!/hooks/pace-check.js
 !/agents/supervisor.md
 !/agents/owner.md
 !/agents/tester.md
