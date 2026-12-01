@@ -30,5 +30,6 @@
     "remote.SSH.useExecServer": false,
     "remote.SSH.remotePlatform": {
         "dcs4": "windows"
-    }
+    },
+    "security.workspace.trust.untrustedFiles": "open"
 }
