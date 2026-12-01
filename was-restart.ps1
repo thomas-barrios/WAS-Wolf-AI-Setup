@@ -5,8 +5,8 @@ sessions, restart on correct models"). Run it from a plain terminal (not inside 
   pwsh -File ~/.claude/was-restart.ps1            # reopen everything in ~/.claude/state/restart-plan.json
   pwsh -File ~/.claude/was-restart.ps1 -DryRun    # show what would open
 
-Plan file: { "hub": { "repo": "...", "resume": "<session id>" }, "projects": [ { "repo": "...", "lanes": ["owner", ...] } ] }
-- The hub (SPOC) resumes its own transcript, named SPOC, on its model from ~/.claude/models.json.
+Plan file: { "hub": { "repo": "..." }, "projects": [ { "repo": "...", "lanes": ["owner", ...] } ] }
+- The hub (SPOC) starts FRESH from hub/.planning/handoff/SPOC.md, named SPOC, on its model from ~/.claude/models.json.
 - Project lanes start FRESH from .planning/prompts/<lane>-brief.md + .planning/handoff/<lane>.md (was-lanes -Fresh -Grid):
   small context, the right repo, the right name, and --model from lanes.json "_models" / models.json.
 Lanes already running are skipped (was-lanes never gives a lane two clients).
@@ -25,13 +25,14 @@ if ($p.hub) {
     $ext = Get-ChildItem (Join-Path $env:USERPROFILE '.vscode\extensions') -Directory -Filter 'anthropic.claude-code-*' -ErrorAction SilentlyContinue |
         Sort-Object { [version](($_.Name -replace '^anthropic\.claude-code-', '') -replace '-.*$', '') } -Descending | Select-Object -First 1
     $claude = if ($ext -and (Test-Path "$($ext.FullName)\resources\native-binary\claude.exe")) { "$($ext.FullName)\resources\native-binary\claude.exe" } else { 'claude' }
-    $start = if ($p.hub.resume) { @('--resume', $p.hub.resume) } else { @() }
-    $wt = @('-w', $hubName, 'new-tab', '--title', $hubName, '--suppressApplicationTitle', '-d', $p.hub.repo, $claude) + $start + @('--name', $hubName, '--remote-control', $hubName, '--model', $model)
+    $start = @('Fresh start. Read hub/.planning/handoff/SPOC.md and follow it. No ListAgents and no large reads at startup.')   # light restart: never resume
+    $wt = @('-w', $hubName, 'new-tab', '--title', $hubName, '--suppressApplicationTitle', '-d', $p.hub.repo, $claude) + $start + @('--name', $hubName, '--remote-control', $hubName, '--model', $model, '--no-chrome')
     if ($live) { "running: $hubName" }
     elseif ($DryRun) { 'wt.exe ' + ($wt -join ' ') }
     else {
         # Clean env, as in was-lanes: no inherited Claude identity, no API key billing.
         Get-ChildItem env: | Where-Object { $_.Name -match '^(CLAUDE|ANTHROPIC_API_KEY$|ANTHROPIC_AUTH_TOKEN$|NO_COLOR$|FORCE_COLOR$|GIT_TERMINAL_PROMPT$|GIT_EDITOR$|GIT_ASKPASS$|TERM$|SHELL$)' } | ForEach-Object { Remove-Item "env:$($_.Name)" }
+        $env:ENABLE_CLAUDEAI_MCP_SERVERS = 'false'
         & wt.exe @wt; "opened $hubName on $model"
         Start-Sleep -Seconds 3
     }

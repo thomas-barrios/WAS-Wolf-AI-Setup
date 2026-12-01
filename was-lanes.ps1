@@ -216,14 +216,14 @@ foreach ($code in $want) {
     if (Test-NameRunning $lane) { Write-Warning "a session named '$lane' (no project prefix) is running; if it is this project's, close it first or this lane gets two clients" }
     $handoff = ".planning/handoff/$lane.md"
     # No ";" in this prompt: wt.exe splits its command line on it (new-tab ; split-pane).
-    $who = "You are session $name (lane $lane of project $Prj, $Repo). Message only this project's $Prj-* sessions, other projects only owner to owner."
+    $who = "You are session $name (lane $lane of project $Prj, $Repo). Message only this project's $Prj-* sessions, other projects only owner to owner. No ListAgents and no large reads at startup: read only the parts of large files you need."
     $first = if (Test-Path (Join-Path $Repo $handoff)) { "$who Read $brief and $handoff, then continue from the handoff's Next step." } else { "$who Read $brief and follow it. Then wait for the user." }
     $start = if ($s) { @('--resume', $s.Id) } else { @($first) }
     if ($s -and $restart -contains $name) {
         # No ";" here either (wt.exe). Sent as the resumed session's first prompt.
         $start += "was-lanes -Relayout just closed and reopened this session, which stopped the background commands you had running (watches, waits, monitors). Detached processes started outside this session were not affected. Check what is still running, restart only the watches you need per your brief and handoff, never start a second copy of a job that is still running, then continue."
     }
-    $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name, '--model', (Get-LaneModel $code)))
+    $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name, '--model', (Get-LaneModel $code), '--no-chrome'))
 }
 if ($List) { return }
 if (-not $panes.Count) { 'all lanes running'; return }
@@ -289,6 +289,7 @@ if ($DryRun) { "would open $($panes.Count) ($mode) in window '$Window': $($names
 # Lanes use the claude.ai login: an inherited ANTHROPIC_API_KEY / AUTH_TOKEN would switch them to API billing.
 Get-ChildItem env: | Where-Object { $_.Name -match '^(CLAUDE|ANTHROPIC_API_KEY$|ANTHROPIC_AUTH_TOKEN$|Claude Code$|NO_COLOR$|FORCE_COLOR$|GIT_TERMINAL_PROMPT$|GIT_EDITOR$|GIT_ASKPASS$|COREPACK_ENABLE_AUTO_PIN$|MSYSTEM$|TERM$|SHELL$)' } |
     ForEach-Object { Remove-Item "env:$($_.Name)" }
+$env:ENABLE_CLAUDEAI_MCP_SERVERS = 'false'   # WAS-Decision18: no claude.ai connectors in lanes
 if ($mode -eq 'windows') { foreach ($c in $calls) { & wt.exe @c; Start-Sleep -Milliseconds 800 }; "opened $($panes.Count) windows: $($names -join ', ')  (claude: $Claude)"; return }
 & wt.exe @args_
 "opened $($panes.Count) $mode in window '$Window': $($names -join ', ')  (claude: $Claude)"

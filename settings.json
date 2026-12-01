@@ -453,6 +453,11 @@
     "type": "command",
     "command": "\"C:/Program Files/nodejs/node.exe\" \"C:/Users/Wolf/.claude/hooks/statusline-ratelimit.js\""
   },
+  "enabledPlugins": {
+    "desktop-commander@synced": false,
+    "design@synced": false,
+    "data@synced": false
+  },
   "effortLevel": "high",
   "modelSettings": {
     "claude-fable-5-1": {
@@ -465,13 +470,14 @@
       "effortLevel": "medium"
     }
   },
+  "autoCompactWindow": 200000,
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "theme": "dark",
   "autoCompactEnabled": true,
-  "autoCompactWindow": 150000,
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,
+  "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": true,
   "autoMode": {
     "soft_deny": [
@@ -506,6 +512,5 @@
       "Routine under D:\\Projects\\GTM-Strategy-Execution\\ prefix: GSD workflow commands (/gsd-quick, /gsd-debug, /gsd-execute-phase), document-version archiving to revised/<name>-vNN.md, analysis write-ups to data/analysis/, detached long-running jobs logging to D:\\Projects\\data\\*.log"
     ]
   },
-  "autoUpdates": true,
-  "inputNeededNotifEnabled": false
+  "autoUpdates": true
 }
