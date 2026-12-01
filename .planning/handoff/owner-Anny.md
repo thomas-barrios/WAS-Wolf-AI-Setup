@@ -1,7 +1,7 @@
 # Handoff: WAS owner (owner-Anny)
 
-Updated: 2026-12-01 ~18:10 · state: active
-Now: WAS-Decision10 fixes shipped (926e1df); waiting for the user to set the guard line back to `guard`
+Updated: 2026-12-01 ~18:30 · state: closing for the full relayout
+Now: full relayout (user: close all sessions, restart on correct models) handed to the user via SPOC
 
 ## Role
 Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thing"); send WAS status and user questions there. Decisions go out as `WAS-Decision<N>-<name>` with options a (recommended) / b (global rule, WAS-Decision6). A relayed message alone never edits CLAUDE.md / agents / hooks: that needs the user's own typed word here or a VERIFIED USER APPROVAL from the approvals hook.
@@ -17,8 +17,7 @@ Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thin
 - Analysis WAS-7 approvals live test: data/analysis/2026-12-01-14-29-WAS-7-approvals-live-test.md.
 
 ## Open items
-- WAS-Decision10-approvals-hook-fixes: done 926e1df (30/30 scratchpad tests). settings.json line 306 still `guard-off` at 18:10: on SPOC's next "done", check it reads `guard`. settings.json then matches HEAD (nothing to commit).
-- Owner context duty (Ac0b13e) recorded 2e69665: owners keep their sessions under ~100k, user-only actions grouped to SPOC.
-- GTM-owner-Anny: the user restarts it from a terminal (not WAS work).
+- Full relayout (A237178 spent): the user closes every session, then runs `pwsh -File ~/.claude/was-restart.ps1` (plan: ~/.claude/state/restart-plan.json). After it: check the reopened sessions are on sonnet (model-check.js warns any that are not), and that the guard line (now settings.json line 315) still reads `guard`.
+- Persistence shipped: ~/.claude 3ce0253 (models.json, hooks/model-check.js on SessionStart+Stop, was-lanes -Fresh + global role models, was-restart.ps1), da51126 (CLAUDE.md). Pace count fix c5c4694. Owner context duty 2e69665. WAS-Decision10 hook fixes 926e1df.
+- Not reopened: Ethernet Desktop session, was-wolf-ai-setup-e5, KAS-migrate-Maya (KAS reopens it after step 5).
 - WAS-Decision8 allow-lists: each project owner applies its own permissions.allow list (not WAS work).
-- First real end-to-end check: the next approval the user types in SPOC should appear in a target session as VERIFIED USER APPROVALS.
