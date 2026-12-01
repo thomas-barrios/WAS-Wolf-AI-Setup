@@ -20,6 +20,7 @@
 
 ## Multi-session runs
 
+- Hub (SPOC): one per machine, the WAS owner session `WAS-owner-Anny`. The user talks only to the hub. Chain: user → hub → owners → supervisors → workers; nobody skips a level. The hub relays the user's words verbatim (they count as the user's direct word) and brings every owner's status and questions back in one table. Owners talk to each other only through the hub.
 - Shared agents in `~/.claude/agents/`: `supervisor` (watch one run: one worker or parallel lanes with disjoint scopes; launch gate, triggers, status board, audit), `owner` (user's window on the run, forwards decisions to the supervisor), `tester` (independent per-item test with evidence), `monitor` (usage-limit save/resume watchdog, `~/.claude/hooks/usage-watch.js`).
 - Briefs start from `~/.claude/templates/worker-brief.md` and must pass `node ~/.claude/hooks/brief-lint.js <brief> <supervisor prompt>` before launch. Each lane keeps `.planning/handoff/<code>-<Name>.md` (`~/.claude/templates/handoff.md`); every resume starts from it.
 - Unattended limits (a brief may tighten, never loosen): ≤ 3 plans and ~25 items per run; 2 rounds per item, then it goes to the human; phase budget ≤ 25 pts of 7-day usage (default 20); a plan ≤ 10 KB and ≤ 3 tasks; phase CONTEXT ≤ 10 KB, later decisions in an append-only `NN-DECISIONS.md`; every plan built and tested once before any round 2; acceptance stated as numbers; the top model only for planning, root cause and design, `sonnet` for executor, tester, supervisor, monitor.
