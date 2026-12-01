@@ -274,8 +274,8 @@ table { width: 100%; border-collapse: collapse; }
 .sess { display: flex; gap: 3px; flex-wrap: wrap; } .sess span { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
 .sess span.busy, .sess span.shell { background: var(--run); } .sess span.waiting { background: var(--warn); }
 .chips { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-bottom: 3px; } .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
-.slist { display: grid; gap: 2px; font-size: 12px; } .sl { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
-.sl .sess { align-self: center; } .sl b { font-weight: 600; white-space: nowrap; } .sl .sdo { color: var(--muted); overflow: hidden; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.slist { display: grid; grid-template-columns: 9px max-content max-content minmax(0, 1fr); column-gap: 6px; row-gap: 4px; align-items: start; font-size: 12px; }
+.sl { display: contents; } .sl > * { min-width: 0; } .sl .sess { margin-top: 4px; } .sl b { font-weight: 600; white-space: nowrap; } .sl .tag { white-space: nowrap; } .sl .sdo { color: var(--muted); overflow: hidden; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .sl .sdo.w { color: var(--warn); } .sl.idle { color: var(--faint); } .sl.idle .sess span { background: var(--todo); }
 .git { font-variant-numeric: tabular-nums; white-space: nowrap; cursor: help; border-bottom: 1px dotted var(--faint); } .git.warn { color: var(--warn); }
 .ptable tr.p:hover td { background: none; } .ptable td.go { cursor: pointer; } .ptable td.go:hover { background: var(--row); }
@@ -471,12 +471,15 @@ function chips(p, n) {
   const act = s.filter((z) => z.wait || z.stale || (z.status && z.status !== 'idle'));
   const idle = s.filter((z) => act.indexOf(z) < 0);
   const label = (z) => /^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(z.lane) ? z.lane : 'session ' + z.lane.replace(/^.*-/, '');
-  const lines = act.map((z) => '<div class="sl" title="' + esc(tip(z)) + '"><span class="sess"><span class="' + (z.wait ? 'waiting' : esc(z.status)) + '"></span></span><b>' + esc(label(z)) + '</b>' +
-    (z.stale ? '<span class="tag stale">⚠ ' + esc((/\((\d+ min)/.exec(z.stale) || [, 'stale'])[1]) + '</span>' : '') +
-    '<span class="sdo' + (z.wait ? ' w' : '') + '">' + esc(short(human(z.now) || (word[z.status] || z.status) + ' · task unknown (no Now line in its handoff)', n * 3)) + '</span></div>');
+  // 4 aligned grid columns (dot · lane · stale age · what it does); .sl is display:contents, so every child
+  // carries the tooltip itself and every line emits all 4 cells (empty ones keep the columns aligned).
+  const lines = act.map((z) => { const t = ' title="' + esc(tip(z)) + '"'; return '<div class="sl"><span class="sess"' + t + '><span class="' + (z.wait ? 'waiting' : esc(z.status)) + '"></span></span><b' + t + '>' + esc(label(z)) + '</b>' +
+    '<span' + t + '>' + (z.stale ? '<span class="tag stale">⚠ ' + esc((/\((\d+ min)/.exec(z.stale) || [, 'stale'])[1]) + '</span>' : '') + '</span>' +
+    '<span class="sdo' + (z.wait ? ' w' : '') + '"' + t + '>' + esc(short(human(z.now) || (word[z.status] || z.status) + ' · task unknown (no Now line in its handoff)', n * 3)) + '</span></div>'; });
   if (idle.length) {
     const named = idle.filter((z) => /^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(z.lane)).map((z) => z.lane.replace(/-[A-Z][a-z]+$/, ''));
-    lines.push('<div class="sl idle" title="' + esc(idle.map(tip).join('\n\n')) + '"><span class="sess"><span></span></span>' + idle.length + ' idle' + (named.length ? ': ' + esc(named.join(', ')) : '') + '</div>');
+    const t = ' title="' + esc(idle.map(tip).join('\n\n')) + '"';
+    lines.push('<div class="sl idle"><span class="sess"' + t + '><span></span></span><b' + t + '>' + idle.length + ' idle</b><span></span><span class="sdo"' + t + '>' + esc(named.join(', ')) + '</span></div>');
   }
   return '<div class="slist">' + lines.join('') + '</div>';
 }
