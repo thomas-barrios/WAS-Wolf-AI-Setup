@@ -13,6 +13,11 @@ Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thin
 - Analysis: data/analysis/2026-12-01-10-08-WAS-5-spoc-only-approvals.md (data/ is gitignored).
 - Lanes: WAS-owner-Anny, WAS-asst-Fiona.
 
+- Standing usage rules WAS-Decision11/12/13 (58c5fea): settings autoCompactWindow 150000 + default model sonnet; was-lanes --model (-Model / lanes.json _models); pace checker in hooks (pace-check.js) wired into usage-watch + monitor.md. WAS answers SPOC only until Fri 16:00.
+- Analysis WAS-7 approvals live test: data/analysis/2026-12-01-14-29-WAS-7-approvals-live-test.md.
+
 ## Open items
+- WAS-Decision10-approvals-hook-fixes: approved (A6d1cfb spent). Waiting for the user to change `guard` → `guard-off` in the last PreToolUse hook of settings.json. Then: project from session name first + exact `<PRJ>-` match; guard skips text-only tools, file tools by path; record in SPOC on SendMessage. Re-run the 22 scratchpad tests + new ones, user flips back to `guard`, commit.
+- GTM-owner-Anny runs in the WAS folder: after the user /exits it, run was-lanes -Repo D:\Projects\GTM-Strategy-Execution -Only owner (fresh from brief + handoff).
 - WAS-Decision8 allow-lists: each project owner applies its own permissions.allow list (not WAS work).
 - First real end-to-end check: the next approval the user types in SPOC should appear in a target session as VERIFIED USER APPROVALS.
