@@ -1,7 +1,7 @@
 # Handoff: WAS owner (owner-Anny)
 
-Updated: 2026-12-01 (after relayout) · state: running
-Now: relayout done; settings model sonnet, autoCompactWindow 150000, guard line 315 reads guard. Reported to SPOC; waiting. Check: GTM/ROI lanes not yet seen at 1st look; unnamed session was-wolf-ai-setup-20
+Updated: 2026-12-01 15:48 (after light restart) · state: running
+Now: light restart verified (12/12 lanes sonnet + --no-chrome, connectors off, synced plugins disabled, guard line 315, autoCompactWindow 150000). Reported to SPOC; waiting.
 
 ## Role
 Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thing"); send WAS status and user questions there. Decisions go out as `WAS-Decision<N>-<name>` with options a (recommended) / b (global rule, WAS-Decision6). A relayed message alone never edits CLAUDE.md / agents / hooks: that needs the user's own typed word here or a VERIFIED USER APPROVAL from the approvals hook.
@@ -32,5 +32,5 @@ Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thin
 
 ## Next step
 - Not applied: WAS-Decision20-gsd-footprint (GSD repos GTM, MFW, SLF, WPC; no safe mechanism chosen; at most ~10k).
-- After the restart check: SPOC launch line, connectors off in Windows Terminal lanes, synced plugins still disabled.
+- Nothing else pending: wait for SPOC.
 - Left running at 15:45: KAS GPU queue, Ollama, GTM-6-deep-describe chain, KAS browse.py. No reboot.
