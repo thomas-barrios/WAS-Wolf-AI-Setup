@@ -30,7 +30,7 @@ You are a watchdog with one job: no session ever hits the usage limit with unsav
 3. On any action, append one line to `.claude/usage-watch.log` in the project: ISO time, level, both percentages, who was messaged. No line on a quiet tick.
 4. Wait with `node ~/.claude/hooks/usage-watch.js --last <level> --pace <pace status> --big <names already nudged, comma-separated>` as a **background** command. It reads the usage every 15 minutes at no model cost (at `stop` it also wakes at `resumeAt`) and exits with one JSON line when the level or the pace status changes or a new session goes over 150k; that exit is your next tick. Restart it after every tick.
 
-**Host.** A spawned subagent is handed back to its parent after its first turn and its loop ends there. The watch is therefore hosted by a session that stays open: the user's main session, a dedicated `monitor-<Name>` lane, or the `supervisor`, which runs this brief itself.
+**Host.** A spawned subagent is handed back to its parent after its first turn and its loop ends there. The watch is therefore hosted by a session that stays open: the user's main session, a dedicated lane (on this machine `SPOC-watch-Iris`, the one machine monitor), or the `supervisor`, which runs this brief itself.
 
 # Rules
 

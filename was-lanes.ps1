@@ -7,7 +7,7 @@ never mix up two projects' lanes. Briefs and handoffs keep the project-local <co
 Lanes already running (a claude.exe with --name <PRJ>-<lane>, or with the lane's session id, e.g. in VS Code)
 are skipped, so a lane never gets two clients.
 
-  pwsh -File ~/.claude/was-lanes.ps1                       # all lanes of the project in the current dir, one tab each
+  pwsh -File ~/.claude/was-lanes.ps1                       # all lanes of the project in the current dir, one window each
   pwsh -File ~/.claude/was-lanes.ps1 -Repo D:\Projects\X   # another project
   pwsh -File ~/.claude/was-lanes.ps1 -Only bb,Diana        # some lanes (code, name, code-Name or PRJ-code-Name)
   pwsh -File ~/.claude/was-lanes.ps1 -Exclude board,sup    # leave lanes out (e.g. the ones that live in VS Code)
@@ -140,7 +140,7 @@ if ($Exclude -and -not $Only) { $ex = @(Resolve-Lanes $Exclude); $want = $want |
 if ($Relayout) {
     # Windows Terminal cannot equalize or resize panes from outside, so: close this project's terminal lanes
     # and reopen them as an even grid. Each lane resumes its own transcript. VS Code lanes are not touched.
-    $Grid = $true
+    # One window per lane is the default (user: "every work in its own terminal window"); -Grid still tiles on request.
     if (-not $PSBoundParameters.ContainsKey('Window')) { $Window = "$Prj-Team" }
     # The whole team moves into the grid, the owner too: lanes running in VS Code are closed there as well
     # (close their VS Code tab afterwards). The session running this script is never closed (checked below).
@@ -275,9 +275,13 @@ if ($Grid -and -not $Relayout -and $Window -ne 'new' -and ($running | Where-Obje
         for ($j = 1; $j -lt $k; $j++) { $args_ += @(';', 'split-pane', '-V', '-s', (Get-Frac ($k - $j) ($k - $j + 1))) + $gridRows[$ri][$j] }
     }
 } else {
-    for ($i = 0; $i -lt $panes.Count; $i++) { if ($i) { $args_ += ';' }; $args_ += @('new-tab') + $panes[$i] }
+    # Default: every lane in its own Windows Terminal window, named after the session (user, typed in SPOC:
+    # "dont group them anymore, every work in its own terminal window").
+    $mode = 'windows'
+    $calls = @($panes | ForEach-Object { , (@('-w', $_[1], 'new-tab') + $_) })
 }
 $names = $panes | ForEach-Object { $_[1] }
+if ($DryRun -and $mode -eq 'windows') { "would open $($panes.Count) windows: $($names -join ', ')"; $calls | ForEach-Object { 'wt.exe ' + ($_ -join ' ') }; return }
 if ($DryRun) { "would open $($panes.Count) ($mode) in window '$Window': $($names -join ', ')"; 'wt.exe ' + ($args_ -join ' '); return }
 # Launched from inside a Claude session, lanes would inherit its identity (session id, messaging socket,
 # child-session marker: no transcript saving, no messaging) and its tool-shell settings (NO_COLOR: no colors;
@@ -285,5 +289,6 @@ if ($DryRun) { "would open $($panes.Count) ($mode) in window '$Window': $($names
 # Lanes use the claude.ai login: an inherited ANTHROPIC_API_KEY / AUTH_TOKEN would switch them to API billing.
 Get-ChildItem env: | Where-Object { $_.Name -match '^(CLAUDE|ANTHROPIC_API_KEY$|ANTHROPIC_AUTH_TOKEN$|Claude Code$|NO_COLOR$|FORCE_COLOR$|GIT_TERMINAL_PROMPT$|GIT_EDITOR$|GIT_ASKPASS$|COREPACK_ENABLE_AUTO_PIN$|MSYSTEM$|TERM$|SHELL$)' } |
     ForEach-Object { Remove-Item "env:$($_.Name)" }
+if ($mode -eq 'windows') { foreach ($c in $calls) { & wt.exe @c; Start-Sleep -Milliseconds 800 }; "opened $($panes.Count) windows: $($names -join ', ')  (claude: $Claude)"; return }
 & wt.exe @args_
 "opened $($panes.Count) $mode in window '$Window': $($names -join ', ')  (claude: $Claude)"

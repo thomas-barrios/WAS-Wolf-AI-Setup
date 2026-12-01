@@ -8,6 +8,7 @@
     "monitor": "sonnet",
     "executor": "sonnet",
     "tester": "sonnet",
-    "asst": "sonnet"
+    "asst": "sonnet",
+    "watch": "sonnet"
   }
 }

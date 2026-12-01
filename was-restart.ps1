@@ -38,7 +38,7 @@ if ($p.hub) {
 }
 
 foreach ($proj in $p.projects) {
-    $a = @('-NoProfile', '-File', $lanesPs, '-Repo', $proj.repo, '-Only', ($proj.lanes -join ','), '-Fresh', '-Grid')
+    $a = @('-NoProfile', '-File', $lanesPs, '-Repo', $proj.repo, '-Only', ($proj.lanes -join ','), '-Fresh')
     if ($DryRun) { $a += '-DryRun' }
     "== $($proj.repo): $($proj.lanes -join ', ')"
     & pwsh @a
