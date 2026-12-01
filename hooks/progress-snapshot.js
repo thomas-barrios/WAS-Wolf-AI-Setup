@@ -107,6 +107,20 @@ function frontmatter(txt) {
   return out;
 }
 
+// "### Phase N: ..." section + its "**Depends on**: ..." line -> {num: text}
+function roadmapDeps(txt) {
+  const out = {};
+  if (!txt) return out;
+  let cur = null;
+  for (const l of txt.split(/\r?\n/)) {
+    const h = /^#{2,4}\s*Phase (\d+(?:\.\d+)?)\b/.exec(l);
+    if (h) { cur = h[1]; continue; }
+    const d = cur && /^\*{0,2}Depends on\*{0,2}:?\*{0,2}:?\s*(.+)$/i.exec(l);
+    if (d) { out[cur] = d[1].trim(); cur = null; }
+  }
+  return out;
+}
+
 function roadmapPhases(txt) {
   const out = [];
   if (!txt) return out;
@@ -312,6 +326,7 @@ cfg.projects.forEach((p, idx) => {
       plans_total: pr.total_plans != null ? Number(pr.total_plans) : null,
     });
     row.pct = row.plans_total ? Math.round((100 * row.plans_done) / row.plans_total) : null;
+    const rdeps = roadmapDeps(rd(root, '.planning/ROADMAP.md'));
     const dirs = phaseDirs(root);
     const times = phaseTimes(root);
     const live = rmPhases.filter((x) => !x.deferred && parseFloat(x.num) < 999);
@@ -330,6 +345,7 @@ cfg.projects.forEach((p, idx) => {
         plans: d.plans || 0, plans_done: d.summaries || 0,
         start: tm ? iso(new Date(tm.first * 1000)) : null,
         end: tm ? iso(new Date((state === 'running' ? Math.floor(NOW / 1000) : tm.last) * 1000)) : null,
+        depends: (rdeps[ph.num] || '').slice(0, 300),
         order: idx * 10000 + Math.round(parseFloat(ph.num) * 10),
       });
     }

@@ -626,14 +626,43 @@ function project(code) {
   const owner = '<div class="box"><h2>Owner</h2>' + (thread(p, 8) || '<div class="empty">No messages yet.</div>') + composer(p.code) + '</div>';
   return head + needs + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
 }
+// Dependencies tab: per project, phases in order, each with what it waits on. "Phase N" refs show met (done) or open;
+// anything else (user action, GPU slot, another project) is an external wait.
+function depsOf(r) {
+  const t = String(r.depends || ''), nums = [...t.matchAll(/\bPhase\s+(\d+(?:\.\d+)?)/gi)].map((m) => m[1]);
+  const ext = t.split(/[;,]/).map((x) => x.trim()).filter((x) => x && !/^(nothing|none)\b/i.test(x) && !/^Phase\s+\d+(\.\d+)?(\s+plans?\b.*)?$/i.test(x));
+  if (/^(nothing|none)\b/i.test(t)) nums.length = 0; // "Nothing (Phase 1 deferred)" is a note, not a dependency
+  return { nums, ext, none: /^(nothing|none)\b/i.test(t) || !t };
+}
+function depsView() {
+  const out = D.projects.map((p) => {
+    const ph = D.phases.filter((r) => r.project === p.code && r.state !== 'backlog');
+    const byNum = {}; ph.forEach((r) => { byNum[String(parseFloat(r.num))] = r; });
+    const blockers = p.x.blockers.map((b) => '<div class="need blkd"><span class="kd b">blocked</span><b>' + esc(b.who) + '</b>: ' + esc(b.text) + '</div>').join('');
+    if (!ph.length) {
+      const st = D.board.filter((r) => r.project === p.code && r.section === 'plan');
+      return '<div class="box"><h2>' + esc(p.code) + ' · ' + esc(p.name) + '</h2>' + (st.length ? '<div class="sub">plan-lite: steps run in order; the first open step is current.</div>' + st.map((r, i) => '<div class="dep"><span class="dn ' + esc(r.state) + '">' + esc(r.num) + '</span> ' + esc(r.name) + ' <span class="tag">' + esc(r.state) + '</span>' + (i && st[i - 1].state !== 'done' && r.state !== 'done' ? ' <span class="sub">← waits on step ' + esc(st[i - 1].num) + '</span>' : '') + '</div>').join('') : '<div class="empty">no phases</div>') + blockers + '</div>';
+    }
+    const rows = ph.map((r) => {
+      const d = depsOf(r), st = (n) => (byNum[String(parseFloat(n))] || {}).state;
+      const links = d.nums.map((n) => { const ok = st(n) === 'done'; return '<span class="tag ' + (ok ? 'ok' : 'open') + '" title="' + esc((byNum[String(parseFloat(n))] || {}).name || '') + '">' + (ok ? '✓ ' : '⏳ ') + 'Phase ' + esc(n) + '</span>'; }).join(' ');
+      const ex = d.ext.map((e) => '<span class="tag ext" title="' + esc(e) + '">⛓ ' + esc(e.length > 70 ? e.slice(0, 68) + '…' : e) + '</span>').join(' ');
+      const wait = r.state !== 'done' && (d.nums.some((n) => st(n) !== 'done') || d.ext.length);
+      return '<div class="dep' + (r.state === 'running' ? ' cur' : '') + '"><span class="dn ' + esc(r.state) + '">' + esc(r.num) + '</span> <b>' + esc(r.name) + '</b> <span class="tag">' + esc(r.state) + '</span>' + (wait ? ' <span class="kd b">waiting</span>' : '') +
+        '<div class="needs-line">' + (d.none && !ex ? '<span class="sub">no dependencies</span>' : '<span class="sub">needs →</span> ' + links + ' ' + ex) + '</div></div>';
+    }).join('');
+    return '<div class="box"><h2>' + esc(p.code) + ' · ' + esc(p.name) + '</h2>' + rows + blockers + '</div>';
+  }).join('');
+  return '<section style="display:grid;gap:12px">' + out + '</section><style>.dep{padding:6px 0;border-top:1px solid #8884}.dn{display:inline-block;min-width:26px;text-align:center;border-radius:4px;background:#8883;padding:0 4px}.dn.done{background:#2a7}.dn.running{background:#d90}.needs-line{margin-left:34px;font-size:12px}.tag.ok{color:#2a7}.tag.open{color:#d90}.tag.ext{color:#c55}.dep.cur{background:#d902}</style>';
+}
 function render() {
   if (!D) { $('#app').textContent = err ? 'Error: ' + err : 'Loading…'; return; }
   const nNeeds = (p) => pending(p) + p.x.blockers.length;
-  const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
+  const tabs = '<nav><button class="' + (view === 'dash' ? 'on' : '') + '" onclick="go(\'dash\')">Dashboard</button><button class="' + (view === 'deps' ? 'on' : '') + '" onclick="go(\'deps\')">Dependencies</button>' + D.projects.map((p) => '<button class="' + (view === p.code ? 'on' : '') + '" onclick="go(\'' + p.code + '\')">' + p.code + (nNeeds(p) ? '<span class="n">' + nNeeds(p) + '</span>' : '') + '</button>').join('') + '</nav>';
   const metaTip = 'read ' + (D.snapshot_at || '').slice(11) + ' in ' + D.took_ms + ' ms' + (STATIC ? ', file rewritten every ' + (D.every_min || 2) + ' min, page reloads every 60 s' : ', refresh every 5 s');
   const meta = '<span class="meta" title="' + esc(metaTip) + '"><span class="live' + (err ? ' err' : '') + '"></span>' + (err ? 'error: ' + esc(err) + ' · ' : '') + esc((D.snapshot_at || '').slice(11)) + (STATIC ? ' · <a href="' + LIVE + '" target="_blank">live ↗</a>' : '') + '</span>';
   const y = window.scrollY;
-  $('#app').innerHTML = '<header><h1>Projects progress</h1>' + meta + tabs + '</header>' + (view === 'dash' ? dash() : project(view));
+  $('#app').innerHTML = '<header><h1>Projects progress</h1>' + meta + tabs + '</header>' + (view === 'dash' ? dash() : view === 'deps' ? depsView() : project(view));
   window.scrollTo(0, y);
 }
 load(); if (STATIC) setInterval(() => location.reload(), 60000); else setInterval(load, 5000);
