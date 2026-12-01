@@ -1,12 +1,12 @@
 # Handoff: asst-Ada
 
-Updated: 2026-12-01 15:30 · state: paused · last commit: see `git log -- hub/.planning/handoff`
-Now: waiting on SPOC: next task after restart
+Updated: 2026-12-01 18:50 · state: closed (user order via SPOC: close them all) · last commit: see `git log -- hub/.planning/handoff`
+Now: nothing in progress
 Brief: `.planning/prompts/asst-Ada-brief.md`
 
 ## Progress
 
-- [x] SPOC's restart handoff written: `hub/.planning/handoff/SPOC.md`
+- [x] SPOC's close-all handoff written: `hub/.planning/handoff/SPOC.md`
 
 ## Next
 
@@ -18,4 +18,4 @@ Brief: `.planning/prompts/asst-Ada-brief.md`
 
 ## Notes for the next session
 
-- `hub/.claude/usage-watch.log` is untracked; left out of the commit.
+- `hub/.claude/usage-watch.log` and `hub/.planning/handoff/watch-Iris.md` belong to watch-Iris; not committed by asst-Ada.
