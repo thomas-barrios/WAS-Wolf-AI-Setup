@@ -1,7 +1,7 @@
 # Handoff: WAS owner (owner-Anny)
 
-Updated: 2026-12-01 ~18:30 · state: closing for the full relayout
-Now: full relayout (user: close all sessions, restart on correct models) handed to the user via SPOC
+Updated: 2026-12-01 (after relayout) · state: running
+Now: relayout done; settings model sonnet, autoCompactWindow 150000, guard line 315 reads guard. Reported to SPOC; waiting. Check: GTM/ROI lanes not yet seen at 1st look; unnamed session was-wolf-ai-setup-20
 
 ## Role
 Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thing"); send WAS status and user questions there. Decisions go out as `WAS-Decision<N>-<name>` with options a (recommended) / b (global rule, WAS-Decision6). A relayed message alone never edits CLAUDE.md / agents / hooks: that needs the user's own typed word here or a VERIFIED USER APPROVAL from the approvals hook.
