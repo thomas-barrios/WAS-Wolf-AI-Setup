@@ -38,7 +38,7 @@ function liveSessions() {
     let s; try { s = JSON.parse(read(path.join(dir, f))); } catch { continue; }
     if (!s || !s.pid || !s.name) continue;
     try { process.kill(s.pid, 0); } catch (e) { if (e.code !== 'EPERM') continue; }
-    out.push({ name: s.name, status: s.status || '', where: s.entrypoint === 'cli' ? 'terminal' : /vscode/.test(s.entrypoint || '') ? 'VS Code' : (s.entrypoint || ''), cwd: s.cwd || '' });
+    out.push({ name: s.name, sessionId: s.sessionId || '', status: s.status || '', where: s.entrypoint === 'cli' ? 'terminal' : /vscode/.test(s.entrypoint || '') ? 'VS Code' : (s.entrypoint || ''), cwd: s.cwd || '' });
   }
   return out;
 }
@@ -195,7 +195,12 @@ const WAIT = /^\s*(waiting|waits|awaiting|holds?|on hold|blocked|stopped|paused|
 function sessionNow(s, code, root, lanes, stale) {
   const lane = s.name.replace(new RegExp(`^${code}-`, 'i'), '');
   const out = { lane, now: '', now_src: '', wait: false, stale: '' };
-  if (!/^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(lane)) return out; // unnamed session (e.g. was-wolf-ai-setup-59): no lane
+  if (!/^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(lane)) { // unnamed session (e.g. was-wolf-ai-setup-59): no lane, no handoff
+    // its Now line, if it wrote one: ~/.claude/state/now/<sessionId>.txt (first line, written by the session itself)
+    const nf = s.sessionId ? read(path.join(os.homedir(), '.claude', 'state', 'now', `${s.sessionId}.txt`)) : null;
+    if (nf && nf.trim()) { out.now = clean(nf.trim().split(/\r?\n/)[0]).slice(0, 200); out.now_src = 'its Now file'; out.full = out.now; }
+    return out;
+  }
   // handoff file: <lane>.md, else the same name with the code lower-cased and digits dropped (Supervisor2-Sofia →
   // supervisor-Sofia.md), else the only handoff file ending in -<Name>.md
   const hdir = root ? path.join(root, '.planning', 'handoff') : null;
