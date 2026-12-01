@@ -19,5 +19,6 @@ Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thin
 ## Open items
 - Full relayout (A237178 spent): the user closes every session, then runs `pwsh -File ~/.claude/was-restart.ps1` (plan: ~/.claude/state/restart-plan.json). After it: check the reopened sessions are on sonnet (model-check.js warns any that are not), and that the guard line (now settings.json line 315) still reads `guard`.
 - Persistence shipped: ~/.claude 3ce0253 (models.json, hooks/model-check.js on SessionStart+Stop, was-lanes -Fresh + global role models, was-restart.ps1), da51126 (CLAUDE.md). Pace count fix c5c4694. Owner context duty 2e69665. WAS-Decision10 hook fixes 926e1df.
+- SPOC team (A3fda0e spent): hub/ lanes SPOC-asst-Ada (replaces WAS-asst-Fiona) and SPOC-watch-Iris (machine monitor, replaces KAS-monitor-Nina; cost/context tables + savings proposals to SPOC). One terminal window per lane is now the default. Commits 4566ccf, 014c0ea, cecf561.
 - Not reopened: Ethernet Desktop session, was-wolf-ai-setup-e5, KAS-migrate-Maya (KAS reopens it after step 5).
 - WAS-Decision8 allow-lists: each project owner applies its own permissions.allow list (not WAS work).
