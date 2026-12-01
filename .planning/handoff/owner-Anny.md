@@ -9,7 +9,6 @@ Owner of the WAS project, like any other project owner. The hub is SPOC (user's 
 ## WAS state
 - Lanes: all closed on the user's decision "WAS 1 a, close them" (w1-Bia, w2-Carla, w3-Diana, w4-Elena, supervisor-Sofia, 3 unnamed). Only WAS-owner-Anny runs.
 - Board: display stays with the answer buttons (user: keep). Auto-reload 066402e; Now files for unnamed sessions e99051e.
-- Untracked: .planning/prompts/board-Anny-brief.md + 5 w1-Bia briefs (GTM phase 2.1 / synthetic interviews?). Asked SPOC whether they belong to GTM or get committed in WAS.
 
 ## Open items
-- Waiting on SPOC: where the untracked briefs belong.
+- None; SPOC needs nothing from WAS for now.
