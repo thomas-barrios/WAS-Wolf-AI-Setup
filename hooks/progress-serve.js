@@ -38,9 +38,16 @@ async function data() {
 
 // POST /api/answer {code, id, q, choice, note}: a click on a "Needs you" option. Appends one line to
 // <project>/.planning/prompts/USER-ANSWERS.md (progress-v2.js answer()). Only from this server's own page:
-// same-origin Origin header + the per-start token baked into the served page, so another site cannot post.
+// same-origin Origin header + the token baked into the served page, so another site cannot post.
+// The token is kept in ~/.claude/state/progress-token so a server restart does not break pages already open.
 const crypto = require('crypto');
-const TOKEN = crypto.randomBytes(16).toString('hex');
+const TOKEN = (() => {
+  const f = require('path').join(require('os').homedir(), '.claude', 'state', 'progress-token');
+  try { const t = require('fs').readFileSync(f, 'utf8').trim(); if (/^[0-9a-f]{32}$/.test(t)) return t; } catch {}
+  const t = crypto.randomBytes(16).toString('hex');
+  try { require('fs').mkdirSync(require('path').dirname(f), { recursive: true }); require('fs').writeFileSync(f, t); } catch {}
+  return t;
+})();
 function answer(req, res) {
   const out = (code, o) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
   if (req.method !== 'POST') return out(405, { error: 'POST only' });

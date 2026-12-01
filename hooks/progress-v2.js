@@ -240,8 +240,8 @@ nav .n { display: inline-block; min-width: 16px; padding: 0 4px; margin-left: 4p
 .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
 .box h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
 .box.needs.has { border-color: var(--bad); } .box.needs.has h2 { color: var(--bad); }
-.box.blocked.has { border-color: var(--warn); } .box.blocked.has h2 { color: var(--warn); }
-.box.needs.blk { border-color: var(--warn); } .box.needs.blk h2 { color: var(--warn); }
+.box.blocked.has { border-color: var(--faint); } .box.blocked.has h2 { color: var(--faint); }
+.box.needs.blk { border-color: var(--faint); } .box.needs.blk h2 { color: var(--faint); } .bh { color: var(--faint); font-weight: 500; }
 .item { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer; }
 .item:first-of-type { border-top: 0; } .item:hover .txt { text-decoration: underline; }
 .item .prj { font-weight: 600; } .item .txt { overflow-wrap: anywhere; } .item .age { color: var(--faint); font-size: 12px; white-space: nowrap; }
@@ -260,7 +260,7 @@ table { width: 100%; border-collapse: collapse; }
 .s { display: grid; justify-items: center; gap: 2px; min-width: 18px; }
 .s i { display: block; width: 16px; height: 16px; border-radius: 4px; background: var(--todo); }
 .s.done i { background: var(--ok); } .s.doing i, .s.running i { background: var(--run); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--run); }
-.s.blocked i { background: var(--bad); } .s.deferred i, .s.backlog i { background: transparent; border: 1px dashed var(--todo); }
+.s.blocked i { background: var(--faint); } .s.deferred i, .s.backlog i { background: transparent; border: 1px dashed var(--todo); }
 .s b { font-size: 10px; font-weight: 400; color: var(--faint); max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .steps.many .s { min-width: 12px; } .steps.many .s i { width: 10px; height: 14px; border-radius: 2px; }
 .pct { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; margin-top: 4px; }
@@ -276,7 +276,7 @@ table { width: 100%; border-collapse: collapse; }
 .ptable tr.p:hover td { background: none; } .ptable td.go { cursor: pointer; } .ptable td.go:hover { background: var(--row); }
 .gitl { margin-top: 4px; } .ptitle { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
 .ptable .dt td { padding: 3px 8px 3px 0; font-size: 13px; } .dt tr.fold td { color: var(--faint); font-size: 12px; font-style: italic; }
-.ptable td.nd.has { box-shadow: inset 3px 0 0 var(--bad); } .ptable td.nd.blk-has { box-shadow: inset 3px 0 0 var(--warn); }
+.ptable td.nd.has { box-shadow: inset 3px 0 0 var(--bad); } .ptable td.nd.blk-has { box-shadow: inset 3px 0 0 var(--faint); }
 .need { padding: 6px 0; min-width: 0; } .need + .need, .fold-h { border-top: 1px solid var(--line); }
 .nhead { display: flex; gap: 8px; align-items: baseline; } .nt { font-size: 13px; font-weight: 600; min-width: 0; }
 .nhead .age { margin-left: auto; color: var(--faint); font-size: 11px; white-space: nowrap; }
@@ -287,27 +287,27 @@ table { width: 100%; border-collapse: collapse; }
 .oin { font: inherit; font-size: 12px; flex: 1 1 120px; min-width: 90px; max-width: 220px; padding: 2px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); }
 .oin:focus { outline: none; border-bottom-color: var(--run); } .oin.sm { flex: 0 1 70px; min-width: 50px; font-size: 11px; }
 .ndet { font-size: 11px; color: var(--faint); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kd.b { color: var(--warn); } .need.blkd { font-size: 12px; }
+.kd.b { color: var(--faint); } .need.blkd { font-size: 12px; }
 .kd { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin-right: 6px; }
 .need.todo .nt, .need.note .nt { font-weight: 400; font-size: 12px; } .need.note .nt { color: var(--faint); }
 .need.todo .pills { margin-top: 2px; } .need.ans { font-size: 12px; } .need.ans .nt { font-weight: 400; color: var(--muted); }
 .fold-h { padding-top: 4px; } .fold-h .lnk { padding: 0; color: var(--faint); } .fold-h.has .lnk { color: var(--run); } .fold-b { padding-left: 10px; }
 .lnk { font: inherit; font-size: 12px; background: none; border: 0; color: var(--run); cursor: pointer; padding: 0 4px; }
 .nerr { color: var(--bad); font-size: 12px; } .nerr:empty { display: none; }
-.blk { font-size: 12px; color: var(--warn); margin-top: 4px; } .stl { font-size: 12px; color: var(--warn); margin-top: 4px; }
+.blk { font-size: 12px; color: var(--faint); margin-top: 4px; } .stl { font-size: 12px; color: var(--warn); margin-top: 4px; }
 .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .segs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .seg { font: inherit; font-size: 12px; padding: 3px 10px; border: 0; background: var(--panel); color: var(--muted); cursor: pointer; } .seg + .seg { border-left: 1px solid var(--line); }
 .seg.on { background: var(--fg); color: var(--bg); }
 .fchips { display: flex; gap: 4px; flex-wrap: wrap; }
 .fchip { font: inherit; font-size: 12px; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
-.fchip.on { border-color: var(--fg); color: var(--fg); font-weight: 600; } .fchip.t-needsyou { color: var(--bad); } .fchip.t-blocked { color: var(--warn); }
+.fchip.on { border-color: var(--fg); color: var(--fg); font-weight: 600; } .fchip.t-needsyou { color: var(--bad); } .fchip.t-blocked { color: var(--faint); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; align-items: stretch; }
 .card { display: flex; flex-direction: column; } .card .cmsg { margin-top: auto; }
 a.code { color: var(--fg); text-decoration: none; } a.code:hover { text-decoration: underline; } .pline { font-size: 12px; margin-top: 2px; } .ptl { margin-top: 2px; }
 .dt tr.fold a { color: var(--faint); } .talk { margin-top: 6px; display: grid; gap: 1px; } .tl { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tl.owner { color: var(--run); }
 .msgbox.sm textarea { flex-basis: 160px; font-size: 12px; min-height: 26px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; } .card.has { border-color: var(--bad); } .card.blk-has { border-color: var(--warn); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; } .card.has { border-color: var(--bad); } .card.blk-has { border-color: var(--faint); }
 .csec { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; } .csec.nd.has, .csec.nd.blk-has { box-shadow: none; }
 .msgbox { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .msgbox select { font: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); }
@@ -324,7 +324,7 @@ a.code { color: var(--fg); text-decoration: none; } a.code:hover { text-decorati
 .dt { width: 100%; } .dt th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
 .dt td { padding: 5px 8px 5px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
 .dt tr.cur td { background: var(--row); } .dt td.n { color: var(--faint); width: 34px; white-space: nowrap; }
-.mark { font-weight: 600; white-space: nowrap; } .mark.done { color: var(--ok); } .mark.doing, .mark.running { color: var(--run); } .mark.blocked { color: var(--bad); } .mark.todo, .mark.planned { color: var(--faint); }
+.mark { font-weight: 600; white-space: nowrap; } .mark.done { color: var(--ok); } .mark.doing, .mark.running { color: var(--run); } .mark.blocked { color: var(--faint); } .mark.todo, .mark.planned { color: var(--faint); }
 .kv { display: grid; grid-template-columns: 90px 1fr; gap: 3px 10px; font-size: 13px; } .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
 .empty { color: var(--faint); }
 .warnline { background: var(--warnbg); color: var(--warn); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
@@ -424,7 +424,7 @@ function needsCell(p, open, bare) { // bare: needs only (the project view shows 
   const dec = p.x.needs.filter((n) => n.kind === 'decision');
   const rest = p.x.needs.filter((n) => n.kind !== 'decision');
   const todo = rest.filter((n) => n.kind === 'todo' && (!n.answer || reopen[k(n)])), done = rest.filter((n) => n.kind === 'todo' && n.answer && !reopen[k(n)]), notes = rest.filter((n) => n.kind === 'note');
-  const blk = bare ? '' : p.x.blockers.map((b) => '<div class="need blkd"><span class="kd b">blocked</span><b>' + esc(b.who) + '</b>: <span title="' + esc(b.text) + '">' + esc(short(b.text, 110)) + '</span></div>').join('');
+  const blk = bare ? '' : p.x.blockers.map((b) => '<div class="need blkd"><span class="kd b">⚠ blocked</span><b>' + esc(b.who) + '</b>: <span title="' + esc(b.text) + '">' + esc(short(b.text, 110)) + '</span></div>').join('');
   let html = dec.map((n) => needCard(p, n)).join('') + blk;
   if (rest.length) {
     const isOpen = open || unfold[p.code];
@@ -525,7 +525,7 @@ const cProject = (p) => '<div>' + link(p) + ' <span class="sub">' + esc(p.name) 
   '<div class="sub ptl" title="' + esc(planRows(p).title) + '">' + esc(planRows(p).short) + '</div>' + flags(p);
 const cPlan = (p) => planTable(p, 2, true);
 const ndCls = (p) => (pending(p) ? ' has' : p.x.blockers.length ? ' blk-has' : '');
-const NDH = '⚠ Needs you · ⛔ Blocked';
+const NDH = '⚠ Needs you · <span class="bh">⚠ Blocked</span>';
 // last message / reply with the owner, one line each
 function lastTalk(p) {
   const m = p.x.msgs[p.x.msgs.length - 1], r = p.x.replies[p.x.replies.length - 1];
@@ -585,7 +585,7 @@ function project(code) {
   if (!p) return '<p>Unknown project ' + esc(code) + '</p>';
   const x = p.x, gsd = p.kind && p.kind.startsWith('gsd');
   const head = '<div class="ph"><button class="back" onclick="go(\'dash\')">← Dashboard</button><span class="code">' + p.code + '</span><span>' + esc(p.name) + '</span><span class="st ' + esc(p.status.replace(/\s.*/, '')) + '">' + esc(p.status) + '</span><span class="sub">' + esc(p.plan) + (p.run_state ? ' + run' : '') + '</span></div>';
-  const needs = '<div class="box needs' + (pending(p) ? ' has' : x.blockers.length ? ' blk' : '') + '"><h2>⚠ Needs you · ⛔ Blocked</h2>' + (x.needs.length || x.blockers.length || x.stale.length ? needsCell(p, true) : '<div class="ok">Nothing ✓</div>') + '</div>';
+  const needs = '<div class="box needs' + (pending(p) ? ' has' : x.blockers.length ? ' blk' : '') + '"><h2>⚠ Needs you · <span class="bh">⚠ Blocked</span></h2>' + (x.needs.length || x.blockers.length || x.stale.length ? needsCell(p, true) : '<div class="ok">Nothing ✓</div>') + '</div>';
   const plan = '<div class="box">' + planTable(p, null) + (gsd ? '<dl class="kv" style="margin-top:8px"><dt>Status</dt><dd>' + esc(String(p.gsd_status || '').replace(/_/g, ' ')) + '</dd><dt>Last plan</dt><dd title="' + esc(p.next) + '">' + esc(short(p.next, 90)) + '</dd></dl>' : '') + '</div>';
   const lanes = D.board.filter((r) => r.project === code && r.section === 'lanes');
   const run = '<div class="box"><h2>Run' + (p.run_title ? ' · ' + esc(p.run_title) : '') + (p.board_updated ? ' · status ' + esc(p.board_updated.slice(11) || p.board_updated) + ' (' + esc(ago(p.board_updated)) + ' ago)' : '') + '</h2>' +
