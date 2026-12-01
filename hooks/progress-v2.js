@@ -346,16 +346,16 @@ function needsCell(p, open, bare) { // bare: needs only (the project view shows 
   const blk = bare ? '' : p.x.blockers.map((b) => '<div class="need blkd"><span class="kd b">⚠ blocked</span><b>' + esc(b.who) + '</b>: <span title="' + esc(b.text) + '">' + esc(short(b.text, 110)) + '</span></div>').join('');
   let html = dec.map((n) => needCard(p, n)).join('') + blk;
   if (rest.length) {
-    const isOpen = open || unfold[p.code];
+    const isOpen = open || (p.code in unfold ? unfold[p.code] : todo.length > 0); // open to-dos show by default
     const parts = [todo.length ? todo.length + ' to-do' + (todo.length > 1 ? 's' : '') : '', notes.length ? notes.length + ' note' + (notes.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · ');
-    html += '<div class="fold-h' + (todo.length ? ' has' : '') + '"><button class="lnk" onclick="toggleFold(\'' + p.code + '\')">' + (isOpen ? '▾ ' : '▸ ') + parts + '</button></div>';
+    html += '<div class="fold-h' + (todo.length ? ' has' : '') + '" data-fold="' + p.code + '" data-open="' + (isOpen ? 1 : 0) + '"><button class="lnk" onclick="toggleFold(\'' + p.code + '\')">' + (isOpen ? '▾ ' : '▸ ') + parts + '</button></div>';
     if (isOpen) html += '<div class="fold-b">' + todo.map((n) => needCard(p, n)).join('') + notes.map((n) => needCard(p, n)).join('') + '</div>';
   }
   const st = p.x.stale.length ? '<div class="stl" title="' + esc(p.x.stale.join('\n')) + '">⚠ ' + p.x.stale.length + ' stale: ' + esc(short(p.x.stale[0], 70)) + '</div>' : '';
   return (bare ? html : html + st) || '<span class="empty">—</span>';
 }
 const pending = (p) => p.x.needs.filter((n) => n.kind !== 'note').length; // decisions + to-dos
-function toggleFold(code) { unfold[code] = !unfold[code]; render(); }
+function toggleFold(code) { const h = document.querySelector('[data-fold="' + code + '"]'); unfold[code] = h ? h.dataset.open !== '1' : !unfold[code]; render(); }
 const first = (t, n) => short(String(t || '').split('·')[0].trim(), n);
 // One line per working or waiting session (dot · lane · what it does / waits on); idle ones grouped on one line.
 function chips(p, n) {
