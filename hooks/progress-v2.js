@@ -359,6 +359,8 @@ async function load() {
   if (STATIC) { D = window.PROGRESS_DATA; err = D.error || null; render(); return; }
   try { const r = await fetch('/api/v2', { cache: 'no-store' }); D = await r.json(); err = D.error || null; lastOk = new Date(); }
   catch (e) { err = String(e); }
+  // board code updated (page file changed or server restarted) → reload the page, unless an answer is half typed
+  if (D && D.build) { if (window.__build && D.build !== window.__build && !typing()) return location.reload(); window.__build = window.__build || D.build; }
   if (!typing()) render(); // never wipe a half-typed "Other" answer
 }
 window.addEventListener('hashchange', () => { view = (location.hash || '#').slice(1) || 'dash'; render(); });

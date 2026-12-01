@@ -8,7 +8,19 @@
 //   Endpoints:       / and /v2 (board; POST /api/answer records a click)  /v1 (old page)   /api/data  (JSON {projects, phases, board, snapshot_at, hash, took_ms})   /health
 const http = require('http');
 const snap = require('./progress-snapshot.js');
-const v2 = require('./progress-v2.js'); // /v2 page + /api/v2 (needs, blockers, stale flags, live sessions)
+let v2 = require('./progress-v2.js'); // /v2 page + /api/v2 (needs, blockers, stale flags, live sessions)
+// Hot reload: when progress-v2.js changes on disk it is re-required, and /api/v2 carries a build id
+// (page file mtime + server start) so open browsers reload themselves after any board update.
+const V2_FILE = require.resolve('./progress-v2.js'), SERVE_START = Date.now();
+let v2m = 0; try { v2m = require('fs').statSync(V2_FILE).mtimeMs; } catch {}
+function freshV2() {
+  try {
+    const m = require('fs').statSync(V2_FILE).mtimeMs;
+    if (m !== v2m) { delete require.cache[V2_FILE]; v2 = require('./progress-v2.js'); v2m = m; }
+  } catch (e) { console.error('v2 reload failed, keeping the old page:', e.message); }
+  return v2;
+}
+const buildId = () => Math.round(v2m) + '-' + SERVE_START;
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
@@ -88,14 +100,15 @@ const server = http.createServer(async (req, res) => {
     if (url === '/api/v2') {
       const d = await data();
       const cfg = snap.loadConfig(CONFIG);
-      const out = v2.enrich(cfg, JSON.parse(JSON.stringify(d)));
+      const out = freshV2().enrich(cfg, JSON.parse(JSON.stringify(d)));
+      out.build = buildId();
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify(out));
     }
     if (url === '/api/answer') return answer(req, res);
     if (url === '/' || url === '/index.html' || url === '/v2') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-      return res.end(v2.PAGE.replace('<script>', `<script>window.ANSWER_TOKEN = ${JSON.stringify(TOKEN)};</script>\n<script>`));
+      return res.end(freshV2().PAGE.replace('<script>', `<script>window.ANSWER_TOKEN = ${JSON.stringify(TOKEN)};</script>\n<script>`));
     }
     if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
     if (url === '/v1') {
