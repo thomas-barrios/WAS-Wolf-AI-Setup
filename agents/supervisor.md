@@ -92,7 +92,7 @@ Budget: <spent> of <budget> pts (7d <pct> %)
 - FYI: <note>   (also "Decided:", "Closed:"; shown greyed, no buttons)
 ```
 
-Each item gets a fixed `[id]` (never reuse or renumber one). Only the title shows on the board; the detail is on hover, and a decision's options are listed as plain text. The board is display-only: the user answers in the owner session or to you, not on the page. Prefer decisions (options the user picks so the run goes on) over to-dos. When an item is handled, remove or update it here.
+Each item gets a fixed `[id]` (the board ties answers to it; never reuse or renumber one). Only the title shows on the board; the detail is on hover. Prefer decisions (options the user picks so the run goes on) over to-dos. The board shows a decision as option pills plus a field for another answer; a to-do as `do it` (the run does it now) · `I'll do it` (the user does it; wait) · `later` (move it to the backlog) · `drop` (cancel). Each click appends to `.planning/prompts/USER-ANSWERS.md` (`- <time> · <id> · <answer> · open · q: … · note: …`); later lines for the same id override earlier ones. That line is the user's decision, as if typed to you. You hear of it three ways: the owner forwards it, your own `Monitor` on `node ~/.claude/hooks/answers-watch.js` (arm it at run start, re-arm on expiry), and run-watch `ANSWER` while any line is `open`. Act on it, replace `open` with `done <sha or HH:MM>` (or `done backlog` / `done dropped`), and remove or update the item here.
 
 Heartbeat = the lane's last transcript write or commit, whichever is newer. Gate = the merge/acceptance gate from the brief and its last result. A blocker row always names who must act.
 

@@ -50,13 +50,18 @@ function enrich(cfg, data) {
   for (const p of data.projects) {
     const cp = cfg.projects.find((x) => x.code === p.code) || {};
     const root = cp.dir ? (path.isAbsolute(cp.dir) ? cp.dir : path.join(cfg.root || 'C:\\Projects', cp.dir)) : null;
-    const x = { needs: [], blockers: [], stale: [], sessions: [], board_age_min: null };
+    const x = { needs: [], blockers: [], stale: [], sessions: [], msgs: [], replies: [], board_age_min: null };
     const txt = root ? read(path.join(root, '.planning', 'prompts', 'SUPERVISOR-STATUS.md')) : null;
     const upd = parseLocal(p.board_updated);
     if (upd) x.board_age_min = Math.round((now - upd) / 60000);
     const runOpen = p.run_state && !/\b(done|closed|finished|complete[d]?)\b/i.test(p.run_state);
 
     if (txt) x.needs = parseNeeds(txt, p.board_updated || '');
+    const answers = root ? readAnswers(root) : [];
+    for (const n of x.needs) n.answer = answers.filter((a) => a.id === n.id).pop() || null; // the latest answer wins
+    // messages the user wrote to the owner (USER-ANSWERS id MSG) and the owner's replies (OWNER-REPLIES.md)
+    x.msgs = answers.filter((a) => a.id === 'MSG').slice(-10).map((a) => ({ at: a.at, text: a.note }));
+    x.replies = root ? readReplies(root).slice(-10) : [];
     // The snapshot sets status "needs you" when the section has ANY text (notes, answered items too). The Project
     // column shows activity only; needs / blocked live in their own column. Recompute activity here.
     if (p.status === 'needs you') {
@@ -146,6 +151,43 @@ function parseNeeds(txt, since) {
   return out;
 }
 
+// .planning/prompts/USER-ANSWERS.md: append-only, one line per click on the board, read by supervisor / owner:
+//   - 2026-11-30 22:10 · KAS-D1 · keep · open · q: Speed vs. check quality … · note: <free text>
+// The run marks a line done by replacing "open" with "done <sha or HH:MM>". run-watch.js flags open lines (ANSWER).
+const ANSWERS = (root) => path.join(root, '.planning', 'prompts', 'USER-ANSWERS.md');
+function readAnswers(root) {
+  const t = read(ANSWERS(root));
+  if (!t) return [];
+  return t.split(/\r?\n/).map((l) => /^- (\d{4}-\d\d-\d\d \d\d:\d\d) · ([\w.-]+) · (.*?) · (open|done[^·]*?)(?: · q: (.*?))?(?: · note: (.*))?$/.exec(l))
+    .filter(Boolean).map((m) => ({ at: m[1], id: m[2], choice: m[3], open: m[4] === 'open', state: m[4].trim(), note: m[6] || '' }));
+}
+// .planning/prompts/OWNER-REPLIES.md: the owner's answers to board messages, append-only, "- YYYY-MM-DD HH:MM · <text>"
+function readReplies(root) {
+  const t = read(path.join(root, '.planning', 'prompts', 'OWNER-REPLIES.md'));
+  if (!t) return [];
+  return t.split(/\r?\n/).map((l) => /^- (\d{4}-\d\d-\d\d \d\d:\d\d) · (.+)$/.exec(l)).filter(Boolean).map((m) => ({ at: m[1], text: clean(m[2]).slice(0, 500) }));
+}
+function answer(cfg, a) {
+  const one = (s, n) => String(s || '').replace(/[\r\n]+/g, ' ').replace(/·/g, ',').trim().slice(0, n);
+  const cp = (cfg.projects || []).find((x) => x.code === a.code);
+  if (!cp || !cp.dir) throw new Error('unknown project ' + a.code);
+  if (!/^[\w.-]{1,40}$/.test(a.id || '')) throw new Error('bad id');
+  const choice = one(a.choice, 120);
+  if (!choice) throw new Error('empty answer');
+  const root = path.isAbsolute(cp.dir) ? cp.dir : path.join(cfg.root || 'C:\\Projects', cp.dir);
+  const f = ANSWERS(root);
+  const d = new Date(), z = (n) => String(n).padStart(2, '0');
+  const at = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  let head = '';
+  if (!fs.existsSync(f)) {
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    head = '# User answers from the progress board\n\nAppend-only. One line per click: time · item id · answer · open|done · q: question · note: free text.\n' +
+      'The supervisor (or owner, with no run) acts on each open line, then replaces "open" with "done <sha or HH:MM>" and updates ## Needs the user.\n\n';
+  }
+  const line = `- ${at} · ${a.id} · ${choice} · open · q: ${one(a.q, 140)}${a.note ? ' · note: ' + one(a.note, a.id === 'MSG' ? 2000 : 600) : ''}\n`;
+  fs.appendFileSync(f, head + line);
+  return { at, file: f };
+}
 // What a session is doing / waiting on, for the Run · sessions column. Session <PRJ>-<code>-<Name> → lane <code>-<Name>.
 // Text, first hit wins: handoff "Now:" line → handoff "state:" (when more than one word) → the lane's state on the
 // supervisor board. lane = short name shown on the page; wait = the text says it cannot move; stale = heartbeat note.
@@ -238,13 +280,20 @@ table { width: 100%; border-collapse: collapse; }
 .need { padding: 6px 0; min-width: 0; } .need + .need, .fold-h { border-top: 1px solid var(--line); }
 .nhead { display: flex; gap: 8px; align-items: baseline; } .nt { font-size: 13px; font-weight: 600; min-width: 0; }
 .nhead .age { margin-left: auto; color: var(--faint); font-size: 11px; white-space: nowrap; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px; }
+.pill { font: inherit; font-size: 12px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--fg); cursor: pointer; white-space: nowrap; }
+.pill:hover:not([disabled]) { border-color: var(--run); background: var(--row); } .pill.def { border-color: var(--run); color: var(--run); }
+.pill.sm { font-size: 11px; padding: 0 8px; color: var(--muted); } .pill[disabled], .oin[disabled] { cursor: not-allowed; opacity: .55; }
+.oin { font: inherit; font-size: 12px; flex: 1 1 120px; min-width: 90px; max-width: 220px; padding: 2px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); }
+.oin:focus { outline: none; border-bottom-color: var(--run); } .oin.sm { flex: 0 1 70px; min-width: 50px; font-size: 11px; }
 .ndet { font-size: 11px; color: var(--faint); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kd.b { color: var(--faint); } .need.blkd { font-size: 12px; }
 .kd { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin-right: 6px; }
 .need.todo .nt, .need.note .nt { font-weight: 400; font-size: 12px; } .need.note .nt { color: var(--faint); }
+.need.todo .pills { margin-top: 2px; } .need.ans { font-size: 12px; } .need.ans .nt { font-weight: 400; color: var(--muted); }
 .fold-h { padding-top: 4px; } .fold-h .lnk { padding: 0; color: var(--faint); } .fold-h.has .lnk { color: var(--run); } .fold-b { padding-left: 10px; }
 .lnk { font: inherit; font-size: 12px; background: none; border: 0; color: var(--run); cursor: pointer; padding: 0 4px; }
-
+.nerr { color: var(--bad); font-size: 12px; } .nerr:empty { display: none; }
 .blk { font-size: 12px; color: var(--faint); margin-top: 4px; } .stl { font-size: 12px; color: var(--warn); margin-top: 4px; }
 .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .segs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
@@ -254,12 +303,17 @@ table { width: 100%; border-collapse: collapse; }
 .fchip { font: inherit; font-size: 12px; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
 .fchip.on { border-color: var(--fg); color: var(--fg); font-weight: 600; } .fchip.t-needsyou { color: var(--bad); } .fchip.t-blocked { color: var(--faint); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; align-items: stretch; }
+.card { display: flex; flex-direction: column; } .card .cmsg { margin-top: auto; }
 a.code { color: var(--fg); text-decoration: none; } a.code:hover { text-decoration: underline; } .pline { font-size: 12px; margin-top: 2px; } .ptl { margin-top: 2px; }
-.dt tr.fold a { color: var(--faint); }
-
+.dt tr.fold a { color: var(--faint); } .talk { margin-top: 6px; display: grid; gap: 1px; } .tl { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tl.owner { color: var(--run); }
+.msgbox.sm textarea { flex-basis: 160px; font-size: 12px; min-height: 26px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; } .card.has { border-color: var(--bad); } .card.blk-has { border-color: var(--faint); }
 .csec { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; } .csec.nd.has, .csec.nd.blk-has { box-shadow: none; }
-
+.msgbox { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.msgbox select { font: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); }
+.msgbox textarea { font: inherit; font-size: 13px; flex: 1 1 280px; min-height: 30px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); resize: vertical; }
+.msgbox textarea:focus { outline: none; border-color: var(--run); } .msgbox .lastr { flex-basis: 100%; }
+.thread { display: grid; gap: 3px; margin-bottom: 8px; font-size: 13px; } .tm.owner { color: var(--run); }
 .legend { color: var(--faint); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; text-align: center; }
 .sess-l { display: inline-flex; align-items: center; gap: 4px; } .sess-l .sess { display: inline-flex; }
 .legend .s { display: inline-grid; vertical-align: middle; margin-right: 4px; }
@@ -285,12 +339,14 @@ const ago = (s) => { const d = parse(s); if (!d) return ''; const m = Math.round
 const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
 const STATIC = !!window.PROGRESS_DATA; // single-file page written by progress-page.js: data baked in, no server
+const TOKEN = window.ANSWER_TOKEN || ''; // set by progress-serve.js; answers can only be sent from the served page
 const LIVE = 'http://127.0.0.1:7788/';
+const typing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest('.need, .msgbox') && /INPUT|TEXTAREA/.test(a.tagName) && a.value); };
 async function load() {
   if (STATIC) { D = window.PROGRESS_DATA; err = D.error || null; render(); return; }
   try { const r = await fetch('/api/v2', { cache: 'no-store' }); D = await r.json(); err = D.error || null; lastOk = new Date(); }
   catch (e) { err = String(e); }
-  render();
+  if (!typing()) render(); // never wipe a half-typed "Other" answer
 }
 window.addEventListener('hashchange', () => { view = (location.hash || '#').slice(1) || 'dash'; render(); });
 function go(v) { location.hash = v === 'dash' ? '' : v; }
@@ -323,39 +379,78 @@ function planTable(p, win, noTitle) {
   return (noTitle ? '' : '<div class="ptitle">' + esc(t.title) + '</div>') + '<table class="dt"><thead><tr>' + t.head.slice(0, 3).map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
 }
 
-// "Needs you" is read-only text: a decision is its title plus its options as plain text (★ = default); to-dos and notes
-// fold into one line. Nothing on the page sends anything back.
+// "Needs you". Decisions (items with options): title, option pills (★ = default), a small always-visible field for
+// another answer, one muted line with the options' details. To-dos (no options) and notes fold into one line; each
+// to-do gets small action pills, so it leaves the list as an action for the run (or the backlog, or nowhere).
+// A click → POST /api/answer → <project>/.planning/prompts/USER-ANSWERS.md; the owner (answers-watch.js) and the
+// supervisor (run-watch ANSWER) pick it up.
+const TODO_OPTS = [
+  { label: 'do it', desc: 'the run does it now' },
+  { label: "I'll do it", desc: 'I do it myself; the run waits for me' },
+  { label: 'later', desc: 'move it to the backlog' },
+  { label: 'drop', desc: 'cancel it, nobody does it' }
+];
+const reopen = {}; // "<code>:<id>" → the user clicked "change" on an answered item
 const unfold = {}; // project code → to-dos / notes list open
+const optsOf = (n) => (n.kind === 'decision' ? n.options : TODO_OPTS);
 function title(n, cls) {
   return '<span class="' + cls + '" title="' + esc(n.text) + '">' + esc(n.title || short(n.text, 80)) + '</span>' +
     (n.stale ? ' <span class="tag stale" title="status file older than 90 min: may already be done">stale?</span>' : '');
 }
+function answered(p, n) {
+  const a = n.answer, k = p.code + ':' + n.id;
+  const st = a.open ? 'sent to owner + supervisor' : esc(a.state);
+  return '<div class="need ans">' + title(n, 'nt') + ' <span class="ok">✓ <b>' + esc(a.choice === 'other' ? short(a.note, 60) : a.choice) + '</b></span> <span class="sub">' + esc(ago(a.at)) + ' ago · ' + st + '</span> <button class="lnk" onclick="change(\'' + k + '\')">change</button></div>';
+}
+function pills(p, n, small) {
+  const k = p.code + ':' + n.id, dis = STATIC ? ' disabled' : '';
+  return optsOf(n).map((o, i) => '<button class="pill' + (o.def ? ' def' : '') + (small ? ' sm' : '') + '"' + dis + ' title="' + esc(o.label + (o.desc ? ': ' + o.desc : '')) + '" onclick="pick(\'' + k + '\',' + i + ')">' + esc(o.label) + (o.def ? ' ★' : '') + '</button>').join('') +
+    '<input class="oin' + (small ? ' sm' : '') + '" id="o-' + esc(k) + '"' + dis + ' placeholder="' + (small ? 'or…' : 'or type an answer…') + '" onkeydown="if(event.key===\'Enter\')sendOther(\'' + k + '\')">';
+}
 function needCard(p, n) {
+  const k = p.code + ':' + n.id;
+  if (n.answer && !reopen[k]) return answered(p, n);
+  const err = '<div class="nerr" id="e-' + esc(k) + '"></div>';
   if (n.kind === 'decision') {
-    const det = n.options.map((o) => o.label + (o.def ? ' ★' : '') + (o.desc ? ': ' + o.desc : '')).join(' · ');
+    const det = n.options.filter((o) => o.desc).map((o) => o.label + ': ' + o.desc).join(' · ');
     return '<div class="need dec"><div class="nhead">' + title(n, 'nt') + '<span class="age">' + esc(n.since ? ago(n.since) : '') + '</span></div>' +
-      '<div class="ndet" title="' + esc(det) + '">' + esc(det) + '</div></div>';
+      '<div class="pills">' + pills(p, n, false) + '</div>' + (det ? '<div class="ndet" title="' + esc(det) + '">' + esc(det) + '</div>' : '') + err + '</div>';
   }
-  if (n.kind === 'todo') return '<div class="need todo"><span class="kd">to-do</span>' + title(n, 'nt') + '</div>';
+  if (n.kind === 'todo') return '<div class="need todo"><span class="kd">to-do</span>' + title(n, 'nt') + '<div class="pills">' + pills(p, n, true) + '</div>' + err + '</div>';
   return '<div class="need note"><span class="kd">note</span>' + title(n, 'nt') + '</div>';
 }
 function needsCell(p, open, bare) { // bare: needs only (the project view shows blockers / stale in their own boxes)
+  const k = (n) => p.code + ':' + n.id;
   const dec = p.x.needs.filter((n) => n.kind === 'decision');
   const rest = p.x.needs.filter((n) => n.kind !== 'decision');
-  const todo = rest.filter((n) => n.kind === 'todo'), notes = rest.filter((n) => n.kind === 'note');
+  const todo = rest.filter((n) => n.kind === 'todo' && (!n.answer || reopen[k(n)])), done = rest.filter((n) => n.kind === 'todo' && n.answer && !reopen[k(n)]), notes = rest.filter((n) => n.kind === 'note');
   const blk = bare ? '' : p.x.blockers.map((b) => '<div class="need blkd"><span class="kd b">⚠ blocked</span><b>' + esc(b.who) + '</b>: <span title="' + esc(b.text) + '">' + esc(short(b.text, 110)) + '</span></div>').join('');
   let html = dec.map((n) => needCard(p, n)).join('') + blk;
   if (rest.length) {
     const isOpen = open || (p.code in unfold ? unfold[p.code] : todo.length > 0); // open to-dos show by default
-    const parts = [todo.length ? todo.length + ' to-do' + (todo.length > 1 ? 's' : '') : '', notes.length ? notes.length + ' note' + (notes.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · ');
+    const parts = [todo.length ? todo.length + ' to-do' + (todo.length > 1 ? 's' : '') : '', done.length ? done.length + ' handled' : '', notes.length ? notes.length + ' note' + (notes.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · ');
     html += '<div class="fold-h' + (todo.length ? ' has' : '') + '" data-fold="' + p.code + '" data-open="' + (isOpen ? 1 : 0) + '"><button class="lnk" onclick="toggleFold(\'' + p.code + '\')">' + (isOpen ? '▾ ' : '▸ ') + parts + '</button></div>';
-    if (isOpen) html += '<div class="fold-b">' + todo.map((n) => needCard(p, n)).join('') + notes.map((n) => needCard(p, n)).join('') + '</div>';
+    if (isOpen) html += '<div class="fold-b">' + todo.map((n) => needCard(p, n)).join('') + done.map((n) => answered(p, n)).join('') + notes.map((n) => needCard(p, n)).join('') + '</div>';
   }
+  if (STATIC && p.x.needs.some((n) => n.kind !== 'note')) html += '<div class="sub">read-only file · <a href="' + LIVE + '" target="_blank">answer on the live page ↗</a></div>';
   const st = p.x.stale.length ? '<div class="stl" title="' + esc(p.x.stale.join('\n')) + '">⚠ ' + p.x.stale.length + ' stale: ' + esc(short(p.x.stale[0], 70)) + '</div>' : '';
   return (bare ? html : html + st) || '<span class="empty">—</span>';
 }
-const pending = (p) => p.x.needs.filter((n) => n.kind !== 'note').length; // decisions + to-dos
+const pending = (p) => p.x.needs.filter((n) => n.kind !== 'note' && !n.answer).length; // decisions + to-dos not yet answered
+function findNeed(k) { const i = k.indexOf(':'), c = k.slice(0, i), id = k.slice(i + 1); const p = D.projects.find((x) => x.code === c); return { p, n: p && p.x.needs.find((x) => x.id === id) }; }
 function toggleFold(code) { const h = document.querySelector('[data-fold="' + code + '"]'); unfold[code] = h ? h.dataset.open !== '1' : !unfold[code]; render(); }
+function change(k) { reopen[k] = true; const { p } = findNeed(k); if (p) unfold[p.code] = true; render(); }
+function pick(k, i) { const { p, n } = findNeed(k); send(p, n, optsOf(n)[i].label, ''); }
+function sendOther(k) { const { p, n } = findNeed(k); const t = (document.getElementById('o-' + k) || {}).value || ''; if (t.trim()) send(p, n, 'other', t.trim()); }
+async function send(p, n, choice, note) {
+  const k = p.code + ':' + n.id, e = document.getElementById('e-' + k);
+  try {
+    const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: p.code, id: n.id, q: n.text, kind: n.kind, choice, note }) });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error || r.status);
+    n.answer = { at: j.at, choice, note, open: true, state: 'open' }; delete reopen[k]; render(); load();
+  } catch (x) { if (e) e.textContent = 'Not sent: ' + (x.message || x); }
+}
 const first = (t, n) => short(String(t || '').split('·')[0].trim(), n);
 // One line per working or waiting session (dot · lane · what it does / waits on); idle ones grouped on one line.
 function chips(p, n) {
@@ -435,6 +530,14 @@ const cProject = (p) => '<div>' + link(p) + ' <span class="sub">' + esc(p.name) 
 const cPlan = (p) => planTable(p, 2, true);
 const ndCls = (p) => (pending(p) ? ' has' : p.x.blockers.length ? ' blk-has' : '');
 const NDH = '⚠ Needs you · <span class="bh">⚠ Blocked</span>';
+// last message / reply with the owner, one line each
+function lastTalk(p) {
+  const m = p.x.msgs[p.x.msgs.length - 1], r = p.x.replies[p.x.replies.length - 1];
+  if (!m && !r) return '';
+  const ln = (who, x, cls) => '<div class="tl ' + cls + '" title="' + esc(x.at + ' ' + who + ': ' + x.text) + '"><span class="sub">' + who + ' ' + esc(ago(x.at)) + '</span> ' + esc(x.text) + '</div>';
+  const waiting = m && (!r || r.at < m.at);
+  return '<div class="talk">' + (m ? ln('you', m, 'you') : '') + (r && (!m || r.at >= m.at) ? ln('owner', r, 'owner') : waiting ? '<div class="tl sub">owner: no reply yet</div>' : '') + '</div>';
+}
 function dash() {
   const ps = shown();
   const nN = ps.reduce((s, p) => s + pending(p), 0), nB = ps.reduce((s, p) => s + p.x.blockers.length, 0);
@@ -453,6 +556,34 @@ function dash() {
   return toolbar() + body +
     '<div class="legend"><span>plan: <span class="mark done">✓ done</span> · <span class="mark doing">doing</span> · <span class="mark todo">todo</span> · <span class="mark blocked">blocked</span></span><span class="sess-l">sessions: <span class="sess"><span></span></span> idle <span class="sess"><span class="busy"></span></span> working <span class="sess"><span class="waiting"></span></span> waiting</span><span>click a project code for its page</span></div>';
 }
+// Messages to owners: one line in the project's USER-ANSWERS.md (id MSG); the owner's answers-watch wakes it and it
+// replies in ONE line in .planning/prompts/OWNER-REPLIES.md, shown here. code null = the dashboard box (one or all).
+let msgTo = pref('msgTo', '*');
+function thread(p, n) {
+  const t = [...p.x.msgs.map((m) => ({ at: m.at, who: 'you', text: m.text })), ...p.x.replies.map((r) => ({ at: r.at, who: 'owner', text: r.text }))]
+    .sort((a, b) => (a.at < b.at ? -1 : 1)).slice(-n);
+  return t.length ? '<div class="thread">' + t.map((m) => '<div class="tm ' + m.who + '"><span class="sub">' + esc(m.at.slice(5)) + ' ' + m.who + '</span> ' + esc(m.text) + '</div>').join('') + '</div>' : '';
+}
+function composer(code, small) {
+  const dis = STATIC ? ' disabled' : '', id = code || 'all', arg = code ? '\'' + code + '\'' : 'null';
+  const sel = code ? '' : '<select id="msg-to" onchange="msgTo=this.value;setPref(\'msgTo\',this.value)"' + dis + '><option value="*"' + (msgTo === '*' ? ' selected' : '') + '>all owners</option>' + D.projects.map((p) => '<option value="' + p.code + '"' + (msgTo === p.code ? ' selected' : '') + '>' + p.code + ' owner</option>').join('') + '</select>';
+  return '<div class="msgbox' + (small ? ' sm' : '') + '">' + sel + '<textarea id="msg-' + id + '" rows="1"' + dis + ' placeholder="' + (code ? 'Message to ' + code + ' owner' : 'Message to the owner(s)') + '… (Ctrl+Enter)" onkeydown="if(event.key===\'Enter\'&&(event.ctrlKey||event.metaKey))sendMsg(' + arg + ')"></textarea><button class="pill def"' + dis + ' onclick="sendMsg(' + arg + ')">Send</button>' +
+    '<span class="nerr" id="msg-e-' + id + '"></span></div>';
+}
+async function sendMsg(code) {
+  const id = code || 'all', box = document.getElementById('msg-' + id), e = document.getElementById('msg-e-' + id);
+  const text = (box && box.value || '').trim();
+  if (!text) return;
+  const to = code ? [code] : msgTo === '*' ? D.projects.filter((p) => !hidden.has(p.code)).map((p) => p.code) : [msgTo];
+  try {
+    for (const c of to) {
+      const r = await fetch('/api/answer', { method: 'POST', headers: { 'content-type': 'application/json', 'x-answer-token': TOKEN }, body: JSON.stringify({ code: c, id: 'MSG', q: 'message to the owner, reply in ONE line', kind: 'message', choice: 'message', note: text }) });
+      const j = await r.json();
+      if (!r.ok || j.error) throw new Error(c + ': ' + (j.error || r.status));
+    }
+    box.value = ''; if (e) e.textContent = ''; load();
+  } catch (x) { if (e) e.textContent = 'Not sent: ' + (x.message || x); }
+}
 function project(code) {
   const p = D.projects.find((x) => x.code === code);
   if (!p) return '<p>Unknown project ' + esc(code) + '</p>';
@@ -468,6 +599,7 @@ function project(code) {
   const commits = D.board.filter((r) => r.project === code && r.section === 'commits');
   const gitb = '<div class="box"><h2>Git · ' + esc(p.branch) + ' · ' + (p.commits_7d || 0) + ' commits / 7 d · ' + (p.dirty || 0) + ' uncommitted</h2><table class="dt"><tbody>' +
     commits.slice(0, 6).map((c) => '<tr><td class="n">' + esc((c.start || '').slice(5).replace('T', ' ')) + '</td><td class="sub" style="white-space:nowrap">' + esc(c.lane) + '</td><td title="' + esc(c.name) + '">' + esc(short(c.name, 70)) + '</td></tr>').join('') + '</tbody></table></div>';
+  const owner = '<div class="box"><h2>Owner</h2>' + (thread(p, 8) || '<div class="empty">No messages yet.</div>') + composer(p.code) + '</div>';
   return head + needs + '<section class="cols"><div style="display:grid;gap:12px;align-content:start">' + plan + gitb + '</div>' + run + '</section>';
 }
 function render() {
@@ -483,4 +615,4 @@ function render() {
 load(); if (STATIC) setInterval(() => location.reload(), 60000); else setInterval(load, 5000);
 </script></body></html>`;
 
-module.exports = { enrich, PAGE };
+module.exports = { enrich, answer, PAGE };

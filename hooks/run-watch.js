@@ -181,6 +181,12 @@ if (decisionsPath && fs.existsSync(decisionsPath)) {
   if (defaults > LIMITS.defaults) triggers.push(`DEFAULTS ${defaults} worker defaults -> pause, batch them to the user`);
 }
 
+// user answers clicked on the progress board (progress-serve.js → .planning/prompts/USER-ANSWERS.md)
+const answersPath = path.join(ROOT, ".planning", "prompts", "USER-ANSWERS.md");
+if (fs.existsSync(answersPath)) {
+  const open = fs.readFileSync(answersPath, "utf8").split(/\r?\n/).filter(l => /^- \d{4}-\d\d-\d\d \d\d:\d\d · [\w.-]+ · .*? · open\b/.test(l) && !/ · MSG · /.test(l)); // MSG = a message to the owner, not a decision
+  if (open.length) triggers.push(`ANSWER ${open.length} user answer(s) open in .planning/prompts/USER-ANSWERS.md (${open.map(l => l.split(" · ")[1]).join(", ")}) -> act on each, mark it "done <sha|HH:MM>", update ## Needs the user`);
+}
 
 // --- usage vs progress ---
 let d7 = null;
