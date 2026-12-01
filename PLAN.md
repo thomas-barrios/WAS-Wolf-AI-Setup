@@ -14,8 +14,8 @@ Every project runs on the same shared tooling (lanes, supervised runs, session e
 | 2 | **Multi-session tooling.** Agents supervisor / owner / tester / monitor, launch gate (`brief-lint.js`), handoff and brief templates, session export, doc versions. | A supervised run launches from a brief that passes brief-lint | done 2026-11-28 9c21a54 |
 | 3 | **Shared dcs4 tooling.** run-watch, gsd-gantt, context-slim, lane-manager; unattended limits in CLAUDE.md. | Per-project copies in GTM / SFL can be removed | done 2026-11-28 28cf3ae |
 | 4 | **Project setup.** `was-init` skill; `was-lanes.ps1` with `<PRJ>-<code>-<Name>` sessions, grid panes, registry. | A new repo gets lanes, export and guards from one `/was-init` | done 2026-11-29 20a4b33 |
-| 5 | **Progress board.** `progress-snapshot.js` + `progress-board` skill (artifact, 30 min) + `progress-serve.js` (live local); every project GSD or plan-lite. | All projects in `progress-projects.json` show a plan (GSD or PLAN.md Status) on the board, none flagged "no plan" | doing |
-| 6 | **Both PCs current.** Run `was-sync` on dcs4 and note5; start `progress-serve.ps1` where wanted. | `~/.claude/skills/progress-board` exists on both PCs | todo |
+| 5 | **Progress board.** `progress-snapshot.js` + `progress-board` skill (artifact, 30 min) + `progress-serve.js` (live local); every project GSD or plan-lite. | All projects in `progress-projects.json` show a plan (GSD or PLAN.md Status) on the board, none flagged "no plan" | done 2026-12-01 b274771 |
+| 6 | **Both PCs current.** Run `was-sync` on dcs4 and note5; start `progress-serve.ps1` where wanted. | `~/.claude/skills/progress-board` exists on both PCs | doing |
 
 ## Rules
 
