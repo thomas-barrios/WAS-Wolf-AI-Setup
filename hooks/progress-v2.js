@@ -212,12 +212,20 @@ function sessionNow(s, code, root, lanes, stale) {
     const r = lanes.find((l) => (l.name || '').includes(s.name) || (l.name || '').trim().startsWith(lane));
     if (r && r.state) { out.now = clean(String(r.state).split('·')[0]); out.now_src = 'supervisor board'; }
   }
+  // A handoff "Now:" line is written for the user; anything else (state text, board cell) reads like a log. Keep
+  // its first clause in plain words: no PIDs, shas, clock times, ETAs, parentheses or "on DCS4". Full text → tooltip.
+  out.full = out.now.slice(0, 400);
+  if (out.now_src !== 'handoff Now') out.now = plain(out.now);
   out.now = out.now.slice(0, 200);
   out.wait = WAIT.test(out.now) || s.status === 'waiting';
   out.stale = (stale.find((t) => t.startsWith(lane + ':')) || '').slice(lane.length + 1).trim();
   return out;
 }
-const fmtAge = (m) => (m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`);
+// Fallback text (no handoff "Now:" line) is a log, not a sentence: show only its state word; the full text is the tooltip.
+function plain(t) {
+  const m = /^\s*(running|active|in progress|working|idle|done|closed|paused|blocked|waiting(?: on [^(.;,]{1,40})?|stopped|on hold)\b/i.exec(String(t || ''));
+  return (m ? m[1].toLowerCase() : 'running') + ' · no Now line';
+}const fmtAge = (m) => (m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`);
 
 const PAGE = String.raw`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -467,7 +475,7 @@ function chips(p, n) {
   // "waiting (A; B)" → "waiting: A · B" so the line reads as a sentence, not a code dump
   const human = (t) => String(t || '').replace(/^(\w+)\s*\((.*)\)\s*$/, '$1: $2').replace(/\s*;\s*/g, ' · ');
   const tip = (z) => z.name + ' — ' + (word[z.status] || z.status) + (z.where ? ' in ' + z.where : '') +
-    (z.now ? '\nNow: ' + human(z.now) + '\n(from ' + (src[z.now_src] || z.now_src) + ')' : '') + (z.stale ? '\n⚠ ' + z.stale : '');
+    (z.now ? '\nNow: ' + human(z.full || z.now) + '\n(from ' + (src[z.now_src] || z.now_src) + ')' : '') + (z.stale ? '\n⚠ ' + z.stale : '');
   const act = s.filter((z) => z.wait || z.stale || (z.status && z.status !== 'idle'));
   const idle = s.filter((z) => act.indexOf(z) < 0);
   const label = (z) => /^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(z.lane) ? z.lane : 'session ' + z.lane.replace(/^.*-/, '');
@@ -475,7 +483,7 @@ function chips(p, n) {
   // carries the tooltip itself and every line emits all 4 cells (empty ones keep the columns aligned).
   const lines = act.map((z) => { const t = ' title="' + esc(tip(z)) + '"'; return '<div class="sl"><span class="sess"' + t + '><span class="' + (z.wait ? 'waiting' : esc(z.status)) + '"></span></span><b' + t + '>' + esc(label(z)) + '</b>' +
     '<span' + t + '>' + (z.stale ? '<span class="tag stale">⚠ ' + esc((/\((\d+ min)/.exec(z.stale) || [, 'stale'])[1]) + '</span>' : '') + '</span>' +
-    '<span class="sdo' + (z.wait ? ' w' : '') + '"' + t + '>' + esc(short(human(z.now) || (word[z.status] || z.status) + ' · task unknown (no Now line in its handoff)', n * 3)) + '</span></div>'; });
+    '<span class="sdo' + (z.wait ? ' w' : '') + '"' + t + '>' + esc(short(human(z.now) || (word[z.status] || z.status) + ' · no Now line', n * 3)) + '</span></div>'; });
   if (idle.length) {
     const named = idle.filter((z) => /^[A-Za-z0-9]+-[A-Z][a-z]+$/.test(z.lane)).map((z) => z.lane.replace(/-[A-Z][a-z]+$/, ''));
     const t = ' title="' + esc(idle.map(tip).join('\n\n')) + '"';
