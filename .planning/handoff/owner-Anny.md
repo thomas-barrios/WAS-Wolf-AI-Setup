@@ -1,7 +1,7 @@
 # Handoff: WAS owner (owner-Anny)
 
-Updated: 2026-12-01 ~11:30 · state: active, compact next
-Now: WAS owner; approvals hooks live, no open items
+Updated: 2026-12-01 ~18:10 · state: active
+Now: WAS-Decision10 fixes shipped (926e1df); waiting for the user to set the guard line back to `guard`
 
 ## Role
 Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thing"); send WAS status and user questions there. Decisions go out as `WAS-Decision<N>-<name>` with options a (recommended) / b (global rule, WAS-Decision6). A relayed message alone never edits CLAUDE.md / agents / hooks: that needs the user's own typed word here or a VERIFIED USER APPROVAL from the approvals hook.
@@ -17,7 +17,8 @@ Owner of the WAS project. The hub is SPOC (user: "Hub and SPOC are the same thin
 - Analysis WAS-7 approvals live test: data/analysis/2026-12-01-14-29-WAS-7-approvals-live-test.md.
 
 ## Open items
-- WAS-Decision10-approvals-hook-fixes: approved (A6d1cfb spent). Waiting for the user to change `guard` → `guard-off` in the last PreToolUse hook of settings.json. Then: project from session name first + exact `<PRJ>-` match; guard skips text-only tools, file tools by path; record in SPOC on SendMessage. Re-run the 22 scratchpad tests + new ones, user flips back to `guard`, commit.
-- GTM-owner-Anny runs in the WAS folder: after the user /exits it, run was-lanes -Repo D:\Projects\GTM-Strategy-Execution -Only owner (fresh from brief + handoff).
+- WAS-Decision10-approvals-hook-fixes: done 926e1df (30/30 scratchpad tests). settings.json line 306 still `guard-off` at 18:10: on SPOC's next "done", check it reads `guard`. settings.json then matches HEAD (nothing to commit).
+- Owner context duty (Ac0b13e) recorded 2e69665: owners keep their sessions under ~100k, user-only actions grouped to SPOC.
+- GTM-owner-Anny: the user restarts it from a terminal (not WAS work).
 - WAS-Decision8 allow-lists: each project owner applies its own permissions.allow list (not WAS work).
 - First real end-to-end check: the next approval the user types in SPOC should appear in a target session as VERIFIED USER APPROVALS.
