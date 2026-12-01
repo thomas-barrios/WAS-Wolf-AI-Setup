@@ -44,6 +44,7 @@ Round limit: 2
 ## Decided before launch
 
 <!-- Every question the worker could hit, answered now. A worker does not ask mid-run; it guesses. -->
+<!-- Item names: anything numbered that reaches the user (decision, step, plan, phase, note) carries a short name, e.g. `PLAN-5-board-sync`; never a code + number alone. -->
 - <question> → <answer>
 
 ## Open questions

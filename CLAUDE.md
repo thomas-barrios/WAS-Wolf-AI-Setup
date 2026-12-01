@@ -6,6 +6,7 @@
 - Long only when the content is the deliverable: a plan, analysis, review, root cause, or a decision with trade-offs. Even then, a TL;DR line first, then structure. No padding.
 - "OLR" = one line, always. "explain" / "detail" = long allowed.
 - Never drop a risk, a failure or a decision I must make to stay short; give it one line.
+- Item names (user: "NOTHING GETS TO THE USER IN CODE + NUMBER ONLY ANYMORE"): every numbered item shown to the user (decisions, to-dos, plans, phases, steps, notes) carries a short name: `GTM-13-interview-enrichment`, `PLAN-5-board-sync`. Never a code + number alone.
 - Files written for other readers (prompts, briefs, docs, review pages) follow their reader, not these rules.
 
 ## Session names
