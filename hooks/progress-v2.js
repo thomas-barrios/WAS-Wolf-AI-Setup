@@ -270,7 +270,7 @@ table { width: 100%; border-collapse: collapse; }
 .sess span.busy, .sess span.shell { background: var(--run); } .sess span.waiting { background: var(--warn); }
 .chips { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-bottom: 3px; } .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
 .slist { display: grid; gap: 2px; font-size: 12px; } .sl { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
-.sl .sess { align-self: center; } .sl b { font-weight: 600; white-space: nowrap; } .sl .sdo { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sl .sess { align-self: center; } .sl b { font-weight: 600; white-space: nowrap; } .sl .sdo { color: var(--muted); overflow: hidden; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .sl .sdo.w { color: var(--warn); } .sl.idle { color: var(--faint); } .sl.idle .sess span { background: var(--todo); }
 .git { font-variant-numeric: tabular-nums; white-space: nowrap; cursor: help; border-bottom: 1px dotted var(--faint); } .git.warn { color: var(--warn); }
 .ptable tr.p:hover td { background: none; } .ptable td.go { cursor: pointer; } .ptable td.go:hover { background: var(--row); }
@@ -457,14 +457,18 @@ function chips(p, n) {
   const s = p.x.sessions;
   if (!s.length) return '';
   n = n || 44;
-  const tip = (z) => z.name + ': ' + z.status + ' (' + z.where + ')' + (z.now ? '\n' + z.now + ' [' + z.now_src + ']' : '') + (z.stale ? '\n⚠ ' + z.stale : '');
+  const word = { busy: 'working', shell: 'running a command', waiting: 'waiting for input', idle: 'idle' };
+  const src = { 'handoff Now': 'its handoff file (Now line)', 'handoff state': 'its handoff file (state)', 'supervisor board': 'the supervisor board' };
+  // "waiting (A; B)" → "waiting: A · B" so the line reads as a sentence, not a code dump
+  const human = (t) => String(t || '').replace(/^(\w+)\s*\((.*)\)\s*$/, '$1: $2').replace(/\s*;\s*/g, ' · ');
+  const tip = (z) => z.name + ' — ' + (word[z.status] || z.status) + (z.where ? ' in ' + z.where : '') +
+    (z.now ? '\nNow: ' + human(z.now) + '\n(from ' + (src[z.now_src] || z.now_src) + ')' : '') + (z.stale ? '\n⚠ ' + z.stale : '');
   const act = s.filter((z) => z.wait || z.stale || (z.status && z.status !== 'idle'));
   const idle = s.filter((z) => act.indexOf(z) < 0);
-  const word = { busy: 'working', shell: 'running a command', waiting: 'waiting for input' };
   const label = (z) => /^[a-z0-9]+-[A-Z]/.test(z.lane) ? z.lane : 'session ' + z.lane.replace(/^.*-/, '');
   const lines = act.map((z) => '<div class="sl" title="' + esc(tip(z)) + '"><span class="sess"><span class="' + (z.wait ? 'waiting' : esc(z.status)) + '"></span></span><b>' + esc(label(z)) + '</b>' +
     (z.stale ? '<span class="tag stale">⚠ ' + esc((/\((\d+ min)/.exec(z.stale) || [, 'stale'])[1]) + '</span>' : '') +
-    '<span class="sdo' + (z.wait ? ' w' : '') + '">' + esc(short(z.now || word[z.status] || z.status, n)) + '</span></div>');
+    '<span class="sdo' + (z.wait ? ' w' : '') + '">' + esc(short(human(z.now) || word[z.status] || z.status, n * 3)) + '</span></div>');
   if (idle.length) {
     const named = idle.filter((z) => /^[a-z0-9]+-[A-Z]/.test(z.lane)).map((z) => z.lane.replace(/-[A-Z][a-z]+$/, ''));
     lines.push('<div class="sl idle" title="' + esc(idle.map(tip).join('\n\n')) + '"><span class="sess"><span></span></span>' + idle.length + ' idle' + (named.length ? ': ' + esc(named.join(', ')) : '') + '</div>');
