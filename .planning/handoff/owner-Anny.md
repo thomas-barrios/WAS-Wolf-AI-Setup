@@ -1,6 +1,6 @@
 # Handoff: WAS owner (owner-Anny)
 
-Updated: 2026-11-30 23:50 · state: active
+Updated: 2026-12-01 00:10 · state: idle until 02:20 (5h usage 84 %)
 Now: WAS owner only; the hub is the SPOC session
 
 ## Role
@@ -11,4 +11,5 @@ Owner of the WAS project, like any other project owner. The hub is SPOC (user's 
 - Board: display stays with the answer buttons (user: keep). Auto-reload 066402e; Now files for unnamed sessions e99051e.
 
 ## Open items
-- None; SPOC needs nothing from WAS for now.
+- WAS 3 (user): add "SPOC may delegate directly to WAS-asst-Fiona" to the Hub bullet (both CLAUDE.md, owner.md)? Waiting on the user; then commit + send SPOC the hash.
+- Done: SPOC no-work rule 5316aea. asst-Fiona lane b7a0763.
