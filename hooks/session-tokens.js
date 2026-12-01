@@ -1,5 +1,7 @@
 const fs = require('fs');
 const CTX_MAX = +process.env.CTX_MAX || 1000000;
+// Suspended while this flag file exists (user, 2026-12-01). Delete it to bring the Stop line back.
+if (fs.existsSync(require('path').join(require('os').homedir(), '.claude', 'state', 'stopline.off'))) process.exit(0);
 let raw = '';
 process.stdin.on('data', d => (raw += d));
 process.stdin.on('end', () => {
