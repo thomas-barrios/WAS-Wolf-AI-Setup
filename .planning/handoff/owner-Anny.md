@@ -30,3 +30,9 @@ Approvals spent: Ac1e627, Adc652c (user typed all four items in SPOC 18:27). No 
 - 19-plugins: desktop-commander@synced, design@synced, data@synced (claude 2.1.333, `claude plugin disable`; check synced ones stay off).
 - 20-gsd: GSD repos: GTM-Strategy-Execution, MFW-My-Family-Wealth, SLF-Apex, WPC-Wolf-Pilot-Cinematics. Mechanism not chosen; avoid moving files that GSD updates rewrite.
 - Verify with one haiku run per state: `claude -p ok --model haiku --output-format stream-json --verbose` (init lists mcp_servers, plugins, agents, skills; usage = startup tokens).
+
+## Next step: user order (SPOC, approval A2bb9d3, not yet spent): "close all windows and i restart, assure no start overload at context in restart"
+1. Apply WAS-Decision17..20 (above) before the restart.
+2. was-restart.ps1: every session starts FRESH from its handoff, SPOC included (no resume), after SPOC-asst-Ada has written SPOC's handoff.
+3. When all projects report handoffs committed: close session windows if safe (keep detached GPU/browser processes; never cut the GTM-17-credential-masking apply mid-write), else give SPOC the exact list or command.
+4. Measure one fresh lane's startup context, before vs after (baseline 60-69k); say what could not be reduced.
